@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [Dev, main]
+  pull_request:
+    branches: [Dev, main]
+
+permissions:
+  contents: read
+
+jobs:
+  profile:
+    name: Validate profile and resume
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Check the resume download in the README
+        shell: pwsh
+        run: |
+          $readme = Get-Content -LiteralPath README.md -Raw -Encoding utf8
+          $links = [regex]::Matches($readme, '\]\((?<file>(?![a-zA-Z]+:|/)[^()\r\n]+?\.pdf)\)', 'IgnoreCase')
+          if ($links.Count -eq 0) {
+            throw 'README.md must link to the resume PDF in this repository.'
+          }
+          foreach ($link in $links) {
+            $path = [Uri]::UnescapeDataString($link.Groups['file'].Value)
+            $file = Get-Item -LiteralPath $path -ErrorAction Stop
+            $stream = $file.OpenRead()
+            try {
+              $header = New-Object byte[] 5
+              if ($stream.Read($header, 0, 5) -ne 5 -or [Text.Encoding]::ASCII.GetString($header) -ne '%PDF-') {
+                throw "The linked file '$path' has an invalid PDF header."
+              }
+            } finally {
+              $stream.Dispose()
+            }
+          }
