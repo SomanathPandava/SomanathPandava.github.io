@@ -1,0 +1,315 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10233f">
+  <title>SOMANATH PANDAVA | Resume</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17243b;
+      --muted: #596a81;
+      --accent: #0c8b91;
+      --accent-soft: #e5f5f4;
+      --paper: #ffffff;
+      --canvas: #f2f6fa;
+      --line: #dce5ed;
+      --hero: #10233f;
+      --hero-end: #174e67;
+      --shadow: 0 18px 50px rgba(27, 49, 77, .09);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font: 16px/1.72 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: #075d63; }
+
+    .page {
+      width: min(1120px, calc(100% - 40px));
+      margin: 36px auto;
+      overflow: hidden;
+      background: var(--paper);
+      border: 1px solid rgba(220, 229, 237, .9);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(36px, 7vw, 78px) clamp(24px, 7vw, 76px) 48px;
+      background: linear-gradient(125deg, var(--hero), var(--hero-end));
+      color: #f6fbff;
+    }
+
+    .hero::after {
+      position: absolute;
+      right: -100px;
+      bottom: -240px;
+      width: 430px;
+      height: 430px;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 50%;
+      box-shadow: 0 0 0 34px rgba(255,255,255,.035), 0 0 0 70px rgba(255,255,255,.025);
+      content: "";
+      pointer-events: none;
+    }
+
+    .hero-content { position: relative; z-index: 1; max-width: 900px; }
+    h1 { margin: 0 0 8px; font-size: clamp(2.35rem, 6vw, 4.5rem); letter-spacing: -.055em; line-height: 1.05; }
+    .role { margin: 0 0 25px; color: #b9e8e8; font-size: clamp(1.05rem, 2.4vw, 1.35rem); font-weight: 650; }
+    .contact { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 10px 0 0; color: #e2edf6; }
+    .contact strong { color: #fff; }
+    .contact a { color: #a9eeee; }
+    .contact a:hover { color: #fff; }
+    .download { display: inline-flex; align-items: center; gap: 9px; margin-top: 24px; padding: 11px 17px; border: 1px solid rgba(255,255,255,.32); border-radius: 999px; background: rgba(255,255,255,.1); color: #fff; font-weight: 700; text-decoration: none; transition: background .2s ease, transform .2s ease; }
+    .download:hover { transform: translateY(-2px); background: rgba(255,255,255,.2); color: #fff; }
+
+    main { padding: 12px clamp(22px, 6vw, 70px) 60px; }
+    section { padding-top: 32px; scroll-margin-top: 20px; }
+    h2 { display: flex; align-items: center; gap: 12px; margin: 0 0 18px; color: var(--ink); font-size: 1.35rem; letter-spacing: .015em; line-height: 1.3; }
+    h2::before { width: 5px; height: 23px; border-radius: 5px; background: var(--accent); content: ""; }
+    h3 { margin: 0 0 6px; color: #17314b; font-size: 1.1rem; line-height: 1.4; }
+    p { margin: 0 0 14px; }
+    .summary { color: #34445a; }
+
+    .skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 0; list-style: none; }
+    .skills li { padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px; background: #fbfdff; color: #46566b; }
+    .skills strong { color: var(--ink); }
+
+    .experience { display: grid; gap: 16px; }
+    .job { padding: 22px 24px; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; background: #fff; }
+    .job-meta { margin: 0 0 12px; color: var(--muted); font-weight: 600; }
+    .job p { margin-bottom: 12px; }
+    .job ul, .plain-list { margin: 10px 0 0; padding-left: 22px; }
+    .job li, .plain-list li { margin: 8px 0; padding-left: 3px; }
+    li::marker { color: var(--accent); }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td { padding: 14px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { background: #edf5f8; color: #18374f; font-weight: 700; }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:nth-child(even) { background: #f8fbfd; }
+
+    @media (max-width: 700px) {
+      .page { width: 100%; margin: 0; border: 0; border-radius: 0; }
+      .hero { padding-bottom: 36px; }
+      main { padding-bottom: 40px; }
+      .skills { grid-template-columns: 1fr; }
+      .job { padding: 18px; }
+      table { min-width: 620px; }
+    }
+
+    @media print {
+      body { background: #fff; color: #111; font-size: 10pt; }
+      .page { width: 100%; margin: 0; border: 0; border-radius: 0; box-shadow: none; }
+      .hero { padding: 26px; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      main { padding: 0 26px 26px; }
+      section { padding-top: 20px; break-inside: auto; }
+      .job, .table-wrap, .skills li { break-inside: avoid; }
+      a { color: inherit; }
+      .download { border-color: #fff; }
+    }
+      :root {
+      --ink: #263445;
+      --muted: #687789;
+      --accent: #425f78;
+      --accent-soft: #f0f3f6;
+      --paper: #ffffff;
+      --canvas: #ffffff;
+      --line: #dce1e6;
+      --hero: #ffffff;
+      --hero-end: #ffffff;
+      --shadow: none;
+    }
+    .page { width: min(1060px, calc(100% - 40px)); margin: 0 auto; border: 0; border-radius: 0; box-shadow: none; }
+    .hero { border-bottom: 1px solid var(--line); background: #ffffff; color: var(--ink); }
+    .hero::after { display: none; }
+    .role { color: #425f78; }
+    .contact { color: #526174; }
+    .contact strong { color: var(--ink); }
+    .contact a { color: #365f7d; }
+    .download { border-color: #b7c3ce; background: transparent; color: #263445; }
+    .download:hover { background: #f0f3f6; color: #17243b; }
+    h2::before { width: 3px; background: #647d92; }
+    .skills { gap: 0 24px; }
+    .skills li { padding: 14px 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; }
+    .job { border: 0; border-top: 1px solid var(--line); border-left: 0; border-radius: 0; background: transparent; padding: 20px 0; }
+    th { background: #f4f6f8; color: #263445; }
+    tbody tr:nth-child(even) { background: #fafbfc; }
+    @media (max-width: 700px) { .page { width: 100%; } }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="hero-content">
+        <h1>SOMANATH PANDAVA</h1>
+        <p class="role">Senior DevOps Lead | SRE Lead | Assistant Consultant | Tata Consultancy Services</p>
+        <p class="contact"><span><strong>Location:</strong> Bengaluru, India | Sydney, Australia 🛫| <strong>Total Work Experience:</strong> 13 Years</span></p>
+        <p class="contact"><span><strong>Email:</strong> <a href="mailto:somanath959@gmail.com">somanath959@gmail.com</a> &nbsp;| <a href="mailto:somanath.pandava@gmail.com">somanath.pandava@gmail.com</a> &nbsp;| <strong>Phone:</strong> +91-9849545776</span></p>
+        <p class="contact"><span><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/somanath-pandava">linkedin.com/in/somanath-pandava</a> <strong>GitHub</strong>: <a href="https://somanathpandava.github.io/">somanathpandava.github.io</a></span></p>
+        <a class="download" href="20261208_Somanath_Pandava_Resume.pdf" download>Download: Resume (PDF)</a>
+      </div>
+    </header>
+
+    <main>
+      <section>
+        <h2>PROFILE SUMMARY</h2>
+        <div class="summary">
+          <p>Results-driven Senior Technical Lead, DevOps Specialist, and Site Reliability Engineering (SRE) Lead with13 years of enterprise IT experience, distinguished by 4.5 years of high-impact onshore client-facing delivery and client relationship management in Sydney, Australia. Proven record in cross-functional leadership and people management—mentoring, upskilling, and leading engineering teams of up to 10 members while managing senior executive stakeholder relationships across business and technology functions. Seasoned in architecting scalable AWS cloud infrastructure, building automated CI/CD pipelines, driving enterprise observability, and ensuring 99.9% uptime SLA compliance across a mission-critical portfolio of 100+ banking back-office payments applications and Blue Prism Robotic Platform Automation.</p>
+          <p>Demonstrated success directing complex database consolidations and high-availability architecture with 150+ legacy SQL and MS Access databases migrated onto SQL Server 2022 with zero unscheduled downtime, modernizing 70+ legacy VB6 desktop applications to AWS cloud-native web architecture (.NET 8, React, Next.js, Node.js), Power platform, PEGA and VB.NET desktop applications, deploying Copilot agents and workflows. Expert in governance, service continuity planning, vulnerability management, Capacity planning, and system control hardening to satisfy stringent banking audits.</p>
+        </div>
+      </section>
+
+      <section>
+        <h2>PROGRAMMING SKILLS &amp; CORE COMPETENCIES</h2>
+        <ul class="skills">
+          <li><strong>Core Support, Observability &amp; Reliability:</strong> Site Reliability Engineering (SRE), Observability &amp; Monitoring (Telemetry, Prometheus, Grafana, PagerDuty), Enterprise Resiliency &amp; Service Continuity Planning, Chaos Event Planning &amp; Testing, Disaster Recovery (DR) Drills &amp; Execution, Resiliency Testing &amp; Chaos Engineering, High Availability (HA) Architecture, Error Budgeting &amp; SLA/SLO/SLI Governance (99.9% uptime SLA compliance), L3 Application &amp; Product Support, Major Incident Management (P1/P2), Root Cause Analysis (RCA), MTTR Reduction, Capacity Planning, Debugging &amp; Code Remediation, Permanent Fixes, Blameless Post-Mortems, Technical Documentation &amp; Runbooks, Peer Training &amp; Technical Mentorship</li>
+          <li><strong>Databases, High Availability &amp; Data Engineering:</strong> Microsoft SQL Server (2008 R2 to 2022), SQL Server Always On Availability Groups, Advanced T-SQL Query Optimization &amp; Performance Tuning, SSIS (SQL Server Integration Services – Control Flow &amp; Data Flow architecture, Error Handling), DTS, Oracle SQL Developer (11g/12c/19c), Teradata SQL, Azure Data Studio, MS Access DB &amp; VBA Macros, ETL Architecture</li>
+          <li><strong>DevOps, CI/CD, DevSecOps &amp; Orchestration:</strong> GitHub Actions, GitHub Cloud, Version Control (Git), Docker, Automated Deployments, Workflow Orchestration, Artifact Management (JFrog Artifactory), Code Quality &amp; Static Analysis (SonarQube), AutoSys (CA WA/AE), CA XCOM, Release Management, Zero-Downtime Deployments, SDLC Best Practices</li>
+          <li><strong>Security, Governance &amp; Audit:</strong> Vulnerability Management, System Control Hardening Planning &amp; Implementation, User Access Review (UAR) Auditing, Regulatory Compliance, Security Baseline Audits, Role-Based Access Control (RBAC)</li>
+          <li><strong>Programming Languages &amp; Web Frameworks:</strong> .NET 8, C#, ASP.NET, .NET Core, .NET Framework, Node.js, Next.js, React.js, JavaScript, HTML5/CSS3, Python, PowerShell, VB.NET, VB6, VBA, Java/J2EE (Jakarta EE), Spring Boot, C Programming, REST APIs, RESTful APIs, JSON, XML</li>
+          <li><strong>Cloud &amp; Automation:</strong> Amazon Web Services (EC2, ECS, S3, IAM, CloudWatch, VPC, Route53, Hybrid Cloud Integration), Windows Server (2008 R2, 2016, 2019, 2022), IIS Web Server, VMware, Claude Code, Codex, Blue Prism RPA (v5/v6), Microsoft Power Platform (Power Apps, Power Automate, Power Fx), Copilot Studio (Apps, Agent, Workflow Design), IBM MQ Messaging</li>
+          <li><strong>Enterprise Platforms &amp; ERP:</strong> Oracle PeopleSoft HCM 9.1 (Absence Management, Core HR, Global Payroll, Time &amp; Labor, PeopleTools), Service Domain Modeling</li>
+          <li><strong>Methodologies &amp; Collaboration Tools:</strong> Jira, Confluence, ServiceNow, Agile (Scrum/Kanban), Waterfall, Sprint Ceremonies, PuTTY, SSMS, Visual Studio, ITIL v3/2011 Service Operations</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>WORK EXPERIENCE</h2>
+        <div class="experience">
+          <article class="job">
+            <h3>Role: SRE Lead | Current Designation: Assistant Consultant</h3>
+            <p class="job-meta"><strong>Tata Consultancy Services,</strong> <strong>Sydney</strong> <strong>and</strong> <strong>Bangalore</strong> <strong>|</strong> <strong>September 2022 – Present | 4 Years</strong> <strong>3</strong> <strong>Month</strong></p>
+            <p><em>(September 2022 – June 2024: Sydney, Australia | July 2024 – Present: Bangalore, India)</em></p>
+            <p><strong>Client:</strong> Leading Australian Retail Bank | <strong>Project:</strong> Back-Office Payments &amp; Platform Modernization</p>
+            <ul>
+              <li><strong>Team &amp; People Leadership:</strong> Lead, mentor, and coach an engineering team of 10 supporting a mission-critical portfolio of 100+ back-office payments applications, ensuring 99.9% uptime SLA compliance; conduct regular peer training, knowledge-sharing sessions, and technical upskilling on SRE, cloud, and modern CI/CD practices; drive talent development and performance reviews.</li>
+              <li><strong>Client Relationship &amp; Stakeholder Management:</strong> Serve as the primary senior technical liaison for client executive leadership and enterprise architects; manage client expectations, lead steering meetings, and proactively align engineering roadmap with client strategic business goals.</li>
+              <li><strong>Cloud Modernization &amp; Web Uplift:</strong> Direct the technical modernization of 20+ desktop applications to modern, responsive web applications hosted on AWS utilizing .NET 8, C#, React, Next.js, Node.js, and secure REST APIs &amp; RESTful APIs.</li>
+              <li><strong>Agentic AI &amp; MCP Server Architecture:</strong> Design and deploy agentic AI workflows using Claude Code and Microsoft Copilot Studio, augmenting developer productivity and operational triage across banking services.</li>
+              <li><strong>Production Machine Learning Deployment:</strong> Successfully deployed Machine Learning Optical Character Recognition (OCR) technology for automated bank cheque processing, eliminating manual validation overhead and accelerating turnaround times.</li>
+              <li><strong>DevSecOps, CI/CD &amp; Artifact Management:</strong> Establish automated deployment pipelines and workflow orchestration with GitHub Actions, SonarQube code quality scans, and Artifactory repository governance, reducing production deployment cycle times by 35%.</li>
+              <li><strong>Database Architecture, High Availability &amp; Zero-Downtime Modernization:</strong> Directed the uplift and consolidation of 150+ Microsoft SQL Server 2008 R2 databases onto a consolidated SQL Server 2022 infrastructure utilizing SQL Server Always On Availability Groups for resilient disaster recovery and zero unscheduled downtime; re-engineered complex queries and SSIS ETL packages, improving batch transaction processing speeds by 40%.</li>
+              <li><strong>Incident &amp; Reliability Governance:</strong> Spearhead L3 incident management and root cause analysis (RCA) for high-impact production incidents across payment exceptions, cheque processing, dishonors, direct debit disputes, payment recalls, ATM/card disputes, unallocated funds, reconciliations, and regulatory compliance reporting.</li>
+              <li><strong>Observability &amp; Alerting Frameworks:</strong> Implement full-stack observability and incident alerting frameworks using Prometheus, Grafana, and PagerDuty to streamline proactive monitoring and drastically reduce MTTR.</li>
+              <li><strong>Enterprise ETL Pipeline Architecture:</strong> Architected and enhanced enterprise ETL pipelines using SQL Server Integration Services (SSIS), Visual Studio, and SSMS, designing complex Control Flow logic and high-throughput Data Flow tasks with robust Error Handling for seamless Data Integration.</li>
+              <li><strong>Infrastructure Uplift &amp; End-of-Life Remediation:</strong> Delivered uplift of a large fleet of 20+ Windows Servers, 2008 End of Life infrastructure to latest Windows Server 2022 and migrated applications to NetApps cloud latest infrastructure.</li>
+              <li><strong>Security, Audit &amp; Service Continuity:</strong> Lead user access review (UAR) audits, system control hardening planning and execution, vulnerability remediation, and service continuity/disaster recovery planning to comply with stringent banking regulations.</li>
+            </ul>
+          </article>
+
+          <article class="job">
+            <h3>Role: Technical Lead &amp; Process Lead | Designation: IT Analyst</h3>
+            <p class="job-meta"><strong>Tata Consultancy Services, Sydney and Bangalore</strong> <strong>|</strong> <strong>January 2018 – August 2022 | 4 Years 8 Months</strong></p>
+            <p><em>(January 2018 – May 2020: Sydney, Australia | June 2020 – August 2022: Bangalore, India)</em></p>
+            <p><strong>Client:</strong> Leading Australian Retail Bank | <strong>Project:</strong> Banking Operations and Robotic Automation</p>
+            <ul>
+              <li><strong>Robotic Workforce Onboarding:</strong> Successfully led the onboarding and management of 300+ Blue Prism RPA bots to support back-office payment operations with 100% platform availability.</li>
+              <li><strong>Enterprise System Upgrade:</strong> Planned and executed the Blue Prism V5 to V6 upgrade across production environments using Agile methodologies without business disruption.</li>
+              <li><strong>Client-Facing Advisory &amp; Onshore Relationship Management:</strong> Acted as the trusted onshore client partner and advisor in Sydney, managing daily stakeholder relationships across business operations, technology leads, and executive teams; led requirement workshops and process acquisition with zero friction after 4 top-performing years in Bangalore.</li>
+              <li><strong>People Leadership &amp; Cross-Border Collaboration:</strong> Directed offshore-onshore handoffs, trained and mentored team members across Bangalore and Sydney on banking processes, RPA bot governance, and technical support frameworks.</li>
+              <li><strong>Application Modernization &amp; SME:</strong> Served as Technical Lead and Subject Matter Expert (SME) for 50+ legacy application uplift and re-platforming initiatives to Power Apps, PEGA platform, and modern VB.NET version, enhancing scalability and maintainability.</li>
+              <li><strong>ETL Interface Channel Architecture:</strong> Architected ETL interface channels and optimized complex SQL Server queries, T-SQL jobs, and SSIS packages, improving batch transaction processing speeds by 40%.</li>
+              <li><strong>Domain Operations Excellence:</strong> Managed functional payments day-2 operations including payment exceptions, cheque processing, dishonors, direct debit disputes, payment recalls, ATM/card disputes, postal banking, unallocated funds, unclaimed monies, compliance reporting, and reconciliations.</li>
+            </ul>
+          </article>
+
+          <article class="job">
+            <h3>Role: Functional Analyst &amp; Developer | Designation: Systems Engineer</h3>
+            <p class="job-meta"><strong>Tata Consultancy Services, Bangalore, India</strong> <strong>|</strong> <strong>November 2014 – December 2017 | 3 Years 1 Month</strong></p>
+            <p><strong>Client:</strong> Leading Australian Retail Bank | <strong>Project:</strong> PeopleSoft HCM Application &amp; Enterprise Support</p>
+            <ul>
+              <li><strong>PeopleSoft ERP Customization &amp; Overhaul:</strong> Displayed great expertise in PeopleSoft HR application enhancement by rebuilding a complete functionality in the Absence Management module (specifically rebuilding Maternity/Paternity Leave module for Australia) as per customer enterprise standards and business rules with zero defects during live production.</li>
+              <li><strong>Functional Analysis &amp; Module Leadership:</strong> Performed role of Functional Expert and Analyst with specialization in Core HR, Absence Management, Time &amp; Labor, and Global Payroll modules.</li>
+              <li><strong>Integration &amp; Core Development:</strong> Contributed as Developer in PeopleSoft HCM 9.1 enhancement and integration projects. Developed and debugged SQL scripts, Application Engine programs, SQR, and web service integrations connecting HCM with upstream/downstream enterprise applications.</li>
+              <li><strong>Database &amp; ETL Engineering:</strong> Developed database solutions across Oracle SQL, SQR, MS SQL Server, DTS, SSIS packages, and MS Access Database applications.</li>
+              <li><strong>Batch Scheduling &amp; Configuration:</strong> Built developer expertise in AutoSys Batch programming (CA WA/AE, PuTTY) and CA XCOM configuration for high-volume automated batch feeds.</li>
+              <li><strong>ITIL Service Management:</strong> Delivered L2/L3 application and database support, leading Root Cause Analysis (RCA) and query Performance Tuning to resolve production batch bottlenecks within strict SLA timelines following ITIL standards (Incident, Problem, and Change Management).</li>
+            </ul>
+          </article>
+
+          <article class="job">
+            <h3>Role: Support Engineer | Designation: Assistant Systems Engineer</h3>
+            <p class="job-meta"><strong>Tata Consultancy Services, Bangalore, India</strong> <strong>|</strong> <strong>November 2013 – October 2014 | 1 Year</strong></p>
+            <p><strong>Client:</strong> Leading Australian Retail Bank | <strong>Project:</strong> PeopleSoft HCM Application &amp; Enterprise Support</p>
+            <ul>
+              <li><strong>Core Module Support:</strong> Assisted in daily production support and bug fixing across PeopleSoft HCM modules (Core HR, Absence Management, and Employee Self Service).</li>
+              <li><strong>SQL &amp; Reporting Development:</strong> Developed basic SQL queries and automated reporting scripts using Oracle SQL and MS Access database macros.</li>
+              <li><strong>Web Application Development:</strong> Developed a Java Full Stack web application utilizing Jakarta EE and enterprise web technologies.</li>
+              <li><strong>Batch Monitoring &amp; Incident Triage:</strong> Monitored batch jobs and interface execution, logging incident tickets and collaborating with senior engineers for rapid root cause identification.</li>
+              <li><strong>Enterprise Processes:</strong> Participated in foundational ITIL training and adhered to structured Incident, Problem, and Change Management workflows.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <h2>TECHNOLOGY AND TOOLS</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th><strong>Category</strong></th><th><strong>Details &amp; Technical Proficiencies</strong></th></tr></thead>
+            <tbody>
+              <tr><td><strong>Software Products &amp; Platforms</strong></td><td>MS SQL Server (2008 R2 – 2022), SQL Server Always On Availability Groups, SQL Server Integration Services (SSIS), SQL Server Agent, AWS (EC2, ECS, S3), Blue Prism Robotic Automation (V5/V6), Oracle PeopleSoft HCM 9.1, Oracle SQL 12c &amp; 19c, CA WA-AutoSys, CA XCOM, Windows Server (2008 R2 – 2022), IIS Web Server, Node.js, Next.js, React.js, RESTful APIs / REST APIs</td></tr>
+              <tr><td><strong>Software Tools &amp; IDEs</strong></td><td>Visual Studio, SQL Server Management Studio (SSMS), Git, GitHub, GitHub Actions, Microsoft Power Apps, MS Power Automate, Claude Code, Microsoft Copilot, Copilot Studio Agents &amp; Workflows, People Tools, Oracle SQL Developer, PuTTY, WinSCP, Jira, Confluence, ServiceNow, Azure Data Studio, SonarQube, JFrog Artifactory, Grafana, Prometheus, PagerDuty, npm</td></tr>
+              <tr><td><strong>Delivery Methods &amp; Practices</strong></td><td>Agile/Scrum, Kanban, Waterfall, CI/CD Automation, Zero-Downtime Deployments, High Availability &amp; Disaster Recovery Architecture, ETL Architecture &amp; Data Integration, T-SQL Performance Tuning, Major Incident Management (P1/P2) &amp; Root Cause Analysis (RCA), ITIL v3/2011 Service Operations, Regulatory Compliance &amp; Auditing, Vulnerability Management, System Control Hardening, Service Continuity Planning</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2>EDUCATION QUALIFICATION</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th><strong>Qualification &amp; Year</strong></th><th><strong>Institute / University</strong></th><th><strong>Specialization / Major</strong></th></tr></thead>
+            <tbody>
+              <tr><td><strong>Bachelor of Technology (2009 – 2013) – 77%</strong></td><td>Sree Vidyanikethan Engineering College, Tirupati (Affiliated to JNTU Anantapur, Andhra Pradesh)</td><td>Electrical and Electronics Engineering (EEE)</td></tr>
+              <tr><td><strong>Intermediate Board, A.P. (2007 – 2009) – 96%</strong></td><td>Sri Chaitanya (Sai Bharathi) Junior College, Vijayawada, Andhra Pradesh</td><td>Mathematics, Physics and Chemistry (MPC)</td></tr>
+              <tr><td><strong>Secondary School Education (2001 – 2007) – 93%</strong></td><td>Andhra Pradesh Residential School, Perur, Anantapur, Andhra Pradesh</td><td>Mathematics, General Sciences and Social Studies</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2>ACHIEVEMENTS AND AWARDS</h2>
+        <ul class="plain-list">
+          <li><strong>Quarterly CEO Excellence Award (December 2026):</strong> Awarded for outstanding outcome delivering 20+ legacy application uplifts to modern platforms in the Payments Operations Transformation team.</li>
+          <li><strong>Quarterly CEO Excellence Award (January 2025):</strong> Awarded for outstanding outcome delivering 50+ legacy application uplifts to modern platforms in the Payments Operations Transformation team.</li>
+          <li><strong>Quarterly CEO Excellence Award (January 2024):</strong> Awarded for on-time and Zero-Downtime migration of 150+ databases to MS SQL Server 2022 in the Payments Service Operations team.</li>
+          <li><strong>Leadership Promotion (2020):</strong> Promoted to Team Lead running business processes while serving as Tech SME across project engagements.</li>
+          <li><strong>Sydney International Deputation (2018):</strong> After 4 top-performing years in Bangalore, selected for a multi-year international deputation to Sydney, Australia with promotion as IT Analyst.</li>
+          <li><strong>Client Recognition:</strong> Multiple "Commitment, Care and Courage" awards from banking customer leadership for critical payments service recovery and operational excellence.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>CERTIFICATIONS</h2>
+        <ul class="plain-list">
+          <li>Generative AI Foundation (Internal Certificate)</li>
+          <li>AWS Cloud Computing Foundation (Internal Certificate)</li>
+          <li>Agile Way of Working (AWOW) Foundation (Internal Certification)</li>
+          <li>Lean Six Sigma (LSS) (Internal Certification)</li>
+          <li>ITIL-2011 Foundation (Service Management Operations)</li>
+          <li>TCS-MasterCraft Advanced User and Tester (Internal Certified)</li>
+          <li>Target / In-Progress: AWS Certified Solutions Architect – Associate</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
