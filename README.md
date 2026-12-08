@@ -7,6 +7,8 @@
 
 **LinkedIn:** [linkedin.com/in/somanath-pandava](https://www.linkedin.com/in/somanath-pandava) **GitHub**: [somanathpandava.github.io](https://somanathpandava.github.io/)
 
+**Download:** [Resume (PDF)](20261208_Somanath_Pandava_Resume.pdf)
+
 ---
 ## PROFILE SUMMARY
 Results-driven Senior Technical Lead, DevOps Specialist, and Site Reliability Engineering (SRE) Lead with13 years of enterprise IT experience, distinguished by 4.5 years of high-impact onshore client-facing delivery and client relationship management in Sydney, Australia. Proven record in cross-functional leadership and people management—mentoring, upskilling, and leading engineering teams of up to 10 members while managing senior executive stakeholder relationships across business and technology functions. Seasoned in architecting scalable AWS cloud infrastructure, building automated CI/CD pipelines, driving enterprise observability, and ensuring 99.9% uptime SLA compliance across a mission-critical portfolio of 100+ banking back-office payments applications and Blue Prism Robotic Platform Automation.
