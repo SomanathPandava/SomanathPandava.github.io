@@ -3,11 +3,9 @@
 
 **Location:** Bengaluru, India | Sydney, Australia 🛫| **Total Work Experience:** 13 Years
 
-**Email:** [somanath959@gmail.com](mailto:somanath959@gmail.com)  | [somanath.pandava@gmail.com](mailto:somanath.pandava@gmail.com)  | **Phone:** [redacted]
+**Email:** [somanath959@gmail.com](mailto:somanath959@gmail.com)  | [somanath.pandava@gmail.com](mailto:somanath.pandava@gmail.com)  | **Phone:** +91-xxxxxxxxxx
 
 **LinkedIn:** [linkedin.com/in/somanath-pandava](https://www.linkedin.com/in/somanath-pandava) **GitHub**: [somanathpandava.github.io](https://somanathpandava.github.io/)
-
-**Download:** [Resume (PDF)](20261208_Somanath_Pandava_Resume.pdf)
 
 ---
 ## PROFILE SUMMARY
@@ -126,8 +124,6 @@ Demonstrated success directing complex database consolidations and high-availabi
 | **Qualification & Year** | **Institute / University** | **Specialization / Major** |
 | :--- | :--- | :--- |
 | **Bachelor of Technology (2009 – 2013) – 77%** | Sree Vidyanikethan Engineering College, Tirupati (Affiliated to JNTU Anantapur, Andhra Pradesh) | Electrical and Electronics Engineering (EEE) |
-| **Intermediate Board, A.P. (2007 – 2009) – 96%** | Sri Chaitanya (Sai Bharathi) Junior College, Vijayawada, Andhra Pradesh | Mathematics, Physics and Chemistry (MPC) |
-| **Secondary School Education (2001 – 2007) – 93%** | Andhra Pradesh Residential School, Perur, Anantapur, Andhra Pradesh | Mathematics, General Sciences and Social Studies |
 ## ACHIEVEMENTS AND AWARDS
 - **Quarterly CEO Excellence Award (December 2026):** Awarded for outstanding outcome delivering 20+ legacy application uplifts to modern platforms in the Payments Operations Transformation team.
 
