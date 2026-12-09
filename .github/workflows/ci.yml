@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   profile:
-    name: Validate profile and resume
+    name: Validate site integrity
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -19,24 +19,112 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Check the resume download in the README
-        shell: pwsh
+      - name: Validate HTML pages and local links
+        shell: bash
         run: |
-          $readme = Get-Content -LiteralPath README.md -Raw -Encoding utf8
-          $links = [regex]::Matches($readme, '\]\((?<file>(?![a-zA-Z]+:|/)[^()\r\n]+?\.pdf)\)', 'IgnoreCase')
-          if ($links.Count -eq 0) {
-            throw 'README.md must link to the resume PDF in this repository.'
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import unquote, urlsplit
+          import re
+          import sys
+
+          ROOT = Path.cwd().resolve()
+          VOID_ELEMENTS = {
+              "area", "base", "br", "col", "embed", "hr", "img", "input",
+              "link", "meta", "param", "source", "track", "wbr",
           }
-          foreach ($link in $links) {
-            $path = [Uri]::UnescapeDataString($link.Groups['file'].Value)
-            $file = Get-Item -LiteralPath $path -ErrorAction Stop
-            $stream = $file.OpenRead()
-            try {
-              $header = New-Object byte[] 5
-              if ($stream.Read($header, 0, 5) -ne 5 -or [Text.Encoding]::ASCII.GetString($header) -ne '%PDF-') {
-                throw "The linked file '$path' has an invalid PDF header."
-              }
-            } finally {
-              $stream.Dispose()
-            }
-          }
+
+          class PageParser(HTMLParser):
+              def __init__(self):
+                  super().__init__(convert_charrefs=True)
+                  self.open_elements = []
+                  self.started = set()
+                  self.ended = set()
+                  self.ids = set()
+                  self.links = []
+                  self.errors = []
+
+              def handle_starttag(self, tag, attrs):
+                  self.started.add(tag)
+                  attributes = dict(attrs)
+                  element_id = attributes.get("id")
+                  if element_id:
+                      if element_id in self.ids:
+                          self.errors.append(f"duplicate id '{element_id}'")
+                      self.ids.add(element_id)
+                  for name in ("href", "src"):
+                      value = attributes.get(name)
+                      if value:
+                          self.links.append(value)
+                  if tag not in VOID_ELEMENTS:
+                      self.open_elements.append(tag)
+
+              def handle_endtag(self, tag):
+                  self.ended.add(tag)
+                  if tag in VOID_ELEMENTS:
+                      return
+                  if not self.open_elements or self.open_elements[-1] != tag:
+                      self.errors.append(f"unexpected closing tag </{tag}>")
+                      return
+                  self.open_elements.pop()
+
+          pages = sorted(
+              path for path in ROOT.rglob("*.html")
+              if ".git" not in path.relative_to(ROOT).parts
+          )
+          if not pages:
+              sys.exit("No HTML pages found.")
+
+          parsed_pages = {}
+          failures = []
+          for page in pages:
+              text = page.read_text(encoding="utf-8-sig")
+              parser = PageParser()
+              parser.feed(text)
+              parser.close()
+              relative = page.relative_to(ROOT)
+              if not re.match(r"\s*<!doctype\s+html\b", text, re.IGNORECASE):
+                  parser.errors.append("missing HTML5 doctype")
+              for tag in ("html", "head", "body"):
+                  if tag not in parser.started or tag not in parser.ended:
+                      parser.errors.append(f"missing <{tag}> or </{tag}>")
+              if parser.open_elements:
+                  parser.errors.append("unclosed element(s): " + ", ".join(parser.open_elements))
+              if parser.errors:
+                  failures.extend(f"{relative}: {error}" for error in parser.errors)
+              parsed_pages[page.resolve()] = parser
+
+          for page in pages:
+              parser = parsed_pages[page.resolve()]
+              for link in parser.links:
+                  url = urlsplit(link)
+                  if url.scheme or url.netloc:
+                      continue
+                  target_path = unquote(url.path)
+                  if target_path.startswith("/"):
+                      target = ROOT / target_path.lstrip("/")
+                  elif target_path:
+                      target = page.parent / target_path
+                  else:
+                      target = page
+                  target = target.resolve()
+                  try:
+                      target.relative_to(ROOT)
+                  except ValueError:
+                      failures.append(f"{page.relative_to(ROOT)}: local link escapes the site root: {link}")
+                      continue
+                  if target.is_dir():
+                      target = target / "index.html"
+                  if not target.is_file():
+                      failures.append(f"{page.relative_to(ROOT)}: local target does not exist: {link}")
+                      continue
+                  if url.fragment and target.suffix.lower() == ".html":
+                      target_parser = parsed_pages.get(target.resolve())
+                      if target_parser and unquote(url.fragment) not in target_parser.ids:
+                          failures.append(f"{page.relative_to(ROOT)}: missing fragment target in {link}")
+
+          if failures:
+              sys.exit("\n".join(failures))
+          print(f"Validated {len(pages)} HTML page(s) and their local links.")
+          PY
