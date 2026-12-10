@@ -125,9 +125,32 @@
       a { color: inherit; }
       .theme-switcher { display: none; }
     }
+
+    .page-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 1rem;
+      justify-content: center;
+      padding: 20px clamp(22px, 6vw, 70px) 24px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .page-footer a:focus-visible {
+      outline: 3px solid #b9e8e8;
+      outline-offset: 3px;
+    }
+
+    @media print {
+      .page-footer {
+        display: none;
+      }
+    }
   </style>
 </head>
-<body>
+<body id="top">
   <div class="page">
     <header class="hero">
       <div class="hero-content">
@@ -287,6 +310,17 @@
         </ul>
       </section>
     </main>
+    <footer class="page-footer">
+      <span>&copy; 2026 Somanath Pandava</span>
+      <span aria-hidden="true">&middot;</span>
+      <a href="#top">Back to top</a>
+      <span aria-hidden="true">&middot;</span>
+      <a href="mailto:somanath959@gmail.com">Email</a>
+      <span aria-hidden="true">&middot;</span>
+      <a href="https://www.linkedin.com/in/somanath-pandava" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <span aria-hidden="true">&middot;</span>
+      <a href="https://somanathpandava.github.io/" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </footer>
   </div>
 </body>
 </html>

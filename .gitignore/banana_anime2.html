@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Banana Rain</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      background: #fff8dc;
+      color: #342b12;
+      font-family: "Trebuchet MS", sans-serif;
+    }
+    main { text-align: center; padding: 1rem; }
+    h1 { font-size: clamp(2.5rem, 9vw, 5rem); margin: 0 0 1rem; }
+    button {
+      border: 2px solid currentColor;
+      border-radius: 2rem;
+      padding: .8rem 1.4rem;
+      background: #ffdc55;
+      color: inherit;
+      font: inherit;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    a { display: block; width: fit-content; margin: 1.5rem auto 0; color: inherit; }
+    #rain { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+    .particle {
+      position: absolute;
+      top: -1.5em;
+      line-height: 1;
+      animation: fall linear both;
+    }
+    .slice {
+      width: .9em;
+      height: .75em;
+      border: .08em solid #e4b948;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, #b68a46 10%, #ffe291 15%, #fff4ba 65%, #f4d578);
+    }
+    @keyframes fall { to { transform: translateY(calc(100vh + 3em)) rotate(250deg); } }
+    @media (prefers-reduced-motion: reduce) {
+      .particle { top: var(--rest-position); animation-name: fade; }
+      @keyframes fade { to { opacity: 0; } }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Banana Rain</h1>
+    <button id="banana-trigger" type="button">🍌 Make it rain</button>
+    <a href="index.html">Back to home</a>
+  </main>
+  <div id="rain" aria-hidden="true"></div>
+  <script>
+    const rain = document.getElementById('rain');
+    document.getElementById('banana-trigger').addEventListener('click', () => {
+      for (let i = 0; i < 35; i++) {
+        const particle = document.createElement('span');
+        particle.className = 'particle';
+        if (Math.random() < 0.5) {
+          particle.textContent = '🍌';
+        } else {
+          particle.classList.add('slice');
+        }
+        particle.style.left = Math.random() * 97 + '%';
+        particle.style.fontSize = 20 + Math.random() * 20 + 'px';
+        particle.style.animationDuration = 2 + Math.random() * 2 + 's';
+        particle.style.animationDelay = Math.random() * 0.5 + 's';
+        particle.style.setProperty('--rest-position', Math.random() * 95 + '%');
+        particle.addEventListener('animationend', () => particle.remove(), { once: true });
+        rain.appendChild(particle);
+      }
+    });
+  </script>
+</body>
+</html>
