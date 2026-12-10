@@ -1,0 +1,175 @@
+To recreate that exact effect—where 3D-style banana bunches, single bananas, peeled bananas, and round banana slices fall from the sky and pile up with real collisions at the bottom of the screen—you need a 2D rigid-body physics engine like Matter.js paired with an HTML5 <canvas>.   
+image_ecec61.jpg
+
+Unlike simple CSS animations that pass through the bottom of the screen, Matter.js calculates gravity, rotation, restitution (bounciness), and rigid-body collisions so the bananas stack on top of each other along the bottom edge.   
+image_ecec61.jpg
+
+1. HTML & CSS Setup
+Include Matter.js via CDN, add a full-screen transparent <canvas> overlay (pointer-events: none so users can still click buttons underneath), and place your clickable banana bunch image.
+
+HTML
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Banana Physics Pile</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: #0b1021;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Clickable banana bunch trigger */
+    #banana-bunch-btn {
+      cursor: pointer;
+      width: 140px;
+      transition: transform 0.15s ease;
+      z-index: 10;
+    }
+    #banana-bunch-btn:active {
+      transform: scale(0.92);
+    }
+
+    /* Full-screen physics canvas overlay */
+    #physics-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none; /* Allows clicks through empty canvas space */
+      z-index: 9999;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Replace with your 3D banana bunch PNG -->
+  <img id="banana-bunch-btn" src="banana-bunch.png" alt="Click for bananas" />
+  <canvas id="physics-canvas"></canvas>
+
+</body>
+</html>
+2. Physics Engine & Sprite Spawner (JavaScript)
+This script builds invisible walls along the bottom, left, and right edges of the viewport and spawns textured rigid bodies (matching each sprite's approximate shape—circles for slices, rotated rectangles/capsules for whole and peeled bananas) whenever the bunch is clicked.   
+image_ecec61.jpg
+
+JavaScript
+const { Engine, Render, Runner, Bodies, Composite, Events } = Matter;
+
+// 1. Initialize Engine & Renderer
+const engine = Engine.create();
+const canvas = document.getElementById('physics-canvas');
+
+const render = Render.create({
+  canvas: canvas,
+  engine: engine,
+  options: {
+    width: window.innerWidth,
+    height: window.innerHeight,
+    wireframes: false,          // Render sprite textures instead of wireframes
+    background: 'transparent'
+  }
+});
+
+Render.run(render);
+Runner.run(Runner.create(), engine);
+
+// 2. Create Invisible Floor & Side Walls so bananas pile up at the bottom
+const wallThickness = 100;
+let ground = Bodies.rectangle(
+  window.innerWidth / 2,
+  window.innerHeight + wallThickness / 2,
+  window.innerWidth * 2,
+  wallThickness,
+  { isStatic: true, render: { visible: false } }
+);
+let leftWall = Bodies.rectangle(
+  -wallThickness / 2,
+  window.innerHeight / 2,
+  wallThickness,
+  window.innerHeight * 2,
+  { isStatic: true, render: { visible: false } }
+);
+let rightWall = Bodies.rectangle(
+  window.innerWidth + wallThickness / 2,
+  window.innerHeight / 2,
+  wallThickness,
+  window.innerHeight * 2,
+  { isStatic: true, render: { visible: false } }
+);
+
+Composite.add(engine.world, [ground, leftWall, rightWall]);
+
+// 3. Define your 3D PNG assets (transparent backgrounds)
+const bananaSprites = [
+  { texture: 'banana-bunch.png',  shape: 'circle', radius: 42, scale: 0.45 },
+  { texture: 'whole-banana.png',  shape: 'rect',   w: 95, h: 36, scale: 0.5 },
+  { texture: 'peeled-banana.png', shape: 'rect',   w: 75, h: 42, scale: 0.45 },
+  { texture: 'banana-slice.png',  shape: 'circle', radius: 28, scale: 0.4 },
+  { texture: 'peeled-chunk.png',  shape: 'rect',   w: 65, h: 28, scale: 0.45 }
+];
+
+// 4. Spawn a shower on click
+document.getElementById('banana-bunch-btn').addEventListener('click', () => {
+  const count = 45; // Number of items per click
+
+  for (let i = 0; i < count; i++) {
+    const item = bananaSprites[Math.floor(Math.random() * bananaSprites.length)];
+    const x = Math.random() * (window.innerWidth - 120) + 60;
+    const y = -Math.random() * 600 - 50; // Staggered heights above viewport
+    const sizeMultiplier = 0.75 + Math.random() * 0.55; // Randomize sizes
+
+    const commonOptions = {
+      restitution: 0.35, // Slight bounce when hitting the floor/pile
+      friction: 0.6,     // Prevents sliding infinitely flat
+      angle: Math.random() * Math.PI * 2,
+      render: {
+        sprite: {
+          texture: item.texture,
+          xScale: item.scale * sizeMultiplier,
+          yScale: item.scale * sizeMultiplier
+        }
+      }
+    };
+
+    let body;
+    if (item.shape === 'circle') {
+      body = Bodies.circle(x, y, item.radius * sizeMultiplier, commonOptions);
+    } else {
+      body = Bodies.rectangle(
+        x, y,
+        item.w * sizeMultiplier,
+        item.h * sizeMultiplier,
+        { ...commonOptions, chamfer: { radius: 14 } } // Rounded corners for natural stacking
+      );
+    }
+
+    Composite.add(engine.world, body);
+  }
+});
+
+// 5. Keep floor aligned on window resize
+window.addEventListener('resize', () => {
+  render.canvas.width = window.innerWidth;
+  render.canvas.height = window.innerHeight;
+  Matter.Body.setPosition(ground, {
+    x: window.innerWidth / 2,
+    y: window.innerHeight + wallThickness / 2
+  });
+  Matter.Body.setPosition(rightWall, {
+    x: window.innerWidth + wallThickness / 2,
+    y: window.innerHeight / 2
+  });
+});
+Key Details to Match the Visual Style
+Custom 3D PNGs: Render or export 5–6 distinct 3D clay/glossy sprites with transparent backgrounds: a banana bunch, a single unpeeled banana, a half-peeled banana, a round cross-section slice, and a curved white banana chunk.   
+image_ecec61.jpg
+
+Accurate Hitboxes (chamfer & circle): Using Bodies.circle for the round banana slices and chamfer: { radius: 14 } on rectangles ensures items roll and nestle into gaps rather than stacking like rigid boxes.   
+image_ecec61.jpg
+
+Cleanup Option: If users click repeatedly, performance stays smooth if you cap total bodies around 250 and fade out or remove the oldest bodies from engine.world.

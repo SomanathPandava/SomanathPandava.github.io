@@ -1,0 +1,121 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Banan Pile</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      background: #0b1021;
+      color: #fff3c1;
+      display: grid;
+      place-items: center;
+      font-family: system-ui, sans-serif;
+    }
+    main { position: relative; z-index: 1; text-align: center; }
+    h1 { font-size: clamp(1.8rem, 6vw, 3rem); }
+    button {
+      padding: .8rem 1.4rem;
+      border: 0;
+      border-radius: 2rem;
+      background: #ffdc55;
+      color: #241d08;
+      font: inherit;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:active { transform: scale(.96); }
+    a { display: block; width: fit-content; margin: 1rem auto; color: inherit; }
+    canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Banana Physics Pile</h1>
+    <button id="banana-bunch-btn" type="button">🍌 Drop bananas</button>
+    <a href="index.html">Back to home</a>
+  </main>
+  <canvas id="physics-canvas" aria-hidden="true"></canvas>
+  <script>
+    const canvas = document.getElementById('physics-canvas');
+    const context = canvas.getContext('2d');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const bananas = [];
+    let columns = [];
+    function updateColumns() {
+      const minColumnWidth = 44; // Minimum width per column in px
+      const width = canvas.clientWidth || window.innerWidth;
+      const count = Math.max(8, Math.floor(width / minColumnWidth));
+      columns = Array.from({ length: count }, () => 0);
+    }
+    let lastFrame = 0;
+    let frame = 0;
+
+    function draw(time) {
+      const dt = Math.min((time - lastFrame) / 1000, 0.05);
+      lastFrame = time;
+      const width = canvas.clientWidth;
+      const height = canvas.clientHeight;
+      const size = Math.min(44, width / columns.length, height / 12);
+      context.clearRect(0, 0, width, height);
+      context.font = size + 'px system-ui';
+      context.textAlign = 'center';
+      context.textBaseline = 'bottom';
+      let moving = false;
+      for (const banana of bananas) {
+        // Height above the reserved slot is measured in banana widths.
+        if (banana.lift > 0 || banana.speed > 0) {
+          banana.speed -= 60 * dt;
+          banana.lift += banana.speed * dt;
+          if (banana.lift <= 0 || reducedMotion.matches) {
+            banana.lift = 0;
+            banana.speed = reducedMotion.matches || banana.speed > -4 ? 0 : -banana.speed * 0.2;
+          }
+          moving ||= banana.lift > 0 || banana.speed > 0;
+        }
+        const x = (banana.column + 0.5) * width / columns.length;
+        const y = height - (banana.level * 0.7 + banana.lift) * size;
+        context.fillText('🍌', x, y);
+      }
+      frame = moving ? requestAnimationFrame(draw) : 0;
+    }
+
+    function repaint() {
+      if (frame) return;
+      lastFrame = performance.now();
+      frame = requestAnimationFrame(draw);
+    }
+
+    function resize() {
+      const scale = window.devicePixelRatio || 1;
+      canvas.width = Math.round(canvas.clientWidth * scale);
+      canvas.height = Math.round(canvas.clientHeight * scale);
+      context.setTransform(scale, 0, 0, scale, 0, 0);
+      updateColumns();
+      bananas.length = 0;
+      columns.fill(0);
+      repaint();
+    }
+
+    document.getElementById('banana-bunch-btn').addEventListener('click', () => {
+      if (bananas.length >= columns.length * 8) {
+        bananas.length = 0;
+        columns.fill(0);
+      }
+      for (let i = 0; i < 8; i++) {
+        const available = columns.map((_, index) => index).filter(index => columns[index] < 8);
+        if (available.length === 0) break;
+        const column = available[Math.floor(Math.random() * available.length)];
+        bananas.push({ column, level: columns[column]++, lift: 9 + Math.random() * 3, speed: 0 });
+      }
+      repaint();
+    });
+    window.addEventListener('resize', resize);
+    updateColumns();
+    resize();
+  </script>
+</body>
+</html>
