@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [Dev, main]
+    branches: [dev, main]
   pull_request:
-    branches: [Dev, main]
+    branches: [dev, main]
 
 permissions:
   contents: read
@@ -71,7 +71,7 @@ jobs:
 
           pages = sorted(
               path for path in ROOT.rglob("*.html")
-              if ".git" not in path.relative_to(ROOT).parts
+              if not any(part.startswith(".") for part in path.relative_to(ROOT).parts)
           )
           if not pages:
               sys.exit("No HTML pages found.")
