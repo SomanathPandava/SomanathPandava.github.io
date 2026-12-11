@@ -18,21 +18,6 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Somanath Pandava, Senior DevOps Lead and SRE Lead">
   <meta name="twitter:card" content="summary_large_image">
-  <script>
-    (function () {
-      var themes = ["professional", "dark", "minimal"];
-      var savedTheme = null;
-      try {
-        savedTheme = localStorage.getItem("profile-theme");
-      } catch (error) {
-        console.warn("Could not read the saved theme preference.", error);
-      }
-      var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-      document.documentElement.dataset.theme = themes.indexOf(savedTheme) >= 0
-        ? savedTheme
-        : (prefersDark ? "dark" : "professional");
-    })();
-  </script>
   <style>
     :root {
       color-scheme: light;
@@ -81,7 +66,7 @@
       --job-background: #fff;
     }
 
-    :root[data-theme="dark"] {
+    :root:has(#theme-dark:checked) {
       color-scheme: dark;
       --ink: #e8eef6;
       --muted: #a7b6c8;
@@ -106,7 +91,34 @@
       --job-background: var(--card);
     }
 
-    :root[data-theme="minimal"] {
+    @media (prefers-color-scheme: dark) {
+      :root:has(#theme-system:checked) {
+        color-scheme: dark;
+        --ink: #e8eef6;
+        --muted: #a7b6c8;
+        --accent: #61d6c6;
+        --accent-hover: #a8fff4;
+        --accent-soft: #173c42;
+        --paper: #111d2d;
+        --canvas: #091321;
+        --line: #2a3a4e;
+        --hero: #071323;
+        --hero-end: #123e50;
+        --heading: #e8f2fb;
+        --summary: #c2cede;
+        --card-text: #c2cede;
+        --card: #142337;
+        --card-alt: #142337;
+        --table-head: #1b3148;
+        --table-head-text: #e8f2fb;
+        --page-border: 1px solid var(--line);
+        --page-shadow: 0 18px 50px rgba(0, 0, 0, .28);
+        --skill-background: var(--card);
+        --job-background: var(--card);
+      }
+    }
+
+    :root:has(#theme-minimal:checked) {
       --ink: #263445;
       --muted: #687789;
       --accent: #425f78;
@@ -176,7 +188,7 @@
     .hero {
       position: relative;
       overflow: hidden;
-      padding: clamp(36px, 7vw, 78px) clamp(24px, 7vw, 76px) 48px;
+      padding: clamp(28px, 5vw, 56px) clamp(24px, 7vw, 76px) 32px;
       background: var(--hero-background);
       border-bottom: var(--hero-border);
       color: var(--hero-text);
@@ -198,17 +210,19 @@
 
     .hero-content { position: relative; z-index: 1; max-width: 900px; }
     h1 { margin: 0 0 8px; font-size: clamp(2rem, 4.5vw, 3.25rem); letter-spacing: -.04em; line-height: 1.12; }
-    .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
-    .theme-switcher { display: flex; flex-wrap: wrap; gap: 5px; }
-    .theme-switcher button, .print-button { min-height: 36px; padding: 5px 11px; border: 1px solid rgba(255,255,255,.45); border-radius: 999px; background: rgba(255,255,255,.08); color: var(--hero-text); cursor: pointer; font: inherit; font-size: .85rem; font-weight: 650; }
-    .theme-switcher button:hover, .print-button:hover { background: rgba(255,255,255,.18); }
-    .theme-switcher button[aria-pressed="true"] { border-color: #fff; background: #fff; color: #10233f; }
-    .theme-switcher button:focus-visible, .print-button:focus-visible { outline: 3px solid #b9e8e8; outline-offset: 3px; }
-    :root[data-theme="minimal"] .theme-switcher button, :root[data-theme="minimal"] .print-button { border-color: #cbd5df; background: #fff; color: #365f7d; }
-    :root[data-theme="minimal"] .theme-switcher button:hover, :root[data-theme="minimal"] .print-button:hover { background: #f0f3f6; color: #263445; }
-    :root[data-theme="minimal"] .theme-switcher button[aria-pressed="true"] { border-color: #263445; background: #263445; color: #fff; }
-    :root[data-theme="minimal"] .theme-switcher button:focus-visible, :root[data-theme="minimal"] .print-button:focus-visible { outline-color: #425f78; }
-    .role { margin: 0 0 25px; color: var(--role); font-size: clamp(1.05rem, 2.4vw, 1.35rem); font-weight: 650; }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .theme-switcher { display: flex; flex-wrap: wrap; gap: 5px; margin: 0; padding: 0; border: 0; }
+    .theme-switcher legend { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    .theme-switcher label { position: relative; display: inline-flex; min-height: 36px; align-items: center; padding: 5px 11px; border: 1px solid rgba(255,255,255,.45); border-radius: 999px; background: rgba(255,255,255,.08); color: var(--hero-text); cursor: pointer; font-size: .85rem; font-weight: 650; }
+    .theme-switcher input { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; }
+    .theme-switcher label:hover { background: rgba(255,255,255,.18); }
+    .theme-switcher label:has(input:checked) { border-color: #fff; background: #fff; color: #10233f; }
+    .theme-switcher label:focus-within { outline: 3px solid #b9e8e8; outline-offset: 3px; }
+    :root:has(#theme-minimal:checked) .theme-switcher label { border-color: #cbd5df; background: #fff; color: #365f7d; }
+    :root:has(#theme-minimal:checked) .theme-switcher label:hover { background: #f0f3f6; color: #263445; }
+    :root:has(#theme-minimal:checked) .theme-switcher label:has(input:checked) { border-color: #263445; background: #263445; color: #fff; }
+    :root:has(#theme-minimal:checked) .theme-switcher label:focus-within { outline-color: #425f78; }
+    .role { margin: 0 0 18px; color: var(--role); font-size: clamp(1.05rem, 2.4vw, 1.35rem); font-weight: 650; }
     .contact { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 10px 0 0; color: var(--contact); }
     .contact strong { color: var(--hero-text); }
     .contact a { color: var(--contact-link); }
@@ -251,7 +265,7 @@
     }
 
     @media print {
-      :root, :root[data-theme="professional"], :root[data-theme="dark"], :root[data-theme="minimal"] {
+      :root, :root:has(#theme-system:checked), :root:has(#theme-professional:checked), :root:has(#theme-dark:checked), :root:has(#theme-minimal:checked) {
         --ink: #111;
         --muted: #333;
         --accent: #075d63;
@@ -345,12 +359,13 @@
     <header class="hero">
       <div class="hero-content">
         <div class="toolbar">
-          <div class="theme-switcher" role="group" aria-label="Choose page theme">
-            <button type="button" data-theme-choice="professional">Professional</button>
-            <button type="button" data-theme-choice="dark">Dark</button>
-            <button type="button" data-theme-choice="minimal">Minimal</button>
-          </div>
-          <button class="print-button" type="button">Download PDF</button>
+          <fieldset class="theme-switcher">
+            <legend>Choose page theme</legend>
+            <label><input id="theme-system" type="radio" name="theme" value="system" checked><span>System</span></label>
+            <label><input id="theme-professional" type="radio" name="theme" value="professional"><span>Professional</span></label>
+            <label><input id="theme-dark" type="radio" name="theme" value="dark"><span>Dark</span></label>
+            <label><input id="theme-minimal" type="radio" name="theme" value="minimal"><span>Minimal</span></label>
+          </fieldset>
         </div>
         <h1>SOMANATH PANDAVA</h1>
         <p class="role">Senior DevOps Lead | SRE Lead | Assistant Consultant | Tata Consultancy Services</p>
@@ -529,7 +544,7 @@
           <li>Lean Six Sigma (LSS) (Internal Certification)</li>
           <li>ITIL-2011 Foundation (Service Management Operations)</li>
           <li>TCS-MasterCraft Advanced User and Tester (Internal Certified)</li>
-          <li>Target / In-Progress: AWS Certified Solutions Architect – Associate</li>
+          <li>Target / In-Progress: AWS Certified Solutions Architect - Associate</li>
         </ul>
       </section>
     </main>
@@ -539,41 +554,5 @@
       <a href="#top">Back to top</a>
     </footer>
   </div>
-  <script>
-    (function () {
-      var themeButtons = document.querySelectorAll("[data-theme-choice]");
-      var themeColor = document.querySelector('meta[name="theme-color"]');
-      var colors = {
-        professional: "#10233f",
-        dark: "#091321",
-        minimal: "#ffffff"
-      };
-
-      function selectTheme(theme, save) {
-        document.documentElement.dataset.theme = theme;
-        themeButtons.forEach(function (button) {
-          button.setAttribute("aria-pressed", String(button.dataset.themeChoice === theme));
-        });
-        themeColor.setAttribute("content", colors[theme]);
-        if (save) {
-          try {
-            localStorage.setItem("profile-theme", theme);
-          } catch (error) {
-            console.warn("Could not save the theme preference.", error);
-          }
-        }
-      }
-
-      themeButtons.forEach(function (button) {
-        button.addEventListener("click", function () {
-          selectTheme(button.dataset.themeChoice, true);
-        });
-      });
-      document.querySelector(".print-button").addEventListener("click", function () {
-        window.print();
-      });
-      selectTheme(document.documentElement.dataset.theme, false);
-    })();
-  </script>
 </body>
 </html>
