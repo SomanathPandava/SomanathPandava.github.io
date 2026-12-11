@@ -1,6 +1,6 @@
 # CI/CD setup
 
-The `CI` workflow validates HTML and local links on pushes and pull requests. After a successful CI run on `dev`, `Promote dev to main` opens a pull request and enables auto-merge. `Deploy GitHub Pages` deploys each update to `main`.
+The `CI` workflow validates HTML, local and external links, and WCAG 2.0 AA accessibility on pushes and pull requests. LinkedIn is excluded from automated external checks because it returns HTTP 999 to CI clients. After a successful CI run on `dev`, `Promote dev to main` opens a pull request and enables auto-merge. `Deploy GitHub Pages` deploys each update to `main`.
 
 Configure the repository:
 

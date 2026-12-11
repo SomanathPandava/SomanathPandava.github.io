@@ -3,25 +3,25 @@
 
 **Location:** Bengaluru, India | Sydney, Australia 🛫| **Total Work Experience:** 13 Years
 
-**Email:** [somanath959@gmail.com](mailto:somanath959@gmail.com)  | [somanath.pandava@gmail.com](mailto:somanath.pandava@gmail.com)  | **Phone:** +91-xxxxxxxxxx
+**Email:** [somanath959@gmail.com](mailto:somanath959@gmail.com)  | [somanath.pandava@gmail.com](mailto:somanath.pandava@gmail.com)
 
 **LinkedIn:** [linkedin.com/in/somanath-pandava](https://www.linkedin.com/in/somanath-pandava) **GitHub**: [somanathpandava.github.io](https://somanathpandava.github.io/)
 
 ---
 ## PROFILE SUMMARY
-Results-driven Senior Technical Lead, DevOps Specialist, and Site Reliability Engineering (SRE) Lead with13 years of enterprise IT experience, distinguished by 4.5 years of high-impact onshore client-facing delivery and client relationship management in Sydney, Australia. Proven record in cross-functional leadership and people management—mentoring, upskilling, and leading engineering teams of up to 10 members while managing senior executive stakeholder relationships across business and technology functions. Seasoned in architecting scalable AWS cloud infrastructure, building automated CI/CD pipelines, driving enterprise observability, and ensuring 99.9% uptime SLA compliance across a mission-critical portfolio of 100+ banking back-office payments applications and Blue Prism Robotic Platform Automation.
+Results-driven Senior Technical Lead, DevOps Specialist, and Site Reliability Engineering (SRE) Lead with 13 years of enterprise IT experience, including 4.25 years of high-impact onshore client-facing delivery and client relationship management in Sydney, Australia. Proven record in cross-functional leadership and people management—mentoring, upskilling, and leading engineering teams of up to 10 members while managing senior executive stakeholder relationships across business and technology functions. Seasoned in architecting scalable AWS cloud infrastructure, building automated CI/CD pipelines, driving enterprise observability, and ensuring 99.9% uptime SLA compliance across a mission-critical portfolio of 100+ banking back-office payments applications and Blue Prism Robotic Platform Automation.
 
-Demonstrated success directing complex database consolidations and high-availability architecture with 150+ legacy SQL and MS Access databases migrated onto SQL Server 2022 with zero unscheduled downtime, modernizing 70+ legacy VB6 desktop applications to AWS cloud-native web architecture (.NET 8, React, Next.js, Node.js), Power platform, PEGA and VB.NET desktop applications, deploying Copilot agents and workflows. Expert in governance, service continuity planning, vulnerability management, Capacity planning, and system control hardening to satisfy stringent banking audits.
-## PROGRAMMING SKILLS & CORE COMPETENCIES
+Demonstrated success directing complex database consolidations and high-availability architecture with 150+ legacy SQL and MS Access databases migrated onto SQL Server 2022 with zero unscheduled downtime, modernizing 70+ legacy applications (20+ to web and 50+ to Power Apps, PEGA, and VB.NET), deploying Copilot agents and workflows. Expert in governance, service continuity planning, vulnerability management, capacity planning, and system control hardening to satisfy stringent banking audits.
+## CORE COMPETENCIES
 - **Core Support, Observability & Reliability:** Site Reliability Engineering (SRE), Observability & Monitoring (Telemetry, Prometheus, Grafana, PagerDuty), Enterprise Resiliency & Service Continuity Planning, Chaos Event Planning & Testing, Disaster Recovery (DR) Drills & Execution, Resiliency Testing & Chaos Engineering, High Availability (HA) Architecture, Error Budgeting & SLA/SLO/SLI Governance (99.9% uptime SLA compliance), L3 Application & Product Support, Major Incident Management (P1/P2), Root Cause Analysis (RCA), MTTR Reduction, Capacity Planning, Debugging & Code Remediation, Permanent Fixes, Blameless Post-Mortems, Technical Documentation & Runbooks, Peer Training & Technical Mentorship
 
-- **Databases, High Availability & Data Engineering:** Microsoft SQL Server (2008 R2 to 2022), SQL Server Always On Availability Groups, Advanced T-SQL Query Optimization & Performance Tuning, SSIS (SQL Server Integration Services – Control Flow & Data Flow architecture, Error Handling), DTS, Oracle SQL Developer (11g/12c/19c), Teradata SQL, Azure Data Studio, MS Access DB & VBA Macros, ETL Architecture
+- **Databases, High Availability & Data Engineering:** Microsoft SQL Server (2008 R2 to 2022), SQL Server Always On Availability Groups, Advanced T-SQL Query Optimization & Performance Tuning, SSIS (SQL Server Integration Services – Control Flow & Data Flow architecture, Error Handling), DTS, Oracle SQL Developer (11g/12c/19c), Azure Data Studio, MS Access DB & VBA Macros, ETL Architecture
 
-- **DevOps, CI/CD, DevSecOps & Orchestration:** GitHub Actions, GitHub Cloud, Version Control (Git), Docker, Automated Deployments, Workflow Orchestration, Artifact Management (JFrog Artifactory), Code Quality & Static Analysis (SonarQube), AutoSys (CA WA/AE), CA XCOM, Release Management, Zero-Downtime Deployments, SDLC Best Practices
+- **DevOps, CI/CD, DevSecOps & Orchestration:** GitHub Actions, GitHub Cloud, Version Control (Git), Automated Deployments, Workflow Orchestration, Artifact Management (JFrog Artifactory), Code Quality & Static Analysis (SonarQube), AutoSys (CA WA/AE), CA XCOM, Release Management, Zero-Downtime Deployments, SDLC Best Practices
 
 - **Security, Governance & Audit:** Vulnerability Management, System Control Hardening Planning & Implementation, User Access Review (UAR) Auditing, Regulatory Compliance, Security Baseline Audits, Role-Based Access Control (RBAC)
 
-- **Programming Languages & Web Frameworks:** .NET 8, C#, ASP.NET, .NET Core, .NET Framework, Node.js, Next.js, React.js, JavaScript, HTML5/CSS3, Python, PowerShell, VB.NET, VB6, VBA, Java/J2EE (Jakarta EE), Spring Boot, C Programming, REST APIs, RESTful APIs, JSON, XML
+- **Programming Languages & Web Frameworks:** .NET 8, C#, ASP.NET, .NET Core, .NET Framework, Node.js, Next.js, React.js, JavaScript, HTML5/CSS3, Python, PowerShell, VB.NET, VB6, VBA, Java/J2EE (Jakarta EE), C Programming, REST APIs, RESTful APIs, JSON, XML
 
 - **Cloud & Automation:** Amazon Web Services (EC2, ECS, S3, IAM, CloudWatch, VPC, Route53, Hybrid Cloud Integration), Windows Server (2008 R2, 2016, 2019, 2022), IIS Web Server, VMware, Claude Code, Codex, Blue Prism RPA (v5/v6), Microsoft Power Platform (Power Apps, Power Automate, Power Fx), Copilot Studio (Apps, Agent, Workflow Design), IBM MQ Messaging
 
@@ -30,7 +30,7 @@ Demonstrated success directing complex database consolidations and high-availabi
 - **Methodologies & Collaboration Tools:** Jira, Confluence, ServiceNow, Agile (Scrum/Kanban), Waterfall, Sprint Ceremonies, PuTTY, SSMS, Visual Studio, ITIL v3/2011 Service Operations
 ## WORK EXPERIENCE
 ### Role: SRE Lead | Current Designation: Assistant Consultant
-**Tata Consultancy Services,** **Sydney** **and** **Bangalore** **|** **September 2022 – Present | 4 Years** **3** **Month**
+**Tata Consultancy Services,** **Sydney** **and** **Bangalore** **|** **September 2022 – Present | 4 Years 3 Months**
 
 *(September 2022 – June 2024: Sydney, Australia | July 2024 – Present: Bangalore, India)*
 
@@ -42,7 +42,7 @@ Demonstrated success directing complex database consolidations and high-availabi
 
 - **Cloud Modernization & Web Uplift:** Direct the technical modernization of 20+ desktop applications to modern, responsive web applications hosted on AWS utilizing .NET 8, C#, React, Next.js, Node.js, and secure REST APIs & RESTful APIs.
 
-- **Agentic AI & MCP Server Architecture:** Design and deploy agentic AI workflows using Claude Code and Microsoft Copilot Studio, augmenting developer productivity and operational triage across banking services.
+- **Agentic AI & Workflow Automation:** Design and deploy agentic AI workflows using Claude Code and Microsoft Copilot Studio, augmenting developer productivity and operational triage across banking services.
 
 - **Production Machine Learning Deployment:** Successfully deployed Machine Learning Optical Character Recognition (OCR) technology for automated bank cheque processing, eliminating manual validation overhead and accelerating turnaround times.
 
@@ -56,7 +56,7 @@ Demonstrated success directing complex database consolidations and high-availabi
 
 - **Enterprise ETL Pipeline Architecture:** Architected and enhanced enterprise ETL pipelines using SQL Server Integration Services (SSIS), Visual Studio, and SSMS, designing complex Control Flow logic and high-throughput Data Flow tasks with robust Error Handling for seamless Data Integration.
 
-- **Infrastructure Uplift & End-of-Life Remediation:** Delivered uplift of a large fleet of 20+ Windows Servers, 2008 End of Life infrastructure to latest Windows Server 2022 and migrated applications to NetApps cloud latest infrastructure.
+- **Infrastructure Uplift & End-of-Life Remediation:** Upgraded 20+ Windows Server 2008 end-of-life systems to Windows Server 2022 and migrated applications to the latest NetApp cloud infrastructure.
 
 - **Security, Audit & Service Continuity:** Lead user access review (UAR) audits, system control hardening planning and execution, vulnerability remediation, and service continuity/disaster recovery planning to comply with stringent banking regulations.
 ### Role: Technical Lead & Process Lead | Designation: IT Analyst
@@ -118,6 +118,12 @@ Demonstrated success directing complex database consolidations and high-availabi
 | **Software Products & Platforms** | MS SQL Server (2008 R2 – 2022), SQL Server Always On Availability Groups, SQL Server Integration Services (SSIS), SQL Server Agent, AWS (EC2, ECS, S3), Blue Prism Robotic Automation (V5/V6), Oracle PeopleSoft HCM 9.1, Oracle SQL 12c & 19c, CA WA-AutoSys, CA XCOM, Windows Server (2008 R2 – 2022), IIS Web Server, Node.js, Next.js, React.js, RESTful APIs / REST APIs |
 | **Software Tools & IDEs** | Visual Studio, SQL Server Management Studio (SSMS), Git, GitHub, GitHub Actions, Microsoft Power Apps, MS Power Automate, Claude Code, Microsoft Copilot, Copilot Studio Agents & Workflows, People Tools, Oracle SQL Developer, PuTTY, WinSCP, Jira, Confluence, ServiceNow, Azure Data Studio, SonarQube, JFrog Artifactory, Grafana, Prometheus, PagerDuty, npm |
 | **Delivery Methods & Practices** | Agile/Scrum, Kanban, Waterfall, CI/CD Automation, Zero-Downtime Deployments, High Availability & Disaster Recovery Architecture, ETL Architecture & Data Integration, T-SQL Performance Tuning, Major Incident Management (P1/P2) & Root Cause Analysis (RCA), ITIL v3/2011 Service Operations, Regulatory Compliance & Auditing, Vulnerability Management, System Control Hardening, Service Continuity Planning |
+## CASE STUDY: SQL SERVER MODERNIZATION
+
+- **Challenge:** Consolidate and modernize more than 150 legacy SQL Server 2008 R2 databases.
+- **Approach:** Migrate to SQL Server 2022 with Always On availability groups, while re-engineering complex queries and SSIS packages.
+- **Outcome:** Completed the migration with zero unscheduled downtime and improved batch transaction processing speed by 40%.
+
 ## EDUCATION QUALIFICATION
 
 
