@@ -13,7 +13,7 @@ jobs:
   profile:
     name: Validate site integrity
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v6
         with:
@@ -128,3 +128,35 @@ jobs:
               sys.exit("\n".join(failures))
           print(f"Validated {len(pages)} HTML page(s) and their local links.")
           PY
+
+      - name: Check external links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --verbose --no-progress --max-retries 2 --timeout 20 --exclude linkedin.com README.md index.html
+
+      - name: Set up Node.js for accessibility audit
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Run WCAG 2.0 AA accessibility audit
+        shell: bash
+        run: |
+          python3 -m http.server 8000 --bind 127.0.0.1 >/tmp/site-server.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid"' EXIT
+
+          ready=0
+          for attempt in $(seq 1 15); do
+            if curl --fail --silent http://127.0.0.1:8000/ >/dev/null; then
+              ready=1
+              break
+            fi
+            sleep 1
+          done
+          if [ "$ready" -ne 1 ]; then
+            cat /tmp/site-server.log
+            exit 1
+          fi
+
+          npx --yes pa11y@10.0.0 http://127.0.0.1:8000/
