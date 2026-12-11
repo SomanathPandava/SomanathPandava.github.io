@@ -156,3 +156,8 @@ Demonstrated success directing complex database consolidations and high-availabi
 - TCS-MasterCraft Advanced User and Tester (Internal Certified)
 
 - Target / In-Progress: AWS Certified Solutions Architect – Associate
+
+---
+## Project Documentation
+
+See the [project and engineering guide](docs/PROJECT_GUIDE.md) for architecture, requirements, development rules, tests, CI, promotion, and deployment details.

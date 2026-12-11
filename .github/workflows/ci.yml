@@ -13,7 +13,7 @@ jobs:
   profile:
     name: Validate site integrity
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v6
         with:
@@ -132,12 +132,28 @@ jobs:
       - name: Check external links
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --verbose --no-progress --max-retries 2 --timeout 20 --exclude linkedin.com README.md index.html
+          args: --verbose --no-progress --max-retries 2 --timeout 20 --exclude linkedin.com README.md index.html docs/ .github/workflows/README.md
 
-      - name: Set up Node.js for accessibility audit
+      - name: Set up Node.js for browser checks
         uses: actions/setup-node@v4
         with:
           node-version: 24
+          cache: npm
+
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('package-lock.json') }}
+
+      - name: Install Playwright test dependencies
+        run: npm ci
+
+      - name: Audit npm dependencies
+        run: npm audit --audit-level=high
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
 
       - name: Run WCAG 2.0 AA accessibility audit
         shell: bash
@@ -159,4 +175,18 @@ jobs:
             exit 1
           fi
 
-          npx --yes pa11y@10.0.0 http://127.0.0.1:8000/
+          npx --yes pa11y@10.0.0 --config tests/a11y/pa11y.json http://127.0.0.1:8000/
+
+      - name: Run Playwright end-to-end tests
+        id: playwright
+        run: npm run test:e2e
+
+      - name: Upload Playwright report on failure
+        if: failure() && steps.playwright.outcome == 'failure'
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7

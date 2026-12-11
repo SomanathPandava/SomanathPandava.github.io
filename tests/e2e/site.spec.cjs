@@ -1,0 +1,92 @@
+const { test, expect } = require("@playwright/test");
+
+test("system preference and manual theme selection work, including keyboard input", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("/");
+
+  const body = page.locator("body");
+  const system = page.getByRole("radio", { name: "System" });
+  const professional = page.getByRole("radio", { name: "Professional" });
+
+  await expect(system).toBeChecked();
+  await expect(body).toHaveCSS("background-color", "rgb(242, 246, 250)");
+
+  await page.emulateMedia({ colorScheme: "dark" });
+  await expect(body).toHaveCSS("background-color", "rgb(9, 19, 33)");
+
+  await system.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(professional).toBeChecked();
+  await expect(body).toHaveCSS("background-color", "rgb(242, 246, 250)");
+
+  await page.getByText("Dark", { exact: true }).click();
+  await expect(page.getByRole("radio", { name: "Dark" })).toBeChecked();
+  await expect(body).toHaveCSS("background-color", "rgb(9, 19, 33)");
+
+  await page.getByText("Minimal", { exact: true }).click();
+  await expect(page.getByRole("radio", { name: "Minimal" })).toBeChecked();
+  await expect(body).toHaveCSS("background-color", "rgb(255, 255, 255)");
+
+  await page.getByText("System", { exact: true }).click();
+  await expect(body).toHaveCSS("background-color", "rgb(9, 19, 33)");
+
+  await page.emulateMedia({ colorScheme: "light" });
+  await expect(body).toHaveCSS("background-color", "rgb(242, 246, 250)");
+});
+
+test("resume content and CSS theme switching work with JavaScript disabled", async ({ browser }) => {
+  const context = await browser.newContext({
+    javaScriptEnabled: false,
+    colorScheme: "dark"
+  });
+
+  try {
+    const page = await context.newPage();
+    await page.goto("http://127.0.0.1:4173/");
+
+    await expect(page.getByRole("heading", { name: "SOMANATH PANDAVA" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "PROFILE SUMMARY" })).toBeVisible();
+    await expect(page.locator("script")).toHaveCount(0);
+    await expect(page.getByRole("radio", { name: "System" })).toBeChecked();
+    await expect(page.locator("body")).toHaveCSS("background-color", "rgb(9, 19, 33)");
+
+    await page.getByText("Minimal", { exact: true }).click();
+    await expect(page.getByRole("radio", { name: "Minimal" })).toBeChecked();
+    await expect(page.locator("body")).toHaveCSS("background-color", "rgb(255, 255, 255)");
+  } finally {
+    await context.close();
+  }
+});
+
+test("mobile layout has no horizontal overflow and timeline links navigate to roles", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+
+  const widths = await page.evaluate(() => ({
+    client: document.documentElement.clientWidth,
+    scroll: document.documentElement.scrollWidth
+  }));
+  expect(widths.scroll).toBeLessThanOrEqual(widths.client);
+
+  const timeline = page.getByRole("navigation", { name: "Navigate career history" });
+  await expect(timeline).toBeVisible();
+  await timeline.getByRole("link").first().click();
+  await expect(page).toHaveURL(/#role-current$/);
+  await expect(page.locator("#role-current")).toBeInViewport();
+});
+
+test("favicon and Open Graph preview assets resolve", async ({ page }) => {
+  await page.goto("/");
+
+  const faviconHref = await page.locator('link[rel="icon"]').getAttribute("href");
+  const faviconResponse = await page.request.get(new URL(faviconHref, page.url()).toString());
+  expect(faviconResponse.ok()).toBe(true);
+  expect(faviconResponse.headers()["content-type"]).toContain("image/svg+xml");
+
+  const ogImage = await page.locator('meta[property="og:image"]').getAttribute("content");
+  const ogImagePath = new URL(ogImage).pathname;
+  expect(ogImagePath).toBe("/assets/og-image.svg");
+  const ogResponse = await page.request.get(new URL(ogImagePath, page.url()).toString());
+  expect(ogResponse.ok()).toBe(true);
+  expect(ogResponse.headers()["content-type"]).toContain("image/svg+xml");
+});
