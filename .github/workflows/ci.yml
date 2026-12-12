@@ -146,6 +146,12 @@ jobs:
           path: ~/.cache/ms-playwright
           key: ${{ runner.os }}-playwright-${{ hashFiles('package-lock.json') }}
 
+      - name: Cache Pa11y Chrome
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/puppeteer
+          key: ${{ runner.os }}-puppeteer-pa11y-10.0.0
+
       - name: Install Playwright test dependencies
         run: npm ci
 
@@ -154,6 +160,9 @@ jobs:
 
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
+
+      - name: Install Pa11y Chrome
+        run: npx --yes puppeteer browsers install chrome@158.0.8127.88
 
       - name: Run WCAG 2.0 AA accessibility audit
         shell: bash
