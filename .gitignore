@@ -7,3 +7,9 @@ desktop.ini
 .vscode/
 *.swp
 *.tmp
+
+# Node.js and Playwright
+node_modules/
+playwright-report/
+test-results/
+_site/
