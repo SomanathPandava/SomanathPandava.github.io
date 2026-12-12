@@ -40,4 +40,4 @@ jobs:
               --body "Automatically opened after CI succeeds on dev."
             pr_number="$(gh pr list --base main --head dev --state open --json number --jq '.[0].number')"
           fi
-          gh pr merge "$pr_number" --auto
+          gh pr merge "$pr_number" --auto --merge
