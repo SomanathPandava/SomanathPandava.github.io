@@ -1,10 +1,20 @@
 const { test, expect } = require("@playwright/test");
 
 test("system preference and manual theme selection work, including keyboard input", async ({ page }) => {
+  const cspMessages = [];
+  page.on("console", (message) => {
+    if (/content security policy/i.test(message.text())) {
+      cspMessages.push(message.text());
+    }
+  });
+
   await page.emulateMedia({ colorScheme: "light" });
   await page.goto("/");
 
   const body = page.locator("body");
+  const csp = await page.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute("content");
+  expect(csp).toContain("default-src 'none'");
+  expect(csp).toContain("script-src 'none'");
   const system = page.getByRole("radio", { name: "System" });
   const professional = page.getByRole("radio", { name: "Professional" });
 
@@ -32,6 +42,7 @@ test("system preference and manual theme selection work, including keyboard inpu
 
   await page.emulateMedia({ colorScheme: "light" });
   await expect(body).toHaveCSS("background-color", "rgb(242, 246, 250)");
+  expect(cspMessages).toEqual([]);
 });
 
 test("resume content and CSS theme switching work with JavaScript disabled", async ({ browser }) => {
@@ -46,7 +57,8 @@ test("resume content and CSS theme switching work with JavaScript disabled", asy
 
     await expect(page.getByRole("heading", { name: "SOMANATH PANDAVA" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "PROFILE SUMMARY" })).toBeVisible();
-    await expect(page.locator("script")).toHaveCount(0);
+    await expect(page.locator("script, form, iframe, object, embed")).toHaveCount(0);
+    await expect(page.locator('a[href^="http:"]')).toHaveCount(0);
     await expect(page.getByRole("radio", { name: "System" })).toBeChecked();
     await expect(page.locator("body")).toHaveCSS("background-color", "rgb(9, 19, 33)");
 
