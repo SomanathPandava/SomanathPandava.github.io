@@ -13,11 +13,18 @@ jobs:
   profile:
     name: Validate site integrity
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v6
         with:
+          fetch-depth: 0
           persist-credentials: false
+
+      - name: Scan commit history for secrets
+        uses: gitleaks/gitleaks-action@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_ENABLE_COMMENTS: false
 
       - name: Validate HTML pages and local links
         shell: bash
@@ -99,7 +106,13 @@ jobs:
               parser = parsed_pages[page.resolve()]
               for link in parser.links:
                   url = urlsplit(link)
-                  if url.scheme or url.netloc:
+                  if url.netloc:
+                      if url.scheme.lower() != "https":
+                          failures.append(
+                              f"{page.relative_to(ROOT)}: external link must use HTTPS: {link}"
+                          )
+                      continue
+                  if url.scheme:
                       continue
                   target_path = unquote(url.path)
                   if target_path.startswith("/"):
@@ -124,20 +137,68 @@ jobs:
                       if target_parser and unquote(url.fragment) not in target_parser.ids:
                           failures.append(f"{page.relative_to(ROOT)}: missing fragment target in {link}")
 
+          markdown_files = sorted(
+              path for path in ROOT.rglob("*.md")
+              if (
+                  not any(part.startswith(".") for part in path.relative_to(ROOT).parts)
+                  or path.relative_to(ROOT).as_posix() == ".github/workflows/README.md"
+              )
+          )
+          for markdown_file in markdown_files:
+              text = markdown_file.read_text(encoding="utf-8-sig")
+              text = re.sub(r"(?ms)^[ \t]*```.*?^[ \t]*```[ \t]*$", "", text)
+              text = re.sub(r"(?ms)^[ \t]*~~~.*?^[ \t]*~~~[ \t]*$", "", text)
+              destinations = re.findall(r"(?<!!)\[[^\]]+\]\(([^)\s]+)", text)
+              destinations.extend(re.findall(r"(?m)^[ \t]*\[[^\]]+\]:[ \t]*(\S+)", text))
+              for destination in destinations:
+                  url = urlsplit(destination.strip("<>"))
+                  if url.netloc and url.scheme.lower() != "https":
+                      failures.append(
+                          f"{markdown_file.relative_to(ROOT)}: external link must use HTTPS: {destination}"
+                      )
+
           if failures:
               sys.exit("\n".join(failures))
-          print(f"Validated {len(pages)} HTML page(s) and their local links.")
+          print(
+              f"Validated {len(pages)} HTML page(s), local links, and "
+              f"HTTPS links in {len(markdown_files)} Markdown file(s)."
+          )
           PY
 
       - name: Check external links
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --verbose --no-progress --max-retries 2 --timeout 20 --exclude linkedin.com README.md index.html
+          args: --verbose --no-progress --max-retries 2 --timeout 20 --exclude linkedin.com README.md index.html docs/ .github/workflows/README.md
 
-      - name: Set up Node.js for accessibility audit
+      - name: Set up Node.js for browser checks
         uses: actions/setup-node@v4
         with:
           node-version: 24
+          cache: npm
+
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('package-lock.json') }}
+
+      - name: Cache Pa11y Chrome
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/puppeteer
+          key: ${{ runner.os }}-puppeteer-pa11y-10.0.0
+
+      - name: Install Playwright test dependencies
+        run: npm ci
+
+      - name: Audit npm dependencies
+        run: npm audit --audit-level=high
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Install Pa11y Chrome
+        run: npx --yes puppeteer browsers install chrome@158.0.8127.88
 
       - name: Run WCAG 2.0 AA accessibility audit
         shell: bash
@@ -159,4 +220,18 @@ jobs:
             exit 1
           fi
 
-          npx --yes pa11y@10.0.0 http://127.0.0.1:8000/
+          npx --yes pa11y@10.0.0 --config tests/a11y/pa11y.json http://127.0.0.1:8000/
+
+      - name: Run Playwright end-to-end tests
+        id: playwright
+        run: npm run test:e2e
+
+      - name: Upload Playwright report on failure
+        if: failure() && steps.playwright.outcome == 'failure'
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
