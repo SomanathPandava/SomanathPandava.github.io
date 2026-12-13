@@ -57,6 +57,10 @@ test("resume content and CSS theme switching work with JavaScript disabled", asy
 
     await expect(page.getByRole("heading", { name: "SOMANATH PANDAVA" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "PROFILE SUMMARY" })).toBeVisible();
+    await expect(page.locator(".role")).toContainText("Technology Lead – DevOps, SRE & Modernisation");
+    await expect(page.locator("#role-current")).toContainText("98% of cheques");
+    await expect(page.locator("#role-current")).toContainText("75% are auto-processed");
+    await expect(page.locator(".summary")).toContainText("three-time CEO Excellence Award recipient");
     await expect(page.locator("script, form, iframe, object, embed")).toHaveCount(0);
     await expect(page.locator('a[href^="http:"]')).toHaveCount(0);
     await expect(page.getByRole("radio", { name: "System" })).toBeChecked();
