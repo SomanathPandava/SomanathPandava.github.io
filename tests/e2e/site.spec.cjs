@@ -106,3 +106,35 @@ test("favicon and Open Graph preview assets resolve", async ({ page }) => {
   expect(ogResponse.ok()).toBe(true);
   expect(ogResponse.headers()["content-type"]).toContain("image/svg+xml");
 });
+
+test("social profile links use accessible brand icons and correct destinations", async ({ page }) => {
+  await page.goto("/");
+  await page.evaluate(() => showPage("contact"));
+
+  const links = [
+    { name: "LinkedIn profile", href: "https://www.linkedin.com/in/somanath-pandava" },
+    { name: "Microsoft Teams", href: "https://teams.microsoft.com/l/chat/0/0" },
+    { name: "Microsoft Teams meeting", href: "https://teams.live.com/meet/9357556726406?p=H5US9TSoDPZmF40qx5" },
+    { name: "X profile", href: "https://x.com/SomanathPandava" },
+    { name: "Single-page resume", href: "Single_page.html" }
+  ];
+
+  await expect(page.locator(".social-btn")).toHaveCount(5);
+  await expect(page.locator(".social-btn").nth(3)).toHaveAttribute("aria-label", "X profile");
+  await expect(page.locator(".social-btn").nth(4)).toHaveAttribute("aria-label", "Single-page resume");
+  await expect(page.locator('[aria-label="Microsoft Teams meeting"] svg')).toHaveAttribute("data-icon", "teams-meeting");
+  await expect(page.locator('[aria-label="X profile"] svg')).toHaveAttribute("data-icon", "x");
+  await expect(page.locator('[aria-label="Single-page resume"] svg')).toHaveAttribute("data-icon", "github");
+
+  for (const link of links) {
+    const locator = page.locator(`a[aria-label="${link.name}"]`);
+    await expect(locator).toHaveAttribute("href", link.href);
+    await expect(locator).toHaveAttribute("target", "_blank");
+    const icon = locator.locator("svg, .social-mark");
+    await expect(icon).toHaveCount(1);
+    await expect(icon).toBeVisible();
+  }
+
+  const singlePage = await page.request.get(new URL("Single_page.html", page.url()).toString());
+  expect(singlePage.ok()).toBe(true);
+});
