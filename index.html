@@ -238,20 +238,22 @@
     background: white;
     border: 1px solid rgba(99,102,241,0.1);
     border-radius: 1rem;
-    padding: 1.25rem 1.5rem;
+    padding: 1.25rem 0.75rem;
+    min-width: 0;
     text-align: center;
     box-shadow: 0 2px 12px rgba(0,0,0,0.04);
   }
   .stat-num {
     font-family: 'Syne', sans-serif;
-    font-size: 1.8rem;
+    font-size: 1.5rem;
     font-weight: 800;
+    white-space: nowrap;
     background: linear-gradient(135deg, #6366f1, #ec4899);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
-  .stat-label { font-size: 0.75rem; color: var(--text-muted); font-weight: 500; margin-top: 0.2rem; }
+  .stat-label { font-size: 0.75rem; color: var(--text-muted); font-weight: 500; line-height: 1.35; margin-top: 0.2rem; overflow-wrap: anywhere; }
 
   /* ── EXPERTISE ICON BOX ── */
   .expertise-icon {
@@ -342,14 +344,18 @@
   ::-webkit-scrollbar-thumb { background: #c7d2fe; border-radius: 3px; }
 
   /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: minmax(0, 1fr) !important; text-align: center; }
+    .hero-grid > * { min-width: 0; }
+    .hero-avatar-col { order: -1; display: flex; justify-content: center; }
+    .stats-row { max-width: 540px; }
+    .hero-grid > div:first-child > div { justify-content: center; }
+  }
+
   @media (max-width: 768px) {
     .nav-links { display: none; }
-    .hero-grid { grid-template-columns: 1fr !important; text-align: center; }
-    .hero-grid > * { min-width: 0; }
     .hero-grid h1 { font-size: clamp(2.25rem, 12vw, 3rem) !important; max-width: 100%; overflow-wrap: anywhere; }
-    .hero-avatar-col { order: -1; display: flex; justify-content: center; }
     .stats-row { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; min-width: 0; }
-    .stat-card { min-width: 0; }
   }
 
   /* ── WRITING CARD ── */
@@ -488,7 +494,7 @@
               <div class="avatar-inner">SP</div>
             </div>
           </div>
-          <div class="stats-row" style="display:grid; grid-template-columns:repeat(3,1fr); gap:0.75rem; width:100%;">
+          <div class="stats-row" style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0.75rem; width:100%;">
             <div class="stat-card"><div class="stat-num">13+</div><div class="stat-label">Years Exp.</div></div>
             <div class="stat-card"><div class="stat-num">100+</div><div class="stat-label">Apps Supported</div></div>
             <div class="stat-card"><div class="stat-num">99.9%</div><div class="stat-label">Uptime SLA</div></div>
