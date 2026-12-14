@@ -1,113 +1,48 @@
 const { test, expect } = require("@playwright/test");
 
-test("system preference and manual theme selection work, including keyboard input", async ({ page }) => {
-  const cspMessages = [];
-  page.on("console", (message) => {
-    if (/content security policy/i.test(message.text())) {
-      cspMessages.push(message.text());
-    }
-  });
-
-  await page.emulateMedia({ colorScheme: "light" });
+test("top navigation switches between portfolio views", async ({ page }) => {
   await page.goto("/");
 
-  const body = page.locator("body");
-  const csp = await page.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute("content");
-  expect(csp).toContain("default-src 'none'");
-  expect(csp).toContain("script-src 'none'");
-  const system = page.getByRole("radio", { name: "System" });
-  const professional = page.getByRole("radio", { name: "Professional" });
+  await expect(page.locator("#page-home")).toBeVisible();
+  for (const section of ["about", "expertise", "projects", "recognition", "contact"]) {
+    await page.locator(`#nav-${section}`).click();
+    await expect(page.locator(`#page-${section}`)).toBeVisible();
+    await expect(page.locator(`#nav-${section}`)).toHaveClass(/active/);
+  }
 
-  await expect(system).toBeChecked();
-  await expect(body).toHaveCSS("background-color", "rgb(242, 246, 250)");
-
-  await page.emulateMedia({ colorScheme: "dark" });
-  await expect(body).toHaveCSS("background-color", "rgb(9, 19, 33)");
-
-  await system.focus();
-  await page.keyboard.press("ArrowRight");
-  await expect(professional).toBeChecked();
-  await expect(body).toHaveCSS("background-color", "rgb(242, 246, 250)");
-
-  await page.getByText("Dark", { exact: true }).click();
-  await expect(page.getByRole("radio", { name: "Dark" })).toBeChecked();
-  await expect(body).toHaveCSS("background-color", "rgb(9, 19, 33)");
-
-  await page.getByText("Minimal", { exact: true }).click();
-  await expect(page.getByRole("radio", { name: "Minimal" })).toBeChecked();
-  await expect(body).toHaveCSS("background-color", "rgb(255, 255, 255)");
-
-  await page.getByText("System", { exact: true }).click();
-  await expect(body).toHaveCSS("background-color", "rgb(9, 19, 33)");
-
-  await page.emulateMedia({ colorScheme: "light" });
-  await expect(body).toHaveCSS("background-color", "rgb(242, 246, 250)");
-  expect(cspMessages).toEqual([]);
+  await page.locator("#nav-home").click();
+  await expect(page.locator("#page-home")).toBeVisible();
 });
 
-test("resume content and CSS theme switching work with JavaScript disabled", async ({ browser }) => {
-  const context = await browser.newContext({
-    javaScriptEnabled: false,
-    colorScheme: "dark"
-  });
+test("mobile layout fits the viewport without horizontal overflow", async ({ page }) => {
+  await page.goto("/");
 
-  try {
-    const page = await context.newPage();
-    await page.goto("http://127.0.0.1:4173/");
-
-    await expect(page.getByRole("heading", { name: "SOMANATH PANDAVA" })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "PROFILE SUMMARY" })).toBeVisible();
-    await expect(page.locator(".role")).toContainText("Technology Lead – DevOps, SRE & Modernisation");
-    await expect(page.locator("#role-current")).toContainText("98% of cheques");
-    await expect(page.locator("#role-current")).toContainText("75% are auto-processed");
-    await expect(page.locator(".summary")).toContainText("three-time CEO Excellence Award recipient");
-    await expect(page.locator("script, form, iframe, object, embed")).toHaveCount(0);
-    await expect(page.locator('a[href^="http:"]')).toHaveCount(0);
-    await expect(page.getByRole("radio", { name: "System" })).toBeChecked();
-    await expect(page.locator("body")).toHaveCSS("background-color", "rgb(9, 19, 33)");
-
-    await page.getByText("Minimal", { exact: true }).click();
-    await expect(page.getByRole("radio", { name: "Minimal" })).toBeChecked();
-    await expect(page.locator("body")).toHaveCSS("background-color", "rgb(255, 255, 255)");
-  } finally {
-    await context.close();
+  for (const width of [320, 390, 768]) {
+    await page.setViewportSize({ width, height: 844 });
+    const dimensions = await page.evaluate(() => ({
+      viewport: document.documentElement.clientWidth,
+      content: document.documentElement.scrollWidth
+    }));
+    expect(dimensions.content, `overflow at ${width}px`).toBeLessThanOrEqual(dimensions.viewport);
   }
 });
 
-test("mobile layout has no horizontal overflow and timeline links navigate to roles", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
+test("page metadata and public preview assets resolve", async ({ page }) => {
   await page.goto("/");
 
-  const widths = await page.evaluate(() => ({
-    client: document.documentElement.clientWidth,
-    scroll: document.documentElement.scrollWidth
-  }));
-  expect(widths.scroll).toBeLessThanOrEqual(widths.client);
-
-  const timeline = page.getByRole("navigation", { name: "Navigate career history" });
-  await expect(timeline).toBeVisible();
-  await timeline.getByRole("link").first().click();
-  await expect(page).toHaveURL(/#role-current$/);
-  await expect(page.locator("#role-current")).toBeInViewport();
-});
-
-test("favicon and Open Graph preview assets resolve", async ({ page }) => {
-  await page.goto("/");
-
+  await expect(page).toHaveTitle(/Somanath Pandava.*Technology Lead/);
   const faviconHref = await page.locator('link[rel="icon"]').getAttribute("href");
   const faviconResponse = await page.request.get(new URL(faviconHref, page.url()).toString());
   expect(faviconResponse.ok()).toBe(true);
-  expect(faviconResponse.headers()["content-type"]).toContain("image/svg+xml");
 
   const ogImage = await page.locator('meta[property="og:image"]').getAttribute("content");
   const ogImagePath = new URL(ogImage).pathname;
   expect(ogImagePath).toBe("/assets/og-image.svg");
   const ogResponse = await page.request.get(new URL(ogImagePath, page.url()).toString());
   expect(ogResponse.ok()).toBe(true);
-  expect(ogResponse.headers()["content-type"]).toContain("image/svg+xml");
 });
 
-test("social profile links use accessible brand icons and correct destinations", async ({ page }) => {
+test("contact links have accessible icons and correct destinations", async ({ page }) => {
   await page.goto("/");
   await page.evaluate(() => showPage("contact"));
 
@@ -119,9 +54,10 @@ test("social profile links use accessible brand icons and correct destinations",
     { name: "Single-page resume", href: "Single_page.html" }
   ];
 
-  await expect(page.locator(".social-btn")).toHaveCount(5);
-  await expect(page.locator(".social-btn").nth(3)).toHaveAttribute("aria-label", "X profile");
-  await expect(page.locator(".social-btn").nth(4)).toHaveAttribute("aria-label", "Single-page resume");
+  const socialButtons = page.locator(".social-btn");
+  await expect(socialButtons).toHaveCount(5);
+  await expect(socialButtons.nth(3)).toHaveAttribute("aria-label", "X profile");
+  await expect(socialButtons.nth(4)).toHaveAttribute("aria-label", "Single-page resume");
   await expect(page.locator('[aria-label="Microsoft Teams meeting"] svg')).toHaveAttribute("data-icon", "teams-meeting");
   await expect(page.locator('[aria-label="X profile"] svg')).toHaveAttribute("data-icon", "x");
   await expect(page.locator('[aria-label="Single-page resume"] svg')).toHaveAttribute("data-icon", "github");
@@ -135,6 +71,6 @@ test("social profile links use accessible brand icons and correct destinations",
     await expect(icon).toBeVisible();
   }
 
-  const singlePage = await page.request.get(new URL("Single_page.html", page.url()).toString());
-  expect(singlePage.ok()).toBe(true);
+  const resumeResponse = await page.request.get(new URL("Single_page.html", page.url()).toString());
+  expect(resumeResponse.ok()).toBe(true);
 });

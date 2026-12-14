@@ -5,6 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Somanath Pandava — Technology Lead · DevOps, SRE &amp; Modernisation</title>
 <meta name="description" content="Somanath Pandava — Technology Lead (DevOps, SRE &amp; Modernisation) with 13 years of enterprise banking IT experience: reliability, AWS modernisation, SQL Server migrations and AI-assisted engineering." />
+<link rel="canonical" href="https://somanathpandava.github.io/" />
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+<meta property="og:type" content="profile" />
+<meta property="og:title" content="Somanath Pandava | Technology Lead — DevOps, SRE &amp; Modernisation" />
+<meta property="og:description" content="Technology Lead with 13 years of enterprise banking IT experience across DevOps, SRE, modernisation and AI-assisted engineering." />
+<meta property="og:url" content="https://somanathpandava.github.io/" />
+<meta property="og:image" content="https://somanathpandava.github.io/assets/og-image.svg" />
+<meta property="og:image:type" content="image/svg+xml" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Somanath Pandava, Technology Lead in DevOps, SRE and Modernisation" />
+<meta name="twitter:card" content="summary_large_image" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -12,7 +24,7 @@
 <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
 <style>
   :root {
-    --indigo: #6366f1;
+    --indigo: #5356e1;
     --indigo-light: #e0e7ff;
     --pink: #ec4899;
     --pink-light: #fce7f3;
@@ -22,7 +34,7 @@
     --surface-2: #f8f9fc;
     --text-primary: #0f0f1a;
     --text-secondary: #5b5f78;
-    --text-muted: #9395a5;
+    --text-muted: #5b5f78;
     --border: rgba(99,102,241,0.12);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -333,8 +345,11 @@
   @media (max-width: 768px) {
     .nav-links { display: none; }
     .hero-grid { grid-template-columns: 1fr !important; text-align: center; }
+    .hero-grid > * { min-width: 0; }
+    .hero-grid h1 { font-size: clamp(2.25rem, 12vw, 3rem) !important; max-width: 100%; overflow-wrap: anywhere; }
     .hero-avatar-col { order: -1; display: flex; justify-content: center; }
-    .stats-row { grid-template-columns: repeat(2, 1fr) !important; }
+    .stats-row { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; min-width: 0; }
+    .stat-card { min-width: 0; }
   }
 
   /* ── WRITING CARD ── */
@@ -1085,24 +1100,24 @@
             <div style="display:flex; flex-direction:column; gap:1rem;">
               <div class="g2">
               <div>
-                <label style="display:block; font-size:0.82rem; font-weight:600; color:var(--text-secondary); margin-bottom:0.4rem;">First Name</label>
+                <label for="cf-first" style="display:block; font-size:0.82rem; font-weight:600; color:var(--text-secondary); margin-bottom:0.4rem;">First Name</label>
                 <input class="form-input" id="cf-first" type="text" placeholder="Arjun" />
               </div>
               <div>
-                <label style="display:block; font-size:0.82rem; font-weight:600; color:var(--text-secondary); margin-bottom:0.4rem;">Last Name</label>
+                <label for="cf-last" style="display:block; font-size:0.82rem; font-weight:600; color:var(--text-secondary); margin-bottom:0.4rem;">Last Name</label>
                 <input class="form-input" id="cf-last" type="text" placeholder="Sharma" />
               </div>
               </div>
               <div>
-                <label style="display:block; font-size:0.82rem; font-weight:600; color:var(--text-secondary); margin-bottom:0.4rem;">Email Address</label>
+                <label for="cf-email" style="display:block; font-size:0.82rem; font-weight:600; color:var(--text-secondary); margin-bottom:0.4rem;">Email Address</label>
                 <input class="form-input" id="cf-email" type="email" placeholder="arjun@company.com" />
               </div>
               <div>
-                <label style="display:block; font-size:0.82rem; font-weight:600; color:var(--text-secondary); margin-bottom:0.4rem;">Topic</label>
+                <label for="cf-topic" style="display:block; font-size:0.82rem; font-weight:600; color:var(--text-secondary); margin-bottom:0.4rem;">Topic</label>
                 <select class="form-input" id="cf-topic"><option>Technology Lead opportunity</option><option>DevOps / SRE</option><option>Application Modernisation</option><option>Database Migration</option><option>AI-Assisted Engineering</option><option>Other</option></select>
               </div>
               <div>
-                <label style="display:block; font-size:0.82rem; font-weight:600; color:var(--text-secondary); margin-bottom:0.4rem;">Message</label>
+                <label for="cf-msg" style="display:block; font-size:0.82rem; font-weight:600; color:var(--text-secondary); margin-bottom:0.4rem;">Message</label>
                 <textarea class="form-input" id="cf-msg" rows="5" placeholder="Tell me about your project or challenge..."></textarea>
               </div>
               <button class="btn-primary" style="width:fit-content; margin-top:0.25rem;" onclick="handleFormSubmit(this)">
@@ -1184,16 +1199,16 @@
 
 <footer>
   <div class="footer-logo">Somanath Pandava</div>
-  <p style="font-size:0.82rem; margin-bottom:1.5rem; color:#5b5f78;">Technology Lead · DevOps, SRE &amp; Modernisation · Bengaluru, India</p>
+  <p style="font-size:0.82rem; margin-bottom:1.5rem; color:#9395a5;">Technology Lead · DevOps, SRE &amp; Modernisation · Bengaluru, India</p>
   <div style="display:flex; justify-content:center; gap:1.5rem; margin-bottom:2rem; flex-wrap:wrap;">
-    <button class="nav-link" style="color:#5b5f78; font-size:0.82rem;" onclick="showPage('home')">Home</button>
-    <button class="nav-link" style="color:#5b5f78; font-size:0.82rem;" onclick="showPage('about')">About</button>
-    <button class="nav-link" style="color:#5b5f78; font-size:0.82rem;" onclick="showPage('expertise')">Expertise</button>
-    <button class="nav-link" style="color:#5b5f78; font-size:0.82rem;" onclick="showPage('projects')">Projects</button>
-    <button class="nav-link" style="color:#5b5f78; font-size:0.82rem;" onclick="showPage('recognition')">Recognition</button>
-    <button class="nav-link" style="color:#5b5f78; font-size:0.82rem;" onclick="showPage('contact')">Contact</button>
+    <button class="nav-link" style="color:#9395a5; font-size:0.82rem;" onclick="showPage('home')">Home</button>
+    <button class="nav-link" style="color:#9395a5; font-size:0.82rem;" onclick="showPage('about')">About</button>
+    <button class="nav-link" style="color:#9395a5; font-size:0.82rem;" onclick="showPage('expertise')">Expertise</button>
+    <button class="nav-link" style="color:#9395a5; font-size:0.82rem;" onclick="showPage('projects')">Projects</button>
+    <button class="nav-link" style="color:#9395a5; font-size:0.82rem;" onclick="showPage('recognition')">Recognition</button>
+    <button class="nav-link" style="color:#9395a5; font-size:0.82rem;" onclick="showPage('contact')">Contact</button>
   </div>
-  <div style="border-top:1px solid rgba(255,255,255,0.06); padding-top:1.5rem; font-size:0.78rem; color:#3d3f4f;">
+  <div style="border-top:1px solid rgba(255,255,255,0.06); padding-top:1.5rem; font-size:0.78rem; color:#9395a5;">
     © 2026 Somanath Pandava. Built with care — HTML5 · Tailwind CSS · Lucide Icons
   </div>
 </footer>
