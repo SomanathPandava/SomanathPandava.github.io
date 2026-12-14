@@ -14,16 +14,22 @@ test("top navigation switches between portfolio views", async ({ page }) => {
   await expect(page.locator("#page-home")).toBeVisible();
 });
 
-test("mobile layout fits the viewport without horizontal overflow", async ({ page }) => {
+test("layout fits mobile and desktop viewports without clipping", async ({ page }) => {
   await page.goto("/");
 
-  for (const width of [320, 390, 768]) {
+  for (const width of [320, 390, 768, 769, 900, 1024, 1150, 1280, 1440]) {
     await page.setViewportSize({ width, height: 844 });
     const dimensions = await page.evaluate(() => ({
       viewport: document.documentElement.clientWidth,
-      content: document.documentElement.scrollWidth
+      content: document.documentElement.scrollWidth,
+      stats: document.querySelector(".stats-row").getBoundingClientRect(),
+      cards: [...document.querySelectorAll(".stat-card")].map((card) => card.getBoundingClientRect())
     }));
     expect(dimensions.content, `overflow at ${width}px`).toBeLessThanOrEqual(dimensions.viewport);
+    for (const [index, card] of dimensions.cards.entries()) {
+      expect(card.left, `stat card ${index + 1} left edge at ${width}px`).toBeGreaterThanOrEqual(dimensions.stats.left);
+      expect(card.right, `stat card ${index + 1} right edge at ${width}px`).toBeLessThanOrEqual(dimensions.stats.right);
+    }
   }
 });
 
