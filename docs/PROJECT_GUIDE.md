@@ -4,7 +4,7 @@ This document describes the current implementation and delivery process. The wor
 
 ## 1. Project overview
 
-This repository contains a public, single-page professional profile and resume for Somanath Pandava. The website is designed to present career history, skills, achievements, education, and a database-modernization case study in a responsive, accessible format.
+This repository contains a public professional portfolio and resume for Somanath Pandava. The interactive portfolio in `index.html` presents home, about, expertise, projects, recognition, and contact views; `Single_page.html` contains the separate one-page resume. Both are published as static files by GitHub Pages.
 
 The site is deliberately static. GitHub Pages serves the HTML and image assets directly; there is no application server or build-time framework.
 
@@ -12,9 +12,9 @@ The site is deliberately static. GitHub Pages serves the HTML and image assets d
 
 ### Included
 
-- One responsive resume page with profile, skills, career history, timeline navigation, case study, education, awards, and certifications.
-- Professional, dark, and minimal visual themes, plus a System option that follows the visitor's light/dark preference.
-- CSS-only theme controls using native radio inputs. Content and theme selection work without JavaScript.
+- A responsive, multi-view portfolio with home, about, expertise, projects, recognition, and contact sections.
+- A separate one-page resume at `Single_page.html`.
+- Vanilla JavaScript navigation between portfolio views and a contact form that opens the visitor's email client.
 - Search and social-preview metadata, favicon, and Open Graph image.
 - A resume-content mirror in the repository `README.md`.
 - Automated structural, link, dependency, accessibility, and browser checks.
@@ -23,9 +23,8 @@ The site is deliberately static. GitHub Pages serves the HTML and image assets d
 ### Not included
 
 - Server-side rendering, a backend, APIs, a database, authentication, user accounts, or a content-management system.
-- A JavaScript application framework or runtime JavaScript on the resume page.
-- Theme preference persistence: choosing a theme applies for the current page view; a reload resets the selection to System.
-- A built-in PDF-download control. Visitors can still use their browser's print/save-to-PDF feature; print-specific styles remain.
+- A JavaScript application framework, backend, or server-side form processor.
+- A built-in PDF-download control.
 - Analytics or a visitor-tracking service.
 - Cross-browser end-to-end coverage in CI. Playwright currently tests Chromium; Firefox and WebKit are not installed or tested by this pipeline.
 
@@ -55,7 +54,8 @@ The deployed site itself has no server-side runtime dependency. Node.js and Play
 
 ```text
 .
-├── index.html                 # The deployed site entry point and primary resume
+├── index.html                 # The deployed portfolio entry point
+├── Single_page.html           # Separate one-page resume linked from the portfolio
 ├── README.md                  # Resume mirror and repository landing page
 ├── assets/
 │   ├── favicon.svg            # Browser/tab icon
@@ -83,24 +83,23 @@ The deployed site itself has no server-side runtime dependency. Node.js and Play
 
 1. A visitor requests the GitHub Pages site.
 2. GitHub Pages serves `index.html` and the SVG assets as static files.
-3. The meta Content Security Policy (CSP) limits resource loading. CSS variables define the visual theme. The default System radio follows `prefers-color-scheme`; the other radio choices override it using CSS selectors.
-4. Native anchors provide timeline navigation. There is no client-side application code or server-side request processing.
+3. `index.html` loads its styles and icons, then uses vanilla JavaScript to switch the active portfolio view. The contact form builds a `mailto:` URL; there is no server-side processing.
+4. `Single_page.html` remains available as a separate resume document.
 5. Search/social crawlers can read the description, canonical URL, Open Graph metadata, favicon, and preview image declared by the page.
 
-The page's CSP meta policy denies scripts, forms, frames, objects, and network connections; permits same-origin assets and the inline stylesheet; and upgrades insecure requests. The inline stylesheet requires `style-src 'unsafe-inline'`; scripts remain prohibited by `script-src 'none'`. A meta CSP cannot set `frame-ancestors` or other response-header-only protections, so this policy is defense in depth and not a substitute for server headers.
+The replacement portfolio currently loads Google Fonts, Tailwind CSS from its CDN, and Lucide from an unpinned `@latest` URL. It also uses inline JavaScript handlers and has no CSP meta policy. Review and pin third-party resources and establish a compatible CSP before claiming the previous script restrictions are still in force. GitHub Pages cannot set custom response headers.
 
 ## 5. Site specifications
 
 - Keep `index.html` at the repository root; it is the GitHub Pages entry point.
+- Keep `Single_page.html` at the repository root while the GitHub-marked link points to it.
 - Keep public static images in `assets/` and keep their references in `index.html` accurate.
-- The supported theme choices are System, Professional, Dark, and Minimal. System is selected by default and follows the operating-system/browser color-scheme preference.
-- Theme controls are native radio inputs inside a labelled fieldset. Preserve keyboard operation and visible focus treatment.
-- Keep the resume content available without JavaScript. Do not add a required script dependency for reading the profile or selecting a theme.
+- Keep navigation controls keyboard-operable and provide accessible names for icon-only links and buttons.
+- The main portfolio's view navigation requires JavaScript. Keep the resume page separately available at `Single_page.html`.
 - Keep semantic headings, landmarks, accessible names, and useful link text when changing markup.
-- Keep external page links on HTTPS. Do not add forms, embedded frames, third-party scripts, query-driven redirects, or unsafe HTML injection.
-- The current `script-src 'none'` policy intentionally blocks all scripts. If a future requirement needs JavaScript, prefer self-hosted code; otherwise use a trusted provider, pin exact versions, add SRI where supported, update the CSP, and add browser tests.
-- Keep the CSP narrow and update browser tests whenever permitted resources change. GitHub Pages cannot set custom response headers.
-- The page has responsive layout rules, reduced-motion handling, and print styles.
+- Keep external page links on HTTPS. Do not add embedded frames, query-driven redirects, or unsafe HTML injection.
+- The current page does not enforce a CSP. If adding one, account for the inline handlers and external resources deliberately; prefer self-hosted, pinned assets and add SRI where supported.
+- Keep browser tests in sync with navigation, responsive behavior, metadata, assets, and contact links.
 - `README.md` is a separate resume-content mirror. When changing substantive resume facts, review whether the same change should be reflected there.
 
 ## 6. Security and privacy controls
@@ -111,11 +110,11 @@ The page's CSP meta policy denies scripts, forms, frames, objects, and network c
 - `.github/workflows/codeql.yml` runs CodeQL analysis for GitHub Actions and JavaScript/TypeScript on `dev`/`main` pushes, pull requests, and weekly. The `main` ruleset requires CodeQL results, blocks CodeQL errors and high-or-higher security alerts, and has no bypass actors.
 - CI and deployment workflows use least-privilege permissions for their purposes: read-only contents for validation, security-events write for CodeQL, Pages write plus OIDC for deployment, and PR/content write for promotion.
 - Pages HTTPS enforcement is enabled for the default `github.io` hostname. There is no custom domain currently; if one is added, verify DNS records and the issued TLS certificate, then keep **Enforce HTTPS** enabled.
-- The site has no third-party browser scripts, forms, analytics, query-driven redirects, user input, or HTML injection. The CI browser test guards against adding scripts, forms, frames, objects, embeds, or insecure external links.
-- No SRI hashes are currently needed because the page loads no third-party scripts or stylesheets. If a third-party resource is proposed, prefer self-hosting; otherwise review the provider, pin an exact version, add SRI where supported, update CSP, and add tests.
+- The page loads third-party fonts and scripts, and its contact form uses client-side JavaScript to launch a `mailto:` link. It has no server-side form endpoint, analytics, query-driven redirects, or HTML injection.
+- Tailwind and Lucide are currently loaded from third-party CDNs without version pinning or SRI. Prefer self-hosting or pin exact versions and add SRI where supported; update the CSP and tests if you add one.
 - Public content includes professional contact links and resume details. Do not publish private phone numbers, home addresses, credentials, confidential client data, or other information that should not be public.
 - No analytics are used. If analytics are introduced, document the provider, collected data, retention, and user-facing privacy disclosure before enabling it.
-- GitHub Pages serves static content over HTTPS but does not provide authentication, server-side input validation, or custom response headers. The CSP meta policy cannot replace headers such as `frame-ancestors` or `X-Frame-Options`.
+- GitHub Pages serves static content over HTTPS but does not provide authentication, server-side input validation, or custom response headers.
 
 ## 7. Development rules: do and don't
 
@@ -123,7 +122,7 @@ The page's CSP meta policy denies scripts, forms, frames, objects, and network c
 
 - Make changes on `dev`, review `git status`, then commit and push.
 - Keep `package.json` and `package-lock.json` at the repository root. Update the lockfile when changing npm dependencies and use `npm ci` to reproduce CI installs.
-- Add or update Playwright tests when changing visible behavior, navigation, theme behavior, responsive layout, or public assets.
+- Add or update Playwright tests when changing visible behavior, navigation, responsive layout, or public assets.
 - Run the relevant local checks before pushing; the CI integrity job is the required gate for promotion.
 - Keep public deployment files explicit. When adding a new public asset, update the Pages allowlist in `deploy.yml` and the corresponding asset checks.
 - Keep documentation, tests, and development tooling out of the public Pages artifact.
@@ -136,7 +135,7 @@ The page's CSP meta policy denies scripts, forms, frames, objects, and network c
 - Do not bypass the required `main` branch ruleset or force-push rewritten/shared history as a normal release method.
 - Do not add a backend, framework, tracking script, or runtime dependency without a clear product requirement and an update to this architecture.
 - Do not add third-party scripts without an explicit review of the provider, version pinning, SRI feasibility, and CSP impact.
-- Do not add forms, collect sensitive visitor data, follow untrusted redirect targets, read query parameters, or inject HTML. The current site has no such inputs or code paths.
+- Do not collect sensitive visitor data, follow untrusted redirect targets, read query parameters, or inject HTML. Keep the contact form client-side and mailto-only unless a separately reviewed backend is introduced.
 - Do not publish private contact details or confidential employer/client information. The page is intentionally public; review all resume content as public material.
 - Do not claim that browser printing or copying can be reliably blocked. Client-side content is available to visitors.
 - Do not assume local changes have run in GitHub Actions. CI runs after a push or pull-request event.
@@ -174,15 +173,15 @@ The **Validate site integrity** job in `ci.yml` runs for pushes to `dev` or `mai
 | --- | --- |
 | HTML and local-link validation | Finds HTML pages outside hidden directories; checks the doctype, basic tag structure, duplicate IDs, local `href`/`src` targets, and local HTML fragment targets. |
 | HTTPS link validation | Rejects external HTML `href`/`src` and Markdown link targets that are not HTTPS. |
-| Lychee external-link check | Checks URLs in `README.md`, `index.html`, `docs/`, and the workflow README. LinkedIn is excluded because its site rejects automated checks with HTTP 999. |
+| Lychee external-link check | Checks URLs in `README.md`, `index.html`, `docs/`, and the workflow README. LinkedIn (HTTP 999) and X (HTTP 403) are excluded because those sites reject CI link-checker requests. |
 | Locked npm install | `npm ci` installs the exact development dependencies described by `package-lock.json`. |
 | npm audit | Fails the job for dependency vulnerabilities at high severity or above. |
 | Pa11y | Audits the served page against WCAG 2.0 AA using the configuration in `tests/a11y/pa11y.json`. |
-| Playwright / Chromium | Checks system light/dark behavior, manual theme changes and keyboard use, the CSP, content/theme behavior with JavaScript disabled, absence of scripts/forms/frames/objects/embeds and HTTP links, mobile overflow and timeline navigation, and the favicon/Open Graph asset URLs. |
+| Playwright / Chromium | Checks portfolio navigation, mobile overflow, page metadata and preview assets, and accessible contact links including the published one-page resume. |
 | Gitleaks and GitHub secret scanning | Gitleaks scans full commit history in CI; GitHub secret scanning also scans supported secret patterns and push protection blocks recognized secrets before they are pushed. |
 | Dependabot | GitHub alerts on vulnerable dependencies and applies security updates; weekly version update PRs are configured for npm and GitHub Actions. |
 | CodeQL | Analyzes GitHub Actions and JavaScript/TypeScript on pushes and pull requests to `dev`/`main`, plus a weekly scheduled scan. |
-| Deployment allowlist | The deployment workflow assembles and verifies the intended three-file public artifact: `index.html`, `assets/favicon.svg`, and `assets/og-image.svg`. |
+| Deployment allowlist | The deployment workflow assembles and verifies the intended four-file public artifact: `index.html`, `Single_page.html`, `assets/favicon.svg`, and `assets/og-image.svg`. |
 
 Playwright uses the pinned `@playwright/test` version in `package.json`, one Chromium project, a retry in CI, traces retained on failures, and a report uploaded when the E2E step fails.
 
@@ -190,7 +189,7 @@ Playwright uses the pinned `@playwright/test` version in `package.json`, one Chr
 
 - The custom HTML check is a structural and local-reference check, not a complete standards validator.
 - Pa11y and Playwright run Chromium-based checks; they do not prove identical rendering in every browser or assistive technology.
-- The CSP is delivered as a meta tag because GitHub Pages does not allow custom response headers. It cannot provide frame-ancestor protection; do not treat it as a complete substitute for security headers.
+- `index.html` currently has no CSP meta policy. GitHub Pages cannot set custom response headers, so a future policy must be delivered in the document and designed around its JavaScript and CDN dependencies.
 - GitHub Pages serves this project over enforced HTTPS, but static hosting does not provide authentication or custom HTTP security headers.
 - Lychee verifies external links at CI time; third-party availability and anti-bot responses can cause transient failures.
 - There is no compilation/build step, dedicated CSS linter, or separate unit-test suite; the site is static and behavior is covered by browser tests and the accessibility audit.
@@ -221,8 +220,8 @@ This workflow depends on GitHub Actions being permitted to create pull requests 
 ### Deployment (`deploy.yml`)
 
 1. Runs when a commit reaches `main`; it can also be started manually with `workflow_dispatch`.
-2. Creates `_site/` containing only the root `index.html` and the two SVGs in `assets/`.
-3. Verifies that the artifact contains exactly three files, uploads that directory to GitHub Pages, and deploys it.
+2. Creates `_site/` containing `index.html`, `Single_page.html`, and the two SVGs in `assets/`.
+3. Verifies that the artifact contains exactly four files, uploads that directory to GitHub Pages, and deploys it.
 
 For manual deployment, select the validated `main` branch. Repository documentation, test files, workflow files, and npm files are not included in the published Pages artifact.
 
@@ -233,7 +232,7 @@ Before a change is considered ready:
 - [ ] Confirm the change fits the static-site scope or document and review any intentional architecture change.
 - [ ] Keep `index.html`, `README.md`, and documentation consistent where applicable.
 - [ ] Update affected Playwright/accessibility checks and update the Pages allowlist for new public assets.
-- [ ] Keep the CSP and HTTPS/link/form/script assertions aligned with any new browser resources or inputs.
+- [ ] Keep external-link checks and browser tests aligned with the current resources, interactions, and contact links.
 - [ ] Run `npm ci`, `npm run test:e2e`, and `npm audit --audit-level=high` when relevant.
 - [ ] Review `git status` and `git diff`; ensure generated files and sensitive data are not included.
 - [ ] Push to `dev`, wait for **Validate site integrity**, then confirm the promotion PR and eventual Pages deployment.

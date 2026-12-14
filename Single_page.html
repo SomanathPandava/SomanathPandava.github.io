@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10233f">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'self'; connect-src 'none'; font-src 'self'; form-action 'none'; frame-src 'none'; img-src 'self' data:; object-src 'none'; script-src 'none'; style-src 'unsafe-inline'; upgrade-insecure-requests">
+  <title>SOMANATH PANDAVA | Resume</title>
+  <meta name="description" content="Technology Lead specialising in DevOps, SRE and modernisation, with 13 years of experience in banking platforms, reliability and enterprise delivery.">
+  <link rel="canonical" href="https://somanathpandava.github.io/">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Somanath Pandava | Technology Lead – DevOps, SRE &amp; Modernisation">
+  <meta property="og:description" content="Technology Lead specialising in DevOps, SRE and modernisation, with 13 years of experience in banking platforms, reliability and enterprise delivery.">
+  <meta property="og:url" content="https://somanathpandava.github.io/">
+  <meta property="og:image" content="https://somanathpandava.github.io/assets/og-image.svg">
+  <meta property="og:image:type" content="image/svg+xml">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Somanath Pandava, Technology Lead in DevOps, SRE and Modernisation">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17243b;
+      --muted: #596a81;
+      --accent: #087980;
+      --accent-hover: #075d63;
+      --accent-soft: #e5f5f4;
+      --paper: #ffffff;
+      --canvas: #f2f6fa;
+      --line: #dce5ed;
+      --hero: #10233f;
+      --hero-end: #174e67;
+      --hero-text: #f6fbff;
+      --role: #b9e8e8;
+      --contact: #e2edf6;
+      --contact-link: #a9eeee;
+      --heading: #17314b;
+      --summary: #34445a;
+      --card-text: #46566b;
+      --card: #fbfdff;
+      --card-alt: #f8fbfd;
+      --table-head: #edf5f8;
+      --table-head-text: #18374f;
+      --shadow: 0 18px 50px rgba(27, 49, 77, .09);
+      --page-width: 1120px;
+      --page-margin: 36px auto;
+      --page-border: 1px solid rgba(220, 229, 237, .9);
+      --page-radius: 22px;
+      --page-shadow: var(--shadow);
+      --hero-background: linear-gradient(125deg, var(--hero), var(--hero-end));
+      --hero-border: 0;
+      --hero-decoration: block;
+      --marker-width: 5px;
+      --skills-gap: 12px;
+      --skill-padding: 16px 18px;
+      --skill-border: 1px solid var(--line);
+      --skill-border-bottom: var(--skill-border);
+      --skill-radius: 12px;
+      --skill-background: var(--card);
+      --job-padding: 22px 24px;
+      --job-border: 1px solid var(--line);
+      --job-border-top: 0;
+      --job-border-left: 4px solid var(--accent);
+      --job-radius: 12px;
+      --job-background: #fff;
+    }
+
+    :root:has(#theme-dark:checked) {
+      color-scheme: dark;
+      --ink: #e8eef6;
+      --muted: #a7b6c8;
+      --accent: #61d6c6;
+      --accent-hover: #a8fff4;
+      --accent-soft: #173c42;
+      --paper: #111d2d;
+      --canvas: #091321;
+      --line: #2a3a4e;
+      --hero: #071323;
+      --hero-end: #123e50;
+      --heading: #e8f2fb;
+      --summary: #c2cede;
+      --card-text: #c2cede;
+      --card: #142337;
+      --card-alt: #142337;
+      --table-head: #1b3148;
+      --table-head-text: #e8f2fb;
+      --page-border: 1px solid var(--line);
+      --page-shadow: 0 18px 50px rgba(0, 0, 0, .28);
+      --skill-background: var(--card);
+      --job-background: var(--card);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:has(#theme-system:checked) {
+        color-scheme: dark;
+        --ink: #e8eef6;
+        --muted: #a7b6c8;
+        --accent: #61d6c6;
+        --accent-hover: #a8fff4;
+        --accent-soft: #173c42;
+        --paper: #111d2d;
+        --canvas: #091321;
+        --line: #2a3a4e;
+        --hero: #071323;
+        --hero-end: #123e50;
+        --heading: #e8f2fb;
+        --summary: #c2cede;
+        --card-text: #c2cede;
+        --card: #142337;
+        --card-alt: #142337;
+        --table-head: #1b3148;
+        --table-head-text: #e8f2fb;
+        --page-border: 1px solid var(--line);
+        --page-shadow: 0 18px 50px rgba(0, 0, 0, .28);
+        --skill-background: var(--card);
+        --job-background: var(--card);
+      }
+    }
+
+    :root:has(#theme-minimal:checked) {
+      --ink: #263445;
+      --muted: #687789;
+      --accent: #425f78;
+      --accent-hover: #263445;
+      --accent-soft: #f0f3f6;
+      --paper: #fff;
+      --canvas: #fff;
+      --line: #dce1e6;
+      --hero: #fff;
+      --hero-end: #fff;
+      --hero-text: var(--ink);
+      --role: #425f78;
+      --contact: #526174;
+      --contact-link: #365f7d;
+      --heading: #263445;
+      --summary: #34445a;
+      --table-head: #f4f6f8;
+      --table-head-text: #263445;
+      --page-width: 1060px;
+      --page-margin: 0 auto;
+      --page-border: 0;
+      --page-radius: 0;
+      --page-shadow: none;
+      --hero-background: #fff;
+      --hero-border: 1px solid var(--line);
+      --hero-decoration: none;
+      --marker-width: 3px;
+      --skills-gap: 0 24px;
+      --skill-padding: 14px 0;
+      --skill-border: 0;
+      --skill-border-bottom: 1px solid var(--line);
+      --skill-radius: 0;
+      --skill-background: transparent;
+      --job-padding: 20px 0;
+      --job-border: 0;
+      --job-border-top: 1px solid var(--line);
+      --job-border-left: 0;
+      --job-radius: 0;
+      --job-background: transparent;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font: 16px/1.72 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: var(--accent-hover); }
+
+    .page {
+      width: min(var(--page-width), calc(100% - 40px));
+      margin: var(--page-margin);
+      overflow: hidden;
+      background: var(--paper);
+      border: var(--page-border);
+      border-radius: var(--page-radius);
+      box-shadow: var(--page-shadow);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(28px, 5vw, 56px) clamp(24px, 7vw, 76px) 32px;
+      background: var(--hero-background);
+      border-bottom: var(--hero-border);
+      color: var(--hero-text);
+    }
+
+    .hero::after {
+      display: var(--hero-decoration);
+      position: absolute;
+      right: -100px;
+      bottom: -240px;
+      width: 430px;
+      height: 430px;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 50%;
+      box-shadow: 0 0 0 34px rgba(255,255,255,.035), 0 0 0 70px rgba(255,255,255,.025);
+      content: "";
+      pointer-events: none;
+    }
+
+    .hero-content { position: relative; z-index: 1; max-width: 900px; }
+    h1 { margin: 0 0 8px; font-size: clamp(2rem, 4.5vw, 3.25rem); letter-spacing: -.04em; line-height: 1.12; }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .theme-switcher { display: flex; flex-wrap: wrap; gap: 5px; margin: 0; padding: 0; border: 0; }
+    .theme-switcher legend { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    .theme-switcher label { position: relative; display: inline-flex; min-height: 36px; align-items: center; padding: 5px 11px; border: 1px solid rgba(255,255,255,.45); border-radius: 999px; background: rgba(255,255,255,.08); color: var(--hero-text); cursor: pointer; font-size: .85rem; font-weight: 650; }
+    .theme-switcher input { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; }
+    .theme-switcher label:hover { background: rgba(255,255,255,.18); }
+    .theme-switcher label:has(input:checked) { border-color: #fff; background: #fff; color: #10233f; }
+    .theme-switcher label:focus-within { outline: 3px solid #b9e8e8; outline-offset: 3px; }
+    :root:has(#theme-minimal:checked) .theme-switcher label { border-color: #cbd5df; background: #fff; color: #365f7d; }
+    :root:has(#theme-minimal:checked) .theme-switcher label:hover { background: #f0f3f6; color: #263445; }
+    :root:has(#theme-minimal:checked) .theme-switcher label:has(input:checked) { border-color: #263445; background: #263445; color: #fff; }
+    :root:has(#theme-minimal:checked) .theme-switcher label:focus-within { outline-color: #425f78; }
+    .role { margin: 0 0 18px; color: var(--role); font-size: clamp(1.05rem, 2.4vw, 1.35rem); font-weight: 650; }
+    .contact { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 10px 0 0; color: var(--contact); }
+    .contact strong { color: var(--hero-text); }
+    .contact a { color: var(--contact-link); }
+    .contact a:hover { color: #fff; }
+
+    main { padding: 12px clamp(22px, 6vw, 70px) 60px; }
+    section { padding-top: 32px; scroll-margin-top: 20px; }
+    h2 { display: flex; align-items: center; gap: 12px; margin: 0 0 18px; color: var(--ink); font-size: 1.35rem; letter-spacing: .015em; line-height: 1.3; }
+    h2::before { width: var(--marker-width); height: 23px; border-radius: 5px; background: var(--accent); content: ""; }
+    h3 { margin: 0 0 6px; color: var(--heading); font-size: 1.1rem; line-height: 1.4; }
+    p { margin: 0 0 14px; }
+    .summary { color: var(--summary); }
+
+    .skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--skills-gap); padding: 0; list-style: none; }
+    .skills li { padding: var(--skill-padding); border: var(--skill-border); border-bottom: var(--skill-border-bottom); border-radius: var(--skill-radius); background: var(--skill-background); color: var(--card-text); }
+    .skills strong { color: var(--ink); }
+
+    .experience { display: grid; gap: 16px; }
+    .job { padding: var(--job-padding); border: var(--job-border); border-top: var(--job-border-top); border-left: var(--job-border-left); border-radius: var(--job-radius); background: var(--job-background); scroll-margin-top: 20px; }
+    .job-meta { margin: 0 0 12px; color: var(--muted); font-weight: 600; }
+    .job p { margin-bottom: 12px; }
+    .job ul, .plain-list { margin: 10px 0 0; padding-left: 22px; }
+    .job li, .plain-list li { margin: 8px 0; padding-left: 3px; }
+    li::marker { color: var(--accent); }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td { padding: 14px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { background: var(--table-head); color: var(--table-head-text); font-weight: 700; }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:nth-child(even) { background: var(--card-alt); }
+
+    @media (max-width: 700px) {
+      .page { width: 100%; margin: 0; border: 0; border-radius: 0; }
+      .hero { padding-bottom: 36px; }
+      main { padding-bottom: 40px; }
+      .skills { grid-template-columns: 1fr; }
+      .job { padding: 18px; }
+      table { min-width: 620px; }
+    }
+
+    @media print {
+      :root, :root:has(#theme-system:checked), :root:has(#theme-professional:checked), :root:has(#theme-dark:checked), :root:has(#theme-minimal:checked) {
+        --ink: #111;
+        --muted: #333;
+        --accent: #075d63;
+        --accent-hover: #06484c;
+        --paper: #fff;
+        --canvas: #fff;
+        --line: #bbb;
+        --hero-background: linear-gradient(125deg, #10233f, #174e67);
+        --hero-text: #f6fbff;
+        --role: #b9e8e8;
+        --contact: #e2edf6;
+        --contact-link: #a9eeee;
+        --heading: #111;
+        --summary: #222;
+        --card-text: #222;
+        --card: #fff;
+        --card-alt: #fff;
+        --table-head: #eee;
+        --table-head-text: #111;
+        --page-border: 0;
+        --page-radius: 0;
+        --page-shadow: none;
+      }
+      body { background: #fff; color: #111; font-size: 10pt; }
+      .page { width: 100%; margin: 0; border: 0; border-radius: 0; box-shadow: none; }
+      .hero { padding: 26px; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .hero::after { display: none; }
+      main { padding: 0 26px 26px; }
+      section { padding-top: 20px; break-inside: auto; }
+      .job, .table-wrap, .skills li { break-inside: avoid; }
+      a { color: inherit; }
+      .toolbar { display: none; }
+      .timeline-nav { display: none; }
+    }
+
+    .page-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 1rem;
+      justify-content: center;
+      padding: 20px clamp(22px, 6vw, 70px) 24px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .page-footer a:focus-visible {
+      outline: 3px solid #b9e8e8;
+      outline-offset: 3px;
+    }
+
+    @media print {
+      .page-footer {
+        display: none;
+      }
+    }
+
+    .timeline-nav ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+    .timeline-nav li { position: relative; border-top: 2px solid var(--line); }
+    .timeline-nav li::before { position: absolute; top: -7px; left: 12px; width: 12px; height: 12px; border: 2px solid var(--paper); border-radius: 50%; background: var(--accent); content: ""; }
+    .timeline-nav a { display: grid; gap: 4px; padding: 14px 8px 10px 12px; color: var(--ink); text-decoration: none; }
+    .timeline-nav a:hover { color: var(--accent-hover); }
+    .timeline-nav time { color: var(--muted); font-size: .82rem; font-weight: 700; }
+    .timeline-nav span { font-weight: 650; }
+    .timeline-nav a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .case-study { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .case-study article { padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+    .case-study h3 { margin-bottom: 8px; }
+
+    @media (max-width: 700px) {
+      .timeline-nav ol { grid-template-columns: 1fr 1fr; row-gap: 20px; }
+      .case-study { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 430px) {
+      .toolbar { align-items: flex-start; }
+      .timeline-nav ol { grid-template-columns: 1fr; gap: 4px; }
+      .timeline-nav li { border-top: 0; border-left: 2px solid var(--line); }
+      .timeline-nav li::before { top: 12px; left: -7px; }
+      .timeline-nav a { padding: 8px 12px 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body id="top">
+  <div class="page">
+    <header class="hero">
+      <div class="hero-content">
+        <div class="toolbar">
+          <fieldset class="theme-switcher">
+            <legend>Choose page theme</legend>
+            <label><input id="theme-system" type="radio" name="theme" value="system" checked><span>System</span></label>
+            <label><input id="theme-professional" type="radio" name="theme" value="professional"><span>Professional</span></label>
+            <label><input id="theme-dark" type="radio" name="theme" value="dark"><span>Dark</span></label>
+            <label><input id="theme-minimal" type="radio" name="theme" value="minimal"><span>Minimal</span></label>
+          </fieldset>
+        </div>
+        <h1>SOMANATH PANDAVA</h1>
+        <p class="role">Technology Lead – DevOps, SRE &amp; Modernisation | Tata Consultancy Services</p>
+        <p class="contact"><span><strong>Location:</strong> Bengaluru, India | <strong>Total Work Experience:</strong> 13 Years</span></p>
+        <p class="contact"><span><strong>Email:</strong> <a href="mailto:somanath959@gmail.com">somanath959@gmail.com</a> &nbsp;| <a href="mailto:somanath.pandava@gmail.com">somanath.pandava@gmail.com</a></span></p>
+        <p class="contact"><span><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/somanath-pandava">linkedin.com/in/somanath-pandava</a> <strong>GitHub</strong>: <a href="https://somanathpandava.github.io/">somanathpandava.github.io</a></span></p>
+      </div>
+    </header>
+
+    <main>
+      <section>
+        <h2>PROFILE SUMMARY</h2>
+        <div class="summary">
+          <p>Results-driven Technology Lead specialising in DevOps, Site Reliability Engineering (SRE) and Modernisation, with 13 years of enterprise IT experience, including 4+ years of onshore client-facing delivery in Sydney. Lead a team of 10 supporting more than 100 banking back-office payments applications at 99.9% uptime SLA compliance. Delivered zero-downtime migration of 150+ SQL Server and 50+ MS Access databases to SQL Server 2022, and modernised 70+ legacy VB6 applications to VB.NET, Power Apps, PEGA and AWS-hosted web applications.</p>
+          <p>Led onboarding of 300+ Blue Prism RPA bots and deployment of machine-learning cheque OCR, and completed operating-system uplift and decommissioning of end-of-life servers. Hands-on with GitHub Copilot, Claude Code, Antigravity and Codex to accelerate engineering and operational triage. Strengths include observability, CI/CD, incident management and banking audit compliance; three-time CEO Excellence Award recipient.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="timeline-heading">
+        <h2 id="timeline-heading">CAREER TIMELINE</h2>
+        <nav class="timeline-nav" aria-label="Navigate career history">
+          <ol>
+            <li><a href="#role-current"><time>Sep 2022 – Present</time><span>Technology Lead</span></a></li>
+            <li><a href="#role-2018"><time>Jan 2018 – Aug 2022</time><span>Technical Lead</span></a></li>
+            <li><a href="#role-2014"><time>Nov 2014 – Dec 2017</time><span>Functional Analyst</span></a></li>
+            <li><a href="#role-2013"><time>Nov 2013 – Oct 2014</time><span>Support Engineer</span></a></li>
+          </ol>
+        </nav>
+      </section>
+
+      <section>
+        <h2>CORE COMPETENCIES</h2>
+        <ul class="skills">
+          <li><strong>Reliability &amp; Observability:</strong> Site Reliability Engineering (SRE), Prometheus, Grafana, PagerDuty, Service Continuity and Disaster Recovery Planning, Chaos Engineering and Resiliency Testing, High Availability Architecture, SLA/SLO/SLI and Error Budgeting, Major Incident Management (P1/P2), Root Cause Analysis and Blameless Post-Mortems, MTTR Reduction, Capacity Planning, L3 Application Support, Technical Documentation and Runbooks</li>
+          <li><strong>Databases &amp; Data Engineering:</strong> Microsoft SQL Server (2008 R2 to 2022), Always On Availability Groups, SQL Server Agent, T-SQL Performance Tuning, SSIS and ETL Architecture, Oracle SQL (11g/12c/19c), Teradata SQL, MS Access, DTS, Azure Data Studio</li>
+          <li><strong>Cloud, DevOps &amp; CI/CD:</strong> AWS (EC2, ECS, S3, IAM, CloudWatch, VPC, Route 53), GitHub Actions, Git, Docker, SonarQube, JFrog Artifactory, Release Management, Zero-Downtime Deployments, Windows Server (2008 R2 to 2022), IIS, AutoSys (CA WA/AE), Workflow Orchestration, Hybrid Cloud Integration, CA XCOM</li>
+          <li><strong>Security, Governance &amp; Audit:</strong> Vulnerability Management, System Control Hardening, User Access Review (UAR) Audits, Regulatory Compliance, Role-Based Access Control (RBAC), Security Baseline Audits</li>
+          <li><strong>Programming, Low-Code &amp; AI Tooling:</strong> .NET 8, C#, ASP.NET, Node.js, Next.js, React.js, JavaScript, HTML5/CSS3, JSON/XML, .NET Core, Python, PowerShell, VB.NET/VB6, Java, REST APIs, Blue Prism RPA (v5/v6), Microsoft Power Platform (Power Apps, Power Automate), PEGA, GitHub Copilot, Claude Code, Antigravity, Codex, Copilot Studio</li>
+          <li><strong>Methodologies &amp; Tools:</strong> Agile (Scrum/Kanban), ITIL Service Operations, Jira, Confluence, ServiceNow, Visual Studio, SSMS, Oracle PeopleSoft HCM 9.1, IBM MQ Messaging</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>WORK EXPERIENCE</h2>
+        <div class="experience">
+          <article class="job" id="role-current">
+            <h3>Role: Technology Lead – DevOps, SRE &amp; Modernisation | Current Designation: Assistant Consultant</h3>
+            <p class="job-meta"><strong>Tata Consultancy Services</strong> | <strong>September 2022 – Present | 4 Years 3 Months</strong></p>
+            <p><em>(September 2022 – June 2024: Sydney, Australia | July 2024 – Present: Bangalore, India)</em></p>
+            <p><strong>Client:</strong> Leading Australian Retail Bank | <strong>Project:</strong> Back-Office Payments &amp; Platform Modernization</p>
+            <ul>
+              <li><strong>Team &amp; People Leadership:</strong> Lead, mentor, and coach an engineering team of 10 supporting a mission-critical portfolio of 100+ back-office payments applications, ensuring 99.9% uptime SLA compliance; conduct regular peer training, knowledge-sharing sessions, and technical upskilling on SRE, cloud, and modern CI/CD practices; drive talent development and performance reviews.</li>
+              <li><strong>Client Relationship &amp; Stakeholder Management:</strong> Serve as the primary senior technical liaison for client executive leadership and enterprise architects; manage client expectations, lead steering meetings, and proactively align engineering roadmap with client strategic business goals.</li>
+              <li><strong>Application Modernisation &amp; Web Uplift:</strong> Direct the modernisation of 70+ legacy VB6 desktop applications identified for migration since September 2022: delivered 50+ migrations to VB.NET, Power Apps and PEGA, and 20+ responsive AWS-hosted web applications using .NET 8, C#, React, Next.js, Node.js and secure REST APIs.</li>
+              <li><strong>Production Machine Learning Deployment:</strong> Led deployment of machine-learning OCR for automated bank cheque processing; 98% of cheques are captured through OCR and 75% are auto-processed end to end, with the remainder routed to manual review.</li>
+              <li><strong>AI-Assisted Engineering:</strong> Use GitHub Copilot, Claude Code, Antigravity and Codex to accelerate developer productivity, application modernisation and operational triage across banking services.</li>
+              <li><strong>DevSecOps, CI/CD &amp; Artifact Management:</strong> Establish automated deployment pipelines and workflow orchestration with GitHub Actions, SonarQube code quality scans, and Artifactory repository governance, reducing production deployment cycle times by 35%.</li>
+              <li><strong>Database Consolidation &amp; High Availability:</strong> In 2023, directed consolidation of 150+ SQL Server 2008 R2 and 50+ MS Access databases onto SQL Server 2022 with Always On Availability Groups for resilient disaster recovery and zero unscheduled downtime; re-engineered complex queries and SSIS ETL packages, improving batch transaction processing speeds by 40%.</li>
+              <li><strong>Incident &amp; Reliability Governance:</strong> Spearhead L3 incident management and root cause analysis (RCA) for high-impact production incidents across payment exceptions, cheque processing, dishonors, direct debit disputes, payment recalls, ATM/card disputes, unallocated funds, reconciliations, and regulatory compliance reporting.</li>
+              <li><strong>Observability, Alerting &amp; Resiliency:</strong> Implement observability and alerting with Prometheus, Grafana and PagerDuty, improving MTTR by an average of 15% every quarter over the last four years and reducing repeat incidents by 50% every quarter; plan and run chaos engineering events and disaster recovery drills, and govern SLA/SLO/SLI targets with error budgets to sustain 99.9% uptime.</li>
+              <li><strong>Infrastructure Uplift &amp; End-of-Life Remediation:</strong> Upgraded 20+ Windows Server 2008 end-of-life systems to Windows Server 2022 and migrated applications to the latest NetApp cloud infrastructure.</li>
+              <li><strong>Security, Audit &amp; Service Continuity:</strong> Lead user access review (UAR) audits, system control hardening planning and execution, vulnerability remediation, and service continuity/disaster recovery planning to comply with stringent banking regulations.</li>
+            </ul>
+          </article>
+
+          <article class="job" id="role-2018">
+            <h3>Role: Technical Lead &amp; Process Lead | Designation: IT Analyst</h3>
+            <p class="job-meta"><strong>Tata Consultancy Services, Sydney and Bangalore</strong> <strong>|</strong> <strong>January 2018 – August 2022 | 4 Years 8 Months</strong></p>
+            <p><em>(January 2018 – May 2020: Sydney, Australia | June 2020 – August 2022: Bangalore, India)</em></p>
+            <p><strong>Client:</strong> Leading Australian Retail Bank | <strong>Project:</strong> Banking Operations and Robotic Automation</p>
+            <ul>
+              <li><strong>Blue Prism RPA Platform:</strong> Led onboarding, capacity planning and management of 300+ Blue Prism RPA bots for back-office payment operations with 99.9% platform availability, and planned and executed the V5 to V6 production upgrade using Agile methods without business disruption.</li>
+              <li><strong>Client Advisory &amp; Cross-Border Leadership:</strong> Acted as the trusted onshore client partner and advisor in Sydney, managing relationships across business operations, technology leads and executives; led requirements workshops and process acquisition, and directed offshore-onshore handoffs.</li>
+              <li><strong>People Leadership &amp; Application Modernisation:</strong> Mentored teams in Bangalore and Sydney on banking processes, bot governance and technical support; served as Technical Lead and SME for application uplift and re-platforming to Power Apps, PEGA and modern VB.NET.</li>
+              <li><strong>ETL Interface Channel Architecture:</strong> Architected ETL interface channels and optimised SQL Server and Teradata queries, T-SQL jobs and SSIS packages.</li>
+              <li><strong>Incident, Reliability &amp; Audit Governance:</strong> Provided L3 incident management and root cause analysis, driving permanent fixes and runbooks to reduce repeat incidents; supported user access reviews, vulnerability remediation and system control hardening.</li>
+              <li><strong>Domain Operations Excellence:</strong> Managed functional payments day-2 operations including payment exceptions, cheque processing, dishonors, direct debit disputes, payment recalls, ATM/card disputes, postal banking, unallocated funds, unclaimed monies, compliance reporting, and reconciliations.</li>
+            </ul>
+          </article>
+
+          <article class="job" id="role-2014">
+            <h3>Role: Functional Analyst &amp; Developer | Designation: Systems Engineer</h3>
+            <p class="job-meta"><strong>Tata Consultancy Services, Bangalore, India</strong> <strong>|</strong> <strong>November 2014 – December 2017 | 3 Years 2 Months</strong></p>
+            <p><strong>Client:</strong> Leading Australian Retail Bank | <strong>Project:</strong> PeopleSoft HCM Application &amp; Enterprise Support</p>
+            <ul>
+              <li><strong>PeopleSoft ERP Customisation:</strong> Rebuilt Australian Maternity/Paternity Leave functionality in PeopleSoft Absence Management to meet enterprise standards and business rules; served as functional expert for Core HR, Absence Management, Time &amp; Labor and Global Payroll.</li>
+              <li><strong>Integration, Database &amp; ETL Development:</strong> Developed and debugged SQL scripts, Application Engine programs, SQR and web service integrations for PeopleSoft HCM 9.1; built solutions across Oracle SQL, SQL Server, DTS, SSIS and MS Access.</li>
+              <li><strong>Batch Scheduling &amp; ITIL Service Management:</strong> Developed AutoSys (CA WA/AE) batch programming and CA XCOM configuration skills; delivered L2/L3 application and database support, RCA and query performance tuning to resolve production batch bottlenecks within SLAs.</li>
+            </ul>
+          </article>
+
+          <article class="job" id="role-2013">
+            <h3>Role: Support Engineer | Designation: Assistant Systems Engineer</h3>
+            <p class="job-meta"><strong>Tata Consultancy Services, Bangalore, India</strong> <strong>|</strong> <strong>November 2013 – October 2014 | 1 Year</strong></p>
+            <p><strong>Client:</strong> Leading Australian Retail Bank | <strong>Project:</strong> PeopleSoft HCM Application &amp; Enterprise Support</p>
+            <ul>
+              <li><strong>Production Support &amp; Batch Monitoring:</strong> Supported production operations and bug fixing across PeopleSoft HCM Core HR, Absence Management and Employee Self Service; monitored jobs and interfaces and logged incidents for investigation.</li>
+              <li><strong>SQL, Reporting &amp; Web Development:</strong> Developed SQL queries and reporting scripts using Oracle SQL and MS Access macros, and built a Java web application using Jakarta EE.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="case-study-heading">
+        <h2 id="case-study-heading">CASE STUDY: SQL SERVER MODERNIZATION</h2>
+        <div class="case-study">
+          <article>
+            <h3>Challenge</h3>
+            <p>Consolidate 150+ SQL Server and 50+ MS Access databases onto SQL Server 2022.</p>
+          </article>
+          <article>
+            <h3>Approach</h3>
+            <p>Migrate to SQL Server 2022 with Always On availability groups, while re-engineering complex queries and SSIS packages.</p>
+          </article>
+          <article>
+            <h3>Outcome</h3>
+            <p>Completed the migration with zero unscheduled downtime and improved batch transaction processing speed by 40%.</p>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <h2>TECHNOLOGY AND TOOLS</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th><strong>Category</strong></th><th><strong>Details &amp; Technical Proficiencies</strong></th></tr></thead>
+            <tbody>
+              <tr><td><strong>Software Products &amp; Platforms</strong></td><td>MS SQL Server (2008 R2 – 2022), SQL Server Always On Availability Groups, SQL Server Integration Services (SSIS), SQL Server Agent, MS Access, Oracle SQL (11g/12c/19c), Teradata SQL, AWS (EC2, ECS, S3, IAM, CloudWatch, VPC, Route 53), Blue Prism RPA (v5/v6), Oracle PeopleSoft HCM 9.1, CA WA-AutoSys, CA XCOM, Windows Server (2008 R2 – 2022), IIS, Node.js, Next.js, React.js, REST APIs</td></tr>
+              <tr><td><strong>Software Tools &amp; IDEs</strong></td><td>Visual Studio, SQL Server Management Studio (SSMS), Git, GitHub Actions, Docker, Power Apps, Power Automate, GitHub Copilot, Claude Code, Antigravity, Codex, Copilot Studio, PeopleSoft, Oracle SQL Developer, Azure Data Studio, PuTTY, Jira, Confluence, ServiceNow, SonarQube, JFrog Artifactory, Grafana, Prometheus, PagerDuty</td></tr>
+              <tr><td><strong>Delivery Methods &amp; Practices</strong></td><td>Agile/Scrum, Kanban, Waterfall, CI/CD Automation, Zero-Downtime Deployments, High Availability &amp; Disaster Recovery Architecture, ETL Architecture &amp; Data Integration, T-SQL Performance Tuning, Major Incident Management (P1/P2) &amp; Root Cause Analysis (RCA), ITIL v3/2011 Service Operations, Regulatory Compliance &amp; Auditing, Vulnerability Management, System Control Hardening, Service Continuity Planning</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2>EDUCATION QUALIFICATION</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th><strong>Qualification &amp; Year</strong></th><th><strong>Institute / University</strong></th><th><strong>Specialization / Major</strong></th></tr></thead>
+            <tbody>
+              <tr><td><strong>Bachelor of Technology (2009 – 2013) – 77%</strong></td><td>Sree Vidyanikethan Engineering College, Tirupati (Affiliated to JNTU Anantapur, Andhra Pradesh)</td><td>Electrical and Electronics Engineering (EEE)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2>ACHIEVEMENTS AND AWARDS</h2>
+        <ul class="plain-list">
+          <li><strong>Quarterly CEO Excellence Award (September 2026):</strong> Recognised for delivering 20+ legacy desktop application migrations to modern AWS-hosted web applications in the Payments Operations Transformation team.</li>
+          <li><strong>Quarterly CEO Excellence Award (January 2025):</strong> Recognised for delivering 50+ legacy VB6 application migrations to VB.NET, Power Apps and PEGA in the Payments Operations Transformation team.</li>
+          <li><strong>Quarterly CEO Excellence Award (January 2024):</strong> Recognised for the on-time, zero-downtime migration of 150+ SQL Server and 50+ MS Access databases to SQL Server 2022 by the end of 2023.</li>
+          <li><strong>Leadership Promotion (2020):</strong> Promoted to Team Lead while serving as a technical subject matter expert across project engagements.</li>
+          <li><strong>Sydney Deputation (2018):</strong> Selected for an international deputation to Sydney with promotion to IT Analyst.</li>
+          <li><strong>Client Recognition:</strong> Multiple "Commitment, Care and Courage" awards from banking customer leadership for critical payments service recovery and operational excellence.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>CERTIFICATIONS</h2>
+        <ul class="plain-list">
+          <li>TCS internal: Generative AI, AWS Cloud Computing, Agile Way of Working (AWOW), Lean Six Sigma, and MasterCraft Advanced User &amp; Tester</li>
+          <li>ITIL-2011 Foundation (Service Management Operations)</li>
+          <li>Target / In-Progress: AWS Certified Solutions Architect - Associate</li>
+        </ul>
+      </section>
+    </main>
+    <footer class="page-footer">
+      <span>&copy; 2026 Somanath Pandava</span>
+      <span aria-hidden="true">&middot;</span>
+      <a href="#top">Back to top</a>
+    </footer>
+  </div>
+</body>
+</html>

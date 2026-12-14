@@ -1,5 +1,7 @@
 # Personal Profile Website: Next Steps
 
+> Historical review from 11 December 2026 of the previous resume-page design. The portfolio has since been replaced; see [`PROJECT_GUIDE.md`](./PROJECT_GUIDE.md) and the current workflows for the authoritative architecture and checks. The notes below are retained as history, not as the current implementation plan.
+
 A review of the README resume, the three theme pages (Professional, Dark, Minimal), the CI/CD workflows and the 7-step guide.
 
 ## Where you are in the 7 steps
