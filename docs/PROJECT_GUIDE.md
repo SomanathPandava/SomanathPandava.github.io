@@ -215,7 +215,8 @@ CodeQL is separate from the integrity job. It analyzes Actions and JavaScript/Ty
 2. Continues only when the workflow succeeded and was triggered by a push.
 3. Compares `main` and `dev`; exits without opening a PR if there are no commits to promote.
 4. Creates or reuses a pull request from `dev` to `main` and enables auto-merge.
-5. The `main` ruleset requires the pull request and **Validate site integrity** to pass before merging.
+5. Waits for the pull request to reach `MERGED`, then dispatches `deploy.yml` on `main` (because `GITHUB_TOKEN` merges do not emit downstream `push` workflow events).
+6. The `main` ruleset requires the pull request and **Validate site integrity** to pass before merging.
 
 This workflow depends on GitHub Actions being permitted to create pull requests and on the promotion workflow being present on the default branch. A maintainer may need to approve a PR-triggered run when GitHub's contributor-approval policy pauses it.
 

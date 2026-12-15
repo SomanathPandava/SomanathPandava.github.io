@@ -6,9 +6,7 @@ on:
     types: [completed]
     branches: [dev]
 
-permissions:
-  contents: write
-  pull-requests: write
+permissions: {}
 
 concurrency:
   group: promote-dev
@@ -18,8 +16,13 @@ jobs:
   promote:
     if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      actions: write
+      contents: write
+      pull-requests: write
     steps:
-      - name: Open promotion pull request and enable auto-merge
+      - name: Open promotion pull request, merge, and dispatch deployment
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
@@ -40,4 +43,24 @@ jobs:
               --body "Automatically opened after CI succeeds on dev."
             pr_number="$(gh pr list --base main --head dev --state open --json number --jq '.[0].number')"
           fi
-          gh pr merge "$pr_number" --auto --merge
+
+          if ! gh pr merge "$pr_number" --auto --merge; then
+            gh pr merge "$pr_number" --merge
+          fi
+
+          for attempt in $(seq 1 60); do
+            state="$(gh pr view "$pr_number" --json state --jq '.state')"
+            if [ "$state" = "MERGED" ]; then
+              echo "PR #$pr_number merged; dispatching Deploy GitHub Pages on main."
+              gh workflow run deploy.yml --ref main
+              exit 0
+            fi
+            if [ "$state" = "CLOSED" ]; then
+              echo "PR #$pr_number was closed without merging."
+              exit 1
+            fi
+            sleep 15
+          done
+
+          echo "Timed out waiting for PR #$pr_number to merge; deploy.yml was not dispatched."
+          exit 1
