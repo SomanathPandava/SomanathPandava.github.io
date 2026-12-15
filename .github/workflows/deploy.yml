@@ -33,10 +33,9 @@ jobs:
           mkdir -p _site/assets
           cp index.html _site/index.html
           cp index_cp.html _site/index_cp.html
-          cp index_ag.html _site/index_ag.html
           cp Single_page.html index_cx.html _site/
           cp assets/favicon.svg assets/og-image.svg _site/assets/
-          test "$(find _site -type f | wc -l)" -eq 7
+          test "$(find _site -type f | wc -l)" -eq 6
 
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v5

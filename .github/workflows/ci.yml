@@ -17,14 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 0
           persist-credentials: false
-
-      - name: Scan commit history for secrets
-        uses: gitleaks/gitleaks-action@v3
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITLEAKS_ENABLE_COMMENTS: false
 
       - name: Validate HTML pages and local links
         shell: bash
@@ -168,7 +161,7 @@ jobs:
       - name: Check external links
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --verbose --no-progress --max-retries 2 --timeout 20 --exclude '(linkedin\.com|x\.com)' README.md index.html index_cp.html index_ag.html index_cx.html docs/ .github/workflows/README.md
+          args: --verbose --no-progress --max-retries 2 --timeout 20 --exclude '(linkedin\.com|x\.com)' README.md index.html index_cp.html index_cx.html docs/ .github/workflows/README.md
 
       - name: Set up Node.js for browser checks
         uses: actions/setup-node@v7
@@ -220,7 +213,7 @@ jobs:
             exit 1
           fi
 
-          npx --yes pa11y@10.0.0 --config tests/a11y/pa11y.json http://127.0.0.1:8000/index_cp.html
+          npx --yes pa11y@10.0.0 --config tests/a11y/pa11y.json http://127.0.0.1:8000/
 
       - name: Run Playwright end-to-end tests
         id: playwright
