@@ -1,0 +1,1735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Somanath Pandava — Technology Lead · DevOps, SRE &amp; Modernisation</title>
+<meta name="description" content="Somanath Pandava — Technology Lead in DevOps, SRE and modernisation with 13 years of enterprise banking IT experience across reliability, AWS modernisation, SQL Server migrations, technical documentation and AI-assisted productivity." />
+<link rel="canonical" href="https://somanathpandava.github.io/" />
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+<meta property="og:type" content="profile" />
+<meta property="og:title" content="Somanath Pandava | Technology Lead — DevOps, SRE &amp; Modernisation" />
+<meta property="og:description" content="Technology Lead with 13 years of enterprise banking IT experience across DevOps, SRE, modernisation, technical enablement and AI-assisted engineering." />
+<meta property="og:url" content="https://somanathpandava.github.io/" />
+<meta property="og:image" content="https://somanathpandava.github.io/assets/og-image.svg" />
+<meta property="og:image:type" content="image/svg+xml" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Somanath Pandava, Technology Lead in DevOps, SRE and Modernisation" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<style>
+  :root {
+    color-scheme: light;
+    --indigo: #4f46e5;
+    --indigo-dark: #3730a3;
+    --indigo-light: #e0e7ff;
+    --pink: #db2777;
+    --pink-light: #fce7f3;
+    --sky: #0284c7;
+    --sky-light: #e0f2fe;
+    --emerald: #047857;
+    --emerald-light: #d1fae5;
+    --amber: #92400e;
+    --amber-light: #fef3c7;
+    --surface: #ffffff;
+    --surface-subtle: #f8faff;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #526075;
+    --border-hairline: rgba(15, 23, 42, 0.08);
+    --border-accent: rgba(79, 70, 229, 0.16);
+    --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -6px rgba(79, 70, 229, 0.08);
+    --shadow-card-hover: 0 4px 10px rgba(15, 23, 42, 0.05), 0 18px 36px -8px rgba(79, 70, 229, 0.14);
+    --page-gutter: clamp(1rem, 4vw, 2.5rem);
+    --content-max: 72rem;
+    --nav-height: 68px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; min-width: 0; }
+  html { scroll-behavior: smooth; background: #ffffff; }
+  body {
+    margin: 0;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--surface);
+    color: var(--text-primary);
+    line-height: 1.65;
+    min-width: 320px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  img, svg { max-width: 100%; }
+
+  :where(a, button, input, select, textarea):focus-visible {
+    outline: 3px solid var(--indigo);
+    outline-offset: 3px;
+  }
+
+  /* ── SKIP LINK ── */
+  .skip-link {
+    position: fixed;
+    top: -100px;
+    left: var(--page-gutter);
+    z-index: 200;
+    padding: 0.65rem 1.15rem;
+    border-radius: 999px;
+    background: var(--indigo);
+    color: #ffffff;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 8px 24px rgba(79, 70, 229, 0.25);
+    transition: top 0.15s ease;
+  }
+  .skip-link:focus { top: 0.75rem; }
+
+  /* ── LAYOUT CONTAINERS ── */
+  .container-xl, .container-lg, .container-md {
+    width: min(calc(100% - 2 * var(--page-gutter)), var(--content-max));
+    margin-inline: auto;
+  }
+  .container-lg { max-width: 64rem; }
+  .container-md { max-width: 54rem; }
+
+  .section-hero {
+    padding: clamp(3.5rem, 6vw, 5.5rem) 0 clamp(2.75rem, 5vw, 4rem);
+  }
+  .section-band {
+    padding: clamp(3rem, 5.5vw, 4.75rem) 0;
+    background: var(--surface);
+  }
+  .section-band-tinted {
+    padding: clamp(3rem, 5.5vw, 4.75rem) 0;
+    border-top: 1px solid var(--border-hairline);
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .prose-measure { max-width: 60ch; }
+
+  /* ── TYPOGRAPHY SCALE ── */
+  .hero-title {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 800;
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+    color: var(--text-primary);
+    overflow-wrap: anywhere;
+  }
+  .page-title {
+    font-size: clamp(2rem, 4.8vw, 3.1rem);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+    overflow-wrap: anywhere;
+  }
+  .section-heading {
+    font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+  }
+
+  /* ── MULTI-PAGE VIEW SYSTEM ── */
+  .page { display: none; }
+  .page.active { display: block; }
+  .page.page-entering { animation: fadeSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1); }
+  @keyframes fadeSlideIn {
+    from { opacity: 0.85; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── MESH GRADIENTS (PURE LIGHT MODE) ── */
+  .mesh-hero {
+    background:
+      radial-gradient(ellipse 75% 58% at 15% 12%, rgba(224, 231, 255, 0.92) 0%, transparent 62%),
+      radial-gradient(ellipse 60% 52% at 85% 18%, rgba(252, 231, 243, 0.86) 0%, transparent 58%),
+      radial-gradient(ellipse 55% 45% at 52% 88%, rgba(224, 242, 254, 0.85) 0%, transparent 56%),
+      #ffffff;
+  }
+  .mesh-section {
+    background:
+      radial-gradient(ellipse 68% 58% at 8% 45%, rgba(224, 231, 255, 0.52) 0%, transparent 60%),
+      radial-gradient(ellipse 52% 44% at 92% 35%, rgba(252, 231, 243, 0.5) 0%, transparent 60%),
+      radial-gradient(ellipse 48% 42% at 50% 95%, rgba(224, 242, 254, 0.45) 0%, transparent 55%),
+      #f8faff;
+  }
+  .mesh-cta {
+    background:
+      radial-gradient(ellipse 85% 65% at 24% 8%, rgba(224, 231, 255, 0.85) 0%, transparent 55%),
+      radial-gradient(ellipse 70% 55% at 82% 92%, rgba(252, 231, 243, 0.78) 0%, transparent 55%),
+      radial-gradient(ellipse 55% 50% at 55% 48%, rgba(224, 242, 254, 0.7) 0%, transparent 55%),
+      #ffffff;
+  }
+  .gradient-text {
+    background: linear-gradient(135deg, #4338ca 0%, #6d28d9 48%, #be185d 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ── BUTTONS ── */
+  .btn-primary {
+    background: linear-gradient(135deg, #4f46e5 0%, #6d28d9 60%, #a21caf 100%);
+    color: #ffffff;
+    padding: 0.78rem 1.65rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    letter-spacing: -0.005em;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    min-height: 44px;
+    box-shadow: 0 6px 20px rgba(79, 70, 229, 0.26);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(79, 70, 229, 0.34);
+    filter: brightness(1.04);
+  }
+  .btn-outline {
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--indigo-dark);
+    padding: 0.78rem 1.65rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    border: 1.5px solid rgba(79, 70, 229, 0.22);
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    min-height: 44px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  }
+  .btn-outline:hover {
+    border-color: var(--indigo);
+    background: #f5f7ff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(79, 70, 229, 0.1);
+  }
+
+  /* ── NAVIGATION ── */
+  .site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    height: var(--nav-height);
+    background: rgba(255, 255, 255, 0.84);
+    backdrop-filter: blur(18px) saturate(180%);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    border-bottom: 1px solid var(--border-hairline);
+  }
+  .nav-inner {
+    height: 100%;
+    width: min(calc(100% - 2 * var(--page-gutter)), var(--content-max));
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .nav-logo {
+    font-weight: 800;
+    font-size: 1.15rem;
+    color: var(--text-primary);
+    cursor: pointer;
+    letter-spacing: -0.04em;
+    border: 0;
+    padding: 0.25rem 0;
+    background: transparent;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.1rem;
+  }
+  .nav-logo span { color: var(--indigo); }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+  .nav-link {
+    padding: 0.48rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: color 0.15s ease, background-color 0.15s ease;
+    border: none;
+    background: transparent;
+    min-height: 38px;
+  }
+  .nav-link:hover {
+    color: var(--text-primary);
+    background: rgba(79, 70, 229, 0.06);
+  }
+  .nav-link.active {
+    color: var(--indigo-dark);
+    background: var(--indigo-light);
+    font-weight: 600;
+  }
+  .nav-cta {
+    padding: 0.5rem 1.2rem;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #ffffff;
+    background: linear-gradient(135deg, #4f46e5, #6d28d9);
+    cursor: pointer;
+    border: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 3px 14px rgba(79, 70, 229, 0.26);
+    min-height: 38px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .nav-cta:hover {
+    box-shadow: 0 6px 20px rgba(79, 70, 229, 0.36);
+    transform: translateY(-1px);
+  }
+  .mobile-nav-toggle {
+    display: none;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border-accent);
+    border-radius: 0.875rem;
+    background: #ffffff;
+    color: var(--text-primary);
+    cursor: pointer;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+  }
+  .mobile-nav-toggle .close-icon { display: none; }
+  .mobile-nav-toggle[aria-expanded="true"] .menu-icon { display: none; }
+  .mobile-nav-toggle[aria-expanded="true"] .close-icon { display: block; }
+  .mobile-nav-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: var(--page-gutter);
+    right: var(--page-gutter);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    padding: 0.85rem;
+    border: 1px solid var(--border-accent);
+    border-radius: 1.25rem;
+    background: rgba(255, 255, 255, 0.98);
+    box-shadow: 0 20px 48px rgba(15, 23, 42, 0.14);
+    backdrop-filter: blur(18px);
+  }
+  .mobile-nav-menu.is-open { display: grid; }
+  .mobile-nav-menu .nav-link { min-height: 44px; text-align: center; }
+  .mobile-nav-cta {
+    grid-column: 1 / -1;
+    margin-top: 0.25rem;
+    min-height: 44px;
+  }
+
+  /* ── SURFACE CARDS & CHIPS ── */
+  .card {
+    background: #ffffff;
+    border-radius: 1.5rem;
+    border: 1px solid var(--border-hairline);
+    padding: 1.65rem;
+    transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
+    box-shadow: var(--shadow-card);
+  }
+  .card:hover {
+    border-color: rgba(79, 70, 229, 0.24);
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-3px);
+  }
+  .card-featured {
+    background:
+      radial-gradient(ellipse 80% 70% at 10% 10%, rgba(224, 231, 255, 0.6) 0%, transparent 60%),
+      radial-gradient(ellipse 65% 65% at 92% 90%, rgba(252, 231, 243, 0.55) 0%, transparent 60%),
+      #ffffff;
+    border-radius: 1.5rem;
+    border: 1px solid var(--border-accent);
+    padding: clamp(1.5rem, 3.5vw, 2.5rem);
+    box-shadow: var(--shadow-card);
+  }
+
+  .section-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    background: var(--indigo-light);
+    color: var(--indigo-dark);
+    margin-bottom: 1.15rem;
+    border: 1px solid rgba(79, 70, 229, 0.14);
+  }
+
+  .skill-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.38rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    background: var(--indigo-light);
+    color: var(--indigo-dark);
+  }
+  .skill-pill.pink { background: var(--pink-light); color: #9d174d; }
+  .skill-pill.sky { background: var(--sky-light); color: #075985; }
+  .skill-pill.green { background: var(--emerald-light); color: #065f46; }
+  .skill-pill.amber { background: var(--amber-light); color: #92400e; }
+  .skill-pill.purple { background: #ede9fe; color: #5b21b6; }
+
+  .project-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.24rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .tag-indigo { background: var(--indigo-light); color: #3730a3; }
+  .tag-pink { background: var(--pink-light); color: #9d174d; }
+  .tag-green { background: var(--emerald-light); color: #065f46; }
+  .tag-amber { background: var(--amber-light); color: #92400e; }
+  .tag-sky { background: var(--sky-light); color: #075985; }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.65rem;
+    border-radius: 8px;
+    font-size: 0.76rem;
+    font-weight: 500;
+    background: #f1f5f9;
+    color: #334155;
+    border: 1px solid #e2e8f0;
+  }
+
+  /* ── HERO VISUAL & STATS ── */
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+  .avatar-ring {
+    width: 156px;
+    height: 156px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #4f46e5, #db2777, #38bdf8);
+    padding: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 14px 40px rgba(79, 70, 229, 0.24);
+  }
+  .avatar-inner {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #eef2ff 0%, #fdf2f8 55%, #f0f9ff 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 2.85rem;
+    letter-spacing: -0.04em;
+    color: var(--indigo-dark);
+  }
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    width: 100%;
+  }
+  .stat-card {
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid var(--border-accent);
+    border-radius: 1.25rem;
+    padding: 1.15rem 0.75rem;
+    text-align: center;
+    box-shadow: var(--shadow-card);
+  }
+  .stat-num {
+    font-size: 1.45rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    background: linear-gradient(135deg, #4338ca, #be185d);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-weight: 500;
+    line-height: 1.35;
+    margin-top: 0.2rem;
+    overflow-wrap: anywhere;
+  }
+
+  /* ── ICON BADGES ── */
+  .expertise-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    flex-shrink: 0;
+  }
+  .expertise-icon-sm {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    margin-bottom: 0.75rem;
+  }
+  .icon-indigo { background: var(--indigo-light); color: var(--indigo-dark); }
+  .icon-pink { background: var(--pink-light); color: #9d174d; }
+  .icon-sky { background: var(--sky-light); color: #075985; }
+  .icon-green { background: var(--emerald-light); color: #065f46; }
+  .icon-amber { background: var(--amber-light); color: #92400e; }
+  .icon-purple { background: #ede9fe; color: #5b21b6; }
+
+  /* ── TIMELINE ── */
+  .timeline-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--indigo);
+    flex-shrink: 0;
+    margin-top: 5px;
+    box-shadow: 0 0 0 4px var(--indigo-light);
+  }
+  .timeline-line {
+    width: 2px;
+    flex: 1;
+    min-height: 48px;
+    background: linear-gradient(to bottom, rgba(79, 70, 229, 0.35), rgba(79, 70, 229, 0.06));
+    margin-top: 6px;
+  }
+
+  /* ── RECOGNITION / WRITING CARDS ── */
+  .article-card {
+    display: flex;
+    gap: 1.25rem;
+    padding: 1.5rem;
+    border-radius: 1.5rem;
+    background: #ffffff;
+    border: 1px solid var(--border-hairline);
+    box-shadow: var(--shadow-card);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  }
+  .article-card:hover {
+    border-color: rgba(79, 70, 229, 0.24);
+    box-shadow: var(--shadow-card-hover);
+    transform: translateX(4px);
+  }
+  .article-num {
+    font-size: 2.25rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    color: rgba(79, 70, 229, 0.16);
+    line-height: 1;
+    flex-shrink: 0;
+    width: 2.75rem;
+  }
+
+  /* ── PROJECT FILTER PILLS ── */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .filter-btn {
+    padding: 0.45rem 1rem;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 500;
+    border: 1px solid var(--border-hairline);
+    background: #ffffff;
+    color: var(--text-secondary);
+    cursor: pointer;
+    min-height: 38px;
+    transition: all 0.15s ease;
+  }
+  .filter-btn:hover {
+    border-color: var(--border-accent);
+    color: var(--text-primary);
+    background: #f8faff;
+  }
+  .filter-btn[aria-pressed="true"] {
+    background: var(--indigo-light);
+    color: var(--indigo-dark);
+    border-color: rgba(79, 70, 229, 0.28);
+    font-weight: 600;
+  }
+  .project-card[hidden] { display: none; }
+
+  /* ── CONTACT FORM & SOCIAL BUTTONS ── */
+  .form-input {
+    width: 100%;
+    padding: 0.78rem 1rem;
+    border-radius: 0.875rem;
+    border: 1.5px solid rgba(15, 23, 42, 0.12);
+    font-family: inherit;
+    font-size: 0.92rem;
+    color: var(--text-primary);
+    background: #ffffff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .form-input:focus {
+    outline: none;
+    border-color: var(--indigo);
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
+  }
+  .form-input::placeholder { color: #64748b; }
+
+  .social-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border-accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+    background: #ffffff;
+    text-decoration: none;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+  }
+  .social-btn:hover {
+    border-color: var(--indigo);
+    color: var(--indigo-dark);
+    background: var(--indigo-light);
+    transform: translateY(-2px);
+  }
+
+  .copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: 0.6rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-accent);
+    background: #f8faff;
+    color: var(--indigo-dark);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+  .copy-btn:hover { background: var(--indigo-light); border-color: var(--indigo); }
+
+  /* ── PURE LIGHT FOOTER ── */
+  .site-footer {
+    background:
+      radial-gradient(ellipse 65% 80% at 15% 100%, rgba(224, 231, 255, 0.55) 0%, transparent 60%),
+      radial-gradient(ellipse 55% 70% at 85% 100%, rgba(252, 231, 243, 0.5) 0%, transparent 60%),
+      #f8faff;
+    border-top: 1px solid var(--border-hairline);
+    color: var(--text-secondary);
+    padding: 3.25rem 0 2.25rem;
+  }
+
+  /* ── GRIDS & HELPERS ── */
+  .g2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+  .g3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+  .g4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
+  .split-2col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+  .split-contact { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: clamp(2rem, 5vw, 3.5rem); align-items: start; }
+  .feat-grid { display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 2rem; align-items: center; }
+
+  .section-divider {
+    width: 52px;
+    height: 4px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #4f46e5, #db2777);
+    margin: 0 0 1.25rem;
+  }
+  .highlight-box {
+    border-left: 3px solid var(--indigo);
+    padding: 0.35rem 0 0.35rem 1rem;
+    margin: 1.25rem 0;
+    color: var(--text-secondary);
+    font-style: italic;
+    background: rgba(224, 231, 255, 0.25);
+    border-radius: 0 0.75rem 0.75rem 0;
+  }
+  .link-plain { color: inherit; text-decoration: none; }
+  .link-plain:hover { color: var(--indigo-dark); text-decoration: underline; text-underline-offset: 3px; }
+
+  /* ── ANIMATIONS ── */
+  .float-anim { animation: float 6s ease-in-out infinite; }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.55; transform: scale(1.25); } }
+
+  /* ── RESPONSIVE BREAKPOINTS ── */
+  @media (max-width: 960px) {
+    .nav-links, .nav-cta { display: none; }
+    .mobile-nav-toggle { display: inline-flex; }
+    .hero-grid { grid-template-columns: minmax(0, 1fr); text-align: center; }
+    .hero-avatar-col { order: -1; }
+    .hero-cta-row, .hero-pill-row { justify-content: center; }
+    .hero-copy { margin-inline: auto; }
+    .stats-row { max-width: 520px; margin-inline: auto; }
+    .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .g3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .split-2col, .split-contact, .feat-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (min-width: 961px) {
+    .mobile-nav-menu { display: none !important; }
+  }
+  @media (max-width: 640px) {
+    .g2, .g3, .g4 { grid-template-columns: minmax(0, 1fr); }
+    .stats-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .stats-row .stat-card:last-child { grid-column: 1 / -1; }
+    .article-card { flex-direction: column; gap: 0.65rem; }
+  }
+  @media (max-width: 420px) {
+    .mobile-nav-menu { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<header class="site-header">
+  <nav id="main-nav" class="nav-inner" aria-label="Primary navigation">
+    <button class="nav-logo" type="button" aria-label="Go to home" onclick="showPage('home')">SP<span>.</span></button>
+    <div class="nav-links">
+      <button class="nav-link active" type="button" data-page-nav="home" onclick="showPage('home')" id="nav-home" aria-current="page">Home</button>
+      <button class="nav-link" type="button" data-page-nav="about" onclick="showPage('about')" id="nav-about">About</button>
+      <button class="nav-link" type="button" data-page-nav="expertise" onclick="showPage('expertise')" id="nav-expertise">Expertise</button>
+      <button class="nav-link" type="button" data-page-nav="projects" onclick="showPage('projects')" id="nav-projects">Projects</button>
+      <button class="nav-link" type="button" data-page-nav="recognition" onclick="showPage('recognition')" id="nav-recognition">Recognition</button>
+      <button class="nav-link" type="button" data-page-nav="contact" onclick="showPage('contact')" id="nav-contact">Contact</button>
+    </div>
+    <button class="nav-cta" type="button" onclick="showPage('contact')">Let's Talk &rarr;</button>
+    <button class="mobile-nav-toggle" id="mobile-nav-toggle" type="button" aria-label="Open navigation menu" aria-controls="mobile-nav-menu" aria-expanded="false">
+      <i data-lucide="menu" class="menu-icon" aria-hidden="true"></i>
+      <i data-lucide="x" class="close-icon" aria-hidden="true"></i>
+    </button>
+    <div class="mobile-nav-menu" id="mobile-nav-menu" hidden>
+      <button class="nav-link active" type="button" data-page-nav="home" onclick="showPage('home')" aria-current="page">Home</button>
+      <button class="nav-link" type="button" data-page-nav="about" onclick="showPage('about')">About</button>
+      <button class="nav-link" type="button" data-page-nav="expertise" onclick="showPage('expertise')">Expertise</button>
+      <button class="nav-link" type="button" data-page-nav="projects" onclick="showPage('projects')">Projects</button>
+      <button class="nav-link" type="button" data-page-nav="recognition" onclick="showPage('recognition')">Recognition</button>
+      <button class="nav-link" type="button" data-page-nav="contact" onclick="showPage('contact')">Contact</button>
+      <button class="btn-primary mobile-nav-cta" type="button" onclick="showPage('contact')">Let's Talk &rarr;</button>
+    </div>
+  </nav>
+</header>
+
+<main id="main-content" style="padding-top: var(--nav-height);">
+
+  <!-- ══ HOME ══ -->
+  <section id="page-home" class="page active" aria-labelledby="home-title">
+    <div class="mesh-hero" style="padding: clamp(3.5rem, 8vh, 5.5rem) 0 clamp(3rem, 6vh, 4.5rem);">
+      <div class="container-xl">
+        <div class="hero-grid">
+          <div>
+            <div class="section-tag">
+              <i data-lucide="sparkles" style="width:13px;height:13px;" aria-hidden="true"></i>
+              Available for Opportunities
+            </div>
+            <h1 id="home-title" class="hero-title" style="margin-bottom: 1.15rem;">
+              Somanath<br />
+              <span class="gradient-text">Pandava</span>
+            </h1>
+            <p class="hero-copy" style="font-size: clamp(1.05rem, 1.8vw, 1.2rem); color: var(--text-primary); font-weight: 600; max-width: 540px; margin-bottom: 0.75rem;">
+              Technology Lead &middot; DevOps, SRE &amp; Modernisation
+            </p>
+            <p class="hero-copy prose-measure" style="font-size: 0.98rem; color: var(--text-secondary); line-height: 1.75; margin-bottom: 2rem;">
+              Leading a team of 10 supporting <strong style="color: var(--text-primary); font-weight: 600;">100+ banking back-office payments applications at 99.9% uptime</strong>. Thirteen years of enterprise delivery across AWS modernisation, zero-downtime SQL Server migrations, clear operational runbooks, and AI-assisted productivity.
+            </p>
+            <div class="hero-cta-row" style="display:flex; gap:0.85rem; flex-wrap:wrap; margin-bottom:2rem;">
+              <a href="#page-projects" class="btn-primary" onclick="showPage('projects'); return false;">
+                <i data-lucide="layout-grid" style="width:16px;height:16px;" aria-hidden="true"></i>
+                View My Work
+              </a>
+              <a href="#page-contact" class="btn-outline" onclick="showPage('contact'); return false;">
+                <i data-lucide="mail" style="width:16px;height:16px;" aria-hidden="true"></i>
+                Get in Touch
+              </a>
+            </div>
+            <div class="hero-pill-row" style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+              <span class="skill-pill"><i data-lucide="activity" style="width:12px;height:12px;" aria-hidden="true"></i>SRE &amp; Observability</span>
+              <span class="skill-pill sky"><i data-lucide="cloud" style="width:12px;height:12px;" aria-hidden="true"></i>AWS &middot; CI/CD &middot; Docker</span>
+              <span class="skill-pill green"><i data-lucide="database" style="width:12px;height:12px;" aria-hidden="true"></i>SQL Server 2022 &amp; HA</span>
+              <span class="skill-pill amber"><i data-lucide="book-open-check" style="width:12px;height:12px;" aria-hidden="true"></i>Runbooks &amp; Enablement</span>
+              <span class="skill-pill pink"><i data-lucide="cpu" style="width:12px;height:12px;" aria-hidden="true"></i>Copilot &middot; Claude Code &middot; Codex</span>
+            </div>
+          </div>
+
+          <div class="hero-avatar-col" style="display:flex; flex-direction:column; align-items:center; gap:1.75rem;">
+            <div class="float-anim">
+              <div class="avatar-ring">
+                <div class="avatar-inner" aria-hidden="true">SP</div>
+              </div>
+            </div>
+            <div class="stats-row">
+              <div class="stat-card">
+                <div class="stat-num">13+</div>
+                <div class="stat-label">Years Exp.</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-num">100+</div>
+                <div class="stat-label">Apps Supported</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-num">99.9%</div>
+                <div class="stat-label">Uptime SLA</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-band" style="border-top: 1px solid var(--border-hairline);">
+      <div class="container-xl">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:1rem; margin-bottom:2rem;">
+          <div>
+            <p style="font-size:0.78rem; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:var(--indigo-dark); margin-bottom:0.35rem;">Core Pillars</p>
+            <h2 class="section-heading">Built for reliability, clarity &amp; delivery speed</h2>
+          </div>
+          <a href="#page-expertise" class="link-plain" style="font-size:0.88rem; font-weight:600; color:var(--indigo-dark); display:inline-flex; align-items:center; gap:0.35rem;" onclick="showPage('expertise'); return false;">
+            Explore full toolkit <i data-lucide="arrow-right" style="width:15px;height:15px;" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="g3">
+          <div class="card">
+            <div class="expertise-icon icon-indigo"><i data-lucide="activity" style="width:20px;height:20px;" aria-hidden="true"></i></div>
+            <h3 style="font-weight:700; margin-bottom:0.45rem; font-size:1rem;">Reliability &amp; SRE</h3>
+            <p style="font-size:0.86rem; color:var(--text-secondary); line-height:1.65;">Prometheus, Grafana, PagerDuty, P1/P2 major incident leadership, chaos engineering and SLO error budgets.</p>
+          </div>
+          <div class="card">
+            <div class="expertise-icon icon-sky"><i data-lucide="cloud" style="width:20px;height:20px;" aria-hidden="true"></i></div>
+            <h3 style="font-weight:700; margin-bottom:0.45rem; font-size:1rem;">Cloud, DevOps &amp; CI/CD</h3>
+            <p style="font-size:0.86rem; color:var(--text-secondary); line-height:1.65;">AWS (EC2, ECS, S3, VPC), GitHub Actions, Docker, SonarQube and JFrog Artifactory pipelines.</p>
+          </div>
+          <div class="card">
+            <div class="expertise-icon icon-green"><i data-lucide="database" style="width:20px;height:20px;" aria-hidden="true"></i></div>
+            <h3 style="font-weight:700; margin-bottom:0.45rem; font-size:1rem;">Databases &amp; High Availability</h3>
+            <p style="font-size:0.86rem; color:var(--text-secondary); line-height:1.65;">SQL Server 2008 R2 &rarr; 2022 Always On migrations, SSIS ETL optimisation, Oracle SQL and Teradata.</p>
+          </div>
+          <div class="card">
+            <div class="expertise-icon icon-purple"><i data-lucide="layers" style="width:20px;height:20px;" aria-hidden="true"></i></div>
+            <h3 style="font-weight:700; margin-bottom:0.45rem; font-size:1rem;">Application Modernisation</h3>
+            <p style="font-size:0.86rem; color:var(--text-secondary); line-height:1.65;">70+ VB6 apps uplifted to .NET 8, React, Next.js, Node.js, Power Apps, PEGA and 300+ Blue Prism RPA bots.</p>
+          </div>
+          <div class="card">
+            <div class="expertise-icon icon-pink"><i data-lucide="bot" style="width:20px;height:20px;" aria-hidden="true"></i></div>
+            <h3 style="font-weight:700; margin-bottom:0.45rem; font-size:1rem;">AI-Assisted Productivity</h3>
+            <p style="font-size:0.86rem; color:var(--text-secondary); line-height:1.65;">GitHub Copilot, Claude Code, Antigravity, Codex, Copilot Studio workflows and production ML cheque OCR.</p>
+          </div>
+          <div class="card">
+            <div class="expertise-icon icon-amber"><i data-lucide="book-open-check" style="width:20px;height:20px;" aria-hidden="true"></i></div>
+            <h3 style="font-weight:700; margin-bottom:0.45rem; font-size:1rem;">Technical Writing &amp; Enablement</h3>
+            <p style="font-size:0.86rem; color:var(--text-secondary); line-height:1.65;">Operational runbooks, blameless RCA post-mortems, peer training and practical knowledge-sharing.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ ABOUT ══ -->
+  <section id="page-about" class="page" aria-labelledby="about-title">
+    <div class="mesh-hero section-hero">
+      <div class="container-md text-center">
+        <div class="section-tag">
+          <i data-lucide="user" style="width:13px;height:13px;" aria-hidden="true"></i>
+          About Me
+        </div>
+        <h1 id="about-title" class="page-title" style="margin-bottom:1rem;">
+          Reliability, Modernisation &amp;<br /><span class="gradient-text">Clear Engineering</span>
+        </h1>
+        <p class="prose-measure" style="font-size:1.02rem; color:var(--text-secondary); margin-inline:auto;">
+          Thirteen years at Tata Consultancy Services partnering with a leading Australian retail bank — from PeopleSoft support to leading SRE, platform modernisation and team enablement.
+        </p>
+      </div>
+    </div>
+
+    <div class="section-band">
+      <div class="container-lg">
+        <div class="split-2col">
+          <div>
+            <div class="section-divider"></div>
+            <h2 class="section-heading" style="margin-bottom:1rem;">My Story</h2>
+            <p class="prose-measure" style="color:var(--text-secondary); line-height:1.8; margin-bottom:1rem; font-size:0.95rem;">
+              I began in 2013 supporting PeopleSoft HCM for a leading Australian retail bank, before stepping into functional analysis and development — rebuilding core Australian leave workflows with zero live defects and engineering SQL, SSIS and AutoSys batch pipelines under strict SLAs.
+            </p>
+            <p class="prose-measure" style="color:var(--text-secondary); line-height:1.8; margin-bottom:1rem; font-size:0.95rem;">
+              From 2018 I led the Blue Prism RPA platform — onboarding 300+ bots at 99.9% availability — and served over four years onshore in Sydney as a client partner. Since September 2022, I lead a team of 10 managing 100+ back-office payments applications at 99.9% uptime.
+            </p>
+            <div class="highlight-box">
+              "The best engineering systems are calm and legible — pairing resilient architecture with crisp runbooks and tooling that multiply what teams can ship."
+            </div>
+            <p class="prose-measure" style="color:var(--text-secondary); line-height:1.8; margin-top:1rem; font-size:0.95rem;">
+              Today my focus spans zero-downtime database consolidation, modernising legacy desktop apps to AWS web architectures, observability, and practical productivity through structured technical writing and hands-on AI tooling (GitHub Copilot, Claude Code, Antigravity and Codex).
+            </p>
+          </div>
+
+          <div>
+            <div class="section-divider"></div>
+            <h2 class="section-heading" style="margin-bottom:1.5rem;">Career Journey</h2>
+            <div style="display:flex; flex-direction:column; gap:1.25rem;">
+              <div style="display:flex; gap:1rem;">
+                <div style="display:flex; flex-direction:column; align-items:center;">
+                  <div class="timeline-dot"></div>
+                  <div class="timeline-line"></div>
+                </div>
+                <div style="padding-bottom:0.5rem;">
+                  <span style="font-size:0.76rem; font-weight:600; color:var(--indigo-dark);">Sep 2022 &ndash; Present &middot; 4 Years 3 Months</span>
+                  <h3 style="font-weight:700; margin:0.2rem 0 0.3rem; font-size:0.98rem;">Technology Lead &middot; DevOps, SRE &amp; Modernisation</h3>
+                  <p style="font-size:0.85rem; color:var(--text-secondary); line-height:1.65;">Assistant Consultant, TCS (Sydney &amp; Bengaluru). Leading 10 engineers across 100+ payments apps, 200+ database migrations, 70+ app uplifts, ML OCR and CI/CD.</p>
+                </div>
+              </div>
+
+              <div style="display:flex; gap:1rem;">
+                <div style="display:flex; flex-direction:column; align-items:center;">
+                  <div class="timeline-dot"></div>
+                  <div class="timeline-line"></div>
+                </div>
+                <div style="padding-bottom:0.5rem;">
+                  <span style="font-size:0.76rem; font-weight:600; color:var(--indigo-dark);">Jan 2018 &ndash; Aug 2022 &middot; 4 Years 8 Months</span>
+                  <h3 style="font-weight:700; margin:0.2rem 0 0.3rem; font-size:0.98rem;">Technical Lead &amp; Process Lead</h3>
+                  <p style="font-size:0.85rem; color:var(--text-secondary); line-height:1.65;">IT Analyst, TCS (Sydney &amp; Bengaluru). Onboarded 300+ Blue Prism bots, executed V5&rarr;V6 upgrade without disruption, and led onshore client advisory in Sydney.</p>
+                </div>
+              </div>
+
+              <div style="display:flex; gap:1rem;">
+                <div style="display:flex; flex-direction:column; align-items:center;">
+                  <div class="timeline-dot"></div>
+                  <div class="timeline-line"></div>
+                </div>
+                <div style="padding-bottom:0.5rem;">
+                  <span style="font-size:0.76rem; font-weight:600; color:var(--indigo-dark);">Nov 2014 &ndash; Dec 2017 &middot; 3 Years 2 Months</span>
+                  <h3 style="font-weight:700; margin:0.2rem 0 0.3rem; font-size:0.98rem;">Functional Analyst &amp; Developer</h3>
+                  <p style="font-size:0.85rem; color:var(--text-secondary); line-height:1.65;">Systems Engineer, TCS (Bengaluru). Rebuilt PeopleSoft HCM 9.1 Maternity/Paternity Leave for Australia, ETL/SQL integrations, AutoSys &amp; CA XCOM batching.</p>
+                </div>
+              </div>
+
+              <div style="display:flex; gap:1rem;">
+                <div style="display:flex; flex-direction:column; align-items:center;">
+                  <div class="timeline-dot"></div>
+                </div>
+                <div>
+                  <span style="font-size:0.76rem; font-weight:600; color:var(--indigo-dark);">Nov 2013 &ndash; Oct 2014 &middot; 1 Year</span>
+                  <h3 style="font-weight:700; margin:0.2rem 0 0.3rem; font-size:0.98rem;">Support Engineer</h3>
+                  <p style="font-size:0.85rem; color:var(--text-secondary); line-height:1.65;">Assistant Systems Engineer, TCS (Bengaluru). L2 production support, batch monitoring, Oracle SQL/Access reporting and Jakarta EE web development.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-band-tinted mesh-section">
+      <div class="container-lg">
+        <div style="text-align:center; margin-bottom:2.5rem;">
+          <div class="section-tag">
+            <i data-lucide="pen-tool" style="width:13px;height:13px;" aria-hidden="true"></i>
+            Writing, Productivity &amp; Culture
+          </div>
+          <h2 class="section-heading">How I amplify engineering teams</h2>
+        </div>
+        <div class="g3">
+          <div class="card">
+            <div class="expertise-icon icon-indigo"><i data-lucide="file-text" style="width:20px;height:20px;" aria-hidden="true"></i></div>
+            <h3 style="font-weight:700; margin-bottom:0.45rem; font-size:1rem;">Runbooks &amp; Blameless RCA</h3>
+            <p style="font-size:0.86rem; color:var(--text-secondary); line-height:1.65;">Author clear operational runbooks and blameless post-mortems that helped reduce repeat incidents by ~50% and MTTR by ~15% every quarter.</p>
+          </div>
+          <div class="card">
+            <div class="expertise-icon icon-pink"><i data-lucide="zap" style="width:20px;height:20px;" aria-hidden="true"></i></div>
+            <h3 style="font-weight:700; margin-bottom:0.45rem; font-size:1rem;">AI-Augmented Workflows</h3>
+            <p style="font-size:0.86rem; color:var(--text-secondary); line-height:1.65;">Apply GitHub Copilot, Claude Code, Codex and Copilot Studio to accelerate legacy VB6 modernisation, CI/CD automation and operational triage.</p>
+          </div>
+          <div class="card">
+            <div class="expertise-icon icon-green"><i data-lucide="users" style="width:20px;height:20px;" aria-hidden="true"></i></div>
+            <h3 style="font-weight:700; margin-bottom:0.45rem; font-size:1rem;">Peer Training &amp; Handoffs</h3>
+            <p style="font-size:0.86rem; color:var(--text-secondary); line-height:1.65;">Run structured SRE, cloud and CI/CD upskilling sessions and cross-border Sydney&ndash;Bengaluru handoffs so knowledge never stays siloed.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ EXPERTISE ══ -->
+  <section id="page-expertise" class="page" aria-labelledby="expertise-title">
+    <div class="mesh-hero section-hero">
+      <div class="container-md text-center">
+        <div class="section-tag">
+          <i data-lucide="cpu" style="width:13px;height:13px;" aria-hidden="true"></i>
+          Expertise
+        </div>
+        <h1 id="expertise-title" class="page-title" style="margin-bottom:1rem;">
+          A Deep, <span class="gradient-text">Reliability-First</span> Toolkit
+        </h1>
+        <p class="prose-measure" style="font-size:1.02rem; color:var(--text-secondary); margin-inline:auto;">
+          From high-availability banking databases and observability to technical documentation and AI-assisted delivery.
+        </p>
+      </div>
+    </div>
+
+    <div class="section-band">
+      <div class="container-xl">
+        <!-- Category 1 -->
+        <div style="margin-bottom:3.25rem;">
+          <div style="display:flex; align-items:center; gap:0.85rem; margin-bottom:1.5rem;">
+            <div class="expertise-icon icon-indigo" style="margin-bottom:0;"><i data-lucide="activity" style="width:20px;height:20px;" aria-hidden="true"></i></div>
+            <div>
+              <h2 style="font-weight:700; font-size:1.25rem;">Reliability, Observability &amp; Documentation</h2>
+              <p style="font-size:0.84rem; color:var(--text-muted);">Keeping 100+ mission-critical payments platforms available at 99.9% SLA</p>
+            </div>
+          </div>
+          <div class="g4">
+            <div class="card">
+              <div class="expertise-icon expertise-icon-sm icon-indigo"><i data-lucide="gauge" style="width:18px;height:18px;" aria-hidden="true"></i></div>
+              <h3 style="font-weight:600; margin-bottom:0.35rem; font-size:0.95rem;">SRE &amp; SLO Governance</h3>
+              <p style="font-size:0.82rem; color:var(--text-secondary); line-height:1.6; margin-bottom:0.85rem;">SLA/SLO/SLI targets, error budgets and capacity planning across 100+ apps.</p>
+              <div style="display:flex; flex-wrap:wrap; gap:0.35rem;"><span class="chip">SRE</span><span class="chip">SLO/SLI</span><span class="chip">Error Budgets</span></div>
+            </div>
+            <div class="card">
+              <div class="expertise-icon expertise-icon-sm icon-sky"><i data-lucide="line-chart" style="width:18px;height:18px;" aria-hidden="true"></i></div>
+              <h3 style="font-weight:600; margin-bottom:0.35rem; font-size:0.95rem;">Full-Stack Observability</h3>
+              <p style="font-size:0.82rem; color:var(--text-secondary); line-height:1.6; margin-bottom:0.85rem;">Proactive telemetry, dashboards and automated incident routing.</p>
+              <div style="display:flex; flex-wrap:wrap; gap:0.35rem;"><span class="chip">Prometheus</span><span class="chip">Grafana</span><span class="chip">PagerDuty</span></div>
+            </div>
+            <div class="card">
+              <div class="expertise-icon expertise-icon-sm icon-pink"><i data-lucide="siren" style="width:18px;height:18px;" aria-hidden="true"></i></div>
+              <h3 style="font-weight:600; margin-bottom:0.35rem; font-size:0.95rem;">Incident &amp; Runbook Ops</h3>
+              <p style="font-size:0.82rem; color:var(--text-secondary); line-height:1.6; margin-bottom:0.85rem;">L3 P1/P2 triage, blameless post-mortems and runbooks; ~15% quarterly MTTR improvement.</p>
+              <div style="display:flex; flex-wrap:wrap; gap:0.35rem;"><span class="chip">P1/P2</span><span class="chip">RCA</span><span class="chip">Runbooks</span></div>
+            </div>
+            <div class="card">
+              <div class="expertise-icon expertise-icon-sm icon-green"><i data-lucide="shield-check" style="width:18px;height:18px;" aria-hidden="true"></i></div>
+              <h3 style="font-weight:600; margin-bottom:0.35rem; font-size:0.95rem;">Resiliency &amp; DR</h3>
+              <p style="font-size:0.82rem; color:var(--text-secondary); line-height:1.6; margin-bottom:0.85rem;">Chaos engineering events, DR drills, high availability and continuity planning.</p>
+              <div style="display:flex; flex-wrap:wrap; gap:0.35rem;"><span class="chip">Chaos Testing</span><span class="chip">DR Drills</span><span class="chip">HA</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category 2 -->
+        <div style="margin-bottom:3.25rem;">
+          <div style="display:flex; align-items:center; gap:0.85rem; margin-bottom:1.5rem;">
+            <div class="expertise-icon icon-sky" style="margin-bottom:0;"><i data-lucide="cloud" style="width:20px;height:20px;" aria-hidden="true"></i></div>
+            <div>
+              <h2 style="font-weight:700; font-size:1.25rem;">Cloud, DevOps &amp; CI/CD</h2>
+              <p style="font-size:0.84rem; color:var(--text-muted);">Automated, repeatable, zero-downtime delivery pipelines</p>
+            </div>
+          </div>
+          <div class="g3">
+            <div class="card">
+              <div class="expertise-icon expertise-icon-sm icon-sky"><i data-lucide="cloud" style="width:18px;height:18px;" aria-hidden="true"></i></div>
+              <h3 style="font-weight:600; margin-bottom:0.35rem; font-size:0.95rem;">Amazon Web Services</h3>
+              <p style="font-size:0.82rem; color:var(--text-secondary); line-height:1.6; margin-bottom:0.85rem;">Hosting modernised banking web applications and hybrid cloud integrations.</p>
+              <div style="display:flex; flex-wrap:wrap; gap:0.35rem;"><span class="chip">EC2</span><span class="chip">ECS</span><span class="chip">S3</span><span class="chip">IAM</span><span class="chip">CloudWatch</span><span class="chip">VPC</span><span class="chip">Route53</span></div>
+            </div>
+            <div class="card">
+              <div class="expertise-icon expertise-icon-sm icon-indigo"><i data-lucide="git-branch" style="width:18px;height:18px;" aria-hidden="true"></i></div>
+              <h3 style="font-weight:600; margin-bottom:0.35rem; font-size:0.95rem;">CI/CD &amp; DevSecOps</h3>
+              <p style="font-size:0.82rem; color:var(--text-secondary); line-height:1.6; margin-bottom:0.85rem;">Automated pipelines and quality gates reducing production cycle times by 35%.</p>
+              <div style="display:flex; flex-wrap:wrap; gap:0.35rem;"><span class="chip">GitHub Actions</span><span class="chip">Docker</span><span class="chip">SonarQube</span><span class="chip">Artifactory</span></div>
+            </div>
+            <div class="card">
+              <div class="expertise-icon expertise-icon-sm icon-green"><i data-lucide="server" style="width:18px;height:18px;" aria-hidden="true"></i></div>
+              <h3 style="font-weight:600; margin-bottom:0.35rem; font-size:0.95rem;">Infrastructure &amp; Batch</h3>
+              <p style="font-size:0.82rem; color:var(--text-secondary); line-height:1.6; margin-bottom:0.85rem;">Windows Server 2008 R2&ndash;2022, IIS, NetApp cloud and high-volume job orchestration.</p>
+              <div style="display:flex; flex-wrap:wrap; gap:0.35rem;"><span class="chip">Windows Server 2022</span><span class="chip">IIS</span><span class="chip">AutoSys</span><span class="chip">CA XCOM</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category 3 -->
+        <div style="margin-bottom:3.25rem;">
+          <div style="display:flex; align-items:center; gap:0.85rem; margin-bottom:1.5rem;">
+            <div class="expertise-icon icon-green" style="margin-bottom:0;"><i data-lucide="database" style="width:20px;height:20px;" aria-hidden="true"></i></div>
+            <div>
+              <h2 style="font-weight:700; font-size:1.25rem;">Databases &amp; Data Engineering</h2>
+              <p style="font-size:0.84rem; color:var(--text-muted);">Consolidation, Always On availability and query tuning</p>
+            </div>
+          </div>
+          <div class="g4">
+            <div class="card">
+              <div class="expertise-icon expertise-icon-sm icon-green"><i data-lucide="database" style="width:18px;height:18px;" aria-hidden="true"></i></div>
+              <h3 style="font-weight:600; margin-bottom:0.35rem; font-size:0.95rem;">MS SQL Server</h3>
+              <p style="font-size:0.82rem; color:var(--text-secondary); line-height:1.6; margin-bottom:0.85rem;">2008 R2 to 2022, Always On Availability Groups, SQL Agent and T-SQL tuning.</p>
+              <div style="display:flex; flex-wrap:wrap; gap:0.35rem;"><span class="chip">SQL Server 2022</span><span class="chip">Always On</span><span class="chip">T-SQL</span></div>
+            </div>
+            <div class="card">
+              <div class="expertise-icon expertise-icon-sm icon-indigo"><i data-lucide="workflow" style="width:18px;height:18px;" aria-hidden="true"></i></div>
+              <h3 style="font-weight:600; margin-bottom:0.35rem; font-size:0.95rem;">ETL &amp; Integration</h3>
+              <p style="font-size:0.82rem; color:var(--text-secondary); line-height:1.6; margin-bottom:0.85rem;">SSIS control/data flow architecture and DTS delivering 40% faster batch speeds.</p>
+              <div style="display:flex; flex-wrap:wrap; gap:0.35rem;"><span class="chip">SSIS</span><span class="chip">DTS</span><span class="chip">Azure Data Studio</span></div>
+            </div>
+            <div class="card">
+              <div class="expertise-icon expertise-icon-sm icon-amber"><i data-lucide="hard-drive" style="width:18px;height:18px;" aria-hidden="true"></i></div>
+              <h3 style="font-weight:600; margin-bottom:0.35rem; font-size:0.95rem;">Oracle &amp; Teradata</h3>
+              <p style="font-size:0.82rem; color:var(--text-secondary); line-height:1.6; margin-bottom:0.85rem;">Oracle SQL (11g/12c/19c) and Teradata SQL tuning and ETL channel support.</p>
+              <div style="display:flex; flex-wrap:wrap; gap:0.35rem;"><span class="chip">Oracle SQL</span><span class="chip">Teradata SQL</span></div>
+            </div>
+            <div class="card">
+              <div class="expertise-icon expertise-icon-sm icon-pink"><i data-lucide="arrow-right-left" style="width:18px;height:18px;" aria-hidden="true"></i></div>
+              <h3 style="font-weight:600; margin-bottom:0.35rem; font-size:0.95rem;">Zero-Downtime Migration</h3>
+              <p style="font-size:0.82rem; color:var(--text-secondary); line-height:1.6; margin-bottom:0.85rem;">150+ SQL Server and 50+ MS Access databases consolidated cleanly.</p>
+              <div style="display:flex; flex-wrap:wrap; gap:0.35rem;"><span class="chip">Zero Downtime</span><span class="chip">MS Access</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category 4 -->
+        <div style="margin-bottom:3.25rem;">
+          <div style="display:flex; align-items:center; gap:0.85rem; margin-bottom:1.5rem;">
+            <div class="expertise-icon icon-purple" style="margin-bottom:0;"><i data-lucide="code-2" style="width:20px;height:20px;" aria-hidden="true"></i></div>
+            <div>
+              <h2 style="font-weight:700; font-size:1.25rem;">Application Modernisation &amp; Enterprise Platforms</h2>
+              <p style="font-size:0.84rem; color:var(--text-muted);">Legacy desktop to modern web, low-code, RPA and ERP</p>
+            </div>
+          </div>
+          <div class="g3">
+            <div class="card">
+              <div class="expertise-icon expertise-icon-sm icon-indigo"><i data-lucide="layers" style="width:18px;height:18px;" aria-hidden="true"></i></div>
+              <h3 style="font-weight:600; margin-bottom:0.35rem; font-size:0.95rem;">.NET &amp; Modern Web</h3>
+              <p style="font-size:0.82rem; color:var(--text-secondary); line-height:1.6; margin-bottom:0.85rem;">.NET 8, C#, ASP.NET, .NET Core, React.js, Next.js, Node.js, Python and REST APIs.</p>
+              <div style="display:flex; flex-wrap:wrap; gap:0.35rem;"><span class="chip">.NET 8</span><span class="chip">React</span><span class="chip">Next.js</span><span class="chip">Python</span></div>
+            </div>
+            <div class="card">
+              <div class="expertise-icon expertise-icon-sm icon-amber"><i data-lucide="puzzle" style="width:18px;height:18px;" aria-hidden="true"></i></div>
+              <h3 style="font-weight:600; margin-bottom:0.35rem; font-size:0.95rem;">Low-Code &amp; RPA</h3>
+              <p style="font-size:0.82rem; color:var(--text-secondary); line-height:1.6; margin-bottom:0.85rem;">Power Apps, Power Automate, PEGA and Blue Prism RPA (v5/v6) at enterprise scale.</p>
+              <div style="display:flex; flex-wrap:wrap; gap:0.35rem;"><span class="chip">Power Platform</span><span class="chip">PEGA</span><span class="chip">Blue Prism</span></div>
+            </div>
+            <div class="card">
+              <div class="expertise-icon expertise-icon-sm icon-sky"><i data-lucide="history" style="width:18px;height:18px;" aria-hidden="true"></i></div>
+              <h3 style="font-weight:600; margin-bottom:0.35rem; font-size:0.95rem;">Legacy, ERP &amp; Delivery</h3>
+              <p style="font-size:0.82rem; color:var(--text-secondary); line-height:1.6; margin-bottom:0.85rem;">VB6, VB.NET, Java J2EE, PeopleSoft HCM 9.1, IBM MQ, Agile/Scrum, ITIL, Jira &amp; Confluence.</p>
+              <div style="display:flex; flex-wrap:wrap; gap:0.35rem;"><span class="chip">PeopleSoft</span><span class="chip">ITIL</span><span class="chip">Jira &amp; Confluence</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category 5 & 6 -->
+        <div class="g2">
+          <div class="card">
+            <div style="display:flex; align-items:center; gap:0.85rem; margin-bottom:1.25rem;">
+              <div class="expertise-icon icon-green" style="margin-bottom:0;"><i data-lucide="shield" style="width:20px;height:20px;" aria-hidden="true"></i></div>
+              <div>
+                <h2 style="font-weight:700; font-size:1.15rem;">Security, Governance &amp; Audit</h2>
+                <p style="font-size:0.82rem; color:var(--text-muted);">Meeting stringent banking regulatory standards</p>
+              </div>
+            </div>
+            <ul style="list-style:none; display:flex; flex-direction:column; gap:0.7rem; font-size:0.88rem; color:var(--text-secondary);">
+              <li style="padding-bottom:0.65rem; border-bottom:1px solid var(--border-hairline); font-weight:500; color:var(--text-primary);">User Access Review (UAR) &amp; Security Baseline Audits</li>
+              <li style="padding-bottom:0.65rem; border-bottom:1px solid var(--border-hairline); font-weight:500; color:var(--text-primary);">System Control Hardening &amp; Vulnerability Remediation</li>
+              <li style="padding-bottom:0.65rem; border-bottom:1px solid var(--border-hairline); font-weight:500; color:var(--text-primary);">Role-Based Access Control (RBAC) &amp; Compliance</li>
+              <li style="font-weight:500; color:var(--text-primary);">Service Continuity &amp; Disaster Recovery Planning</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; align-items:center; gap:0.85rem; margin-bottom:1.25rem;">
+              <div class="expertise-icon icon-pink" style="margin-bottom:0;"><i data-lucide="bot" style="width:20px;height:20px;" aria-hidden="true"></i></div>
+              <div>
+                <h2 style="font-weight:700; font-size:1.15rem;">AI-Assisted Engineering &amp; Productivity</h2>
+                <p style="font-size:0.82rem; color:var(--text-muted);">Applied hands-on to real banking delivery</p>
+              </div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:0.9rem;">
+              <div style="padding:0.9rem 1rem; border-radius:1rem; background:var(--surface-subtle); border:1px solid var(--border-hairline);">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.25rem;">
+                  <strong style="font-size:0.9rem;">AI Coding Assistants</strong>
+                  <span class="project-tag tag-pink">Hands-on</span>
+                </div>
+                <p style="font-size:0.82rem; color:var(--text-secondary);">GitHub Copilot, Claude Code, Antigravity &amp; Codex accelerating engineering and triage.</p>
+              </div>
+              <div style="padding:0.9rem 1rem; border-radius:1rem; background:var(--surface-subtle); border:1px solid var(--border-hairline);">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.25rem;">
+                  <strong style="font-size:0.9rem;">Copilot Studio &amp; Power Platform</strong>
+                  <span class="project-tag tag-indigo">Workflows</span>
+                </div>
+                <p style="font-size:0.82rem; color:var(--text-secondary);">Custom agents and automation workflows with Power Apps and Power Automate.</p>
+              </div>
+              <div style="padding:0.9rem 1rem; border-radius:1rem; background:var(--surface-subtle); border:1px solid var(--border-hairline);">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.25rem;">
+                  <strong style="font-size:0.9rem;">Production ML Cheque OCR</strong>
+                  <span class="project-tag tag-green">In Production</span>
+                </div>
+                <p style="font-size:0.82rem; color:var(--text-secondary);">98% of bank cheques captured via OCR and 75% auto-processed end to end.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ PROJECTS ══ -->
+  <section id="page-projects" class="page" aria-labelledby="projects-title">
+    <div class="mesh-hero section-hero">
+      <div class="container-md text-center">
+        <div class="section-tag">
+          <i data-lucide="layout-grid" style="width:13px;height:13px;" aria-hidden="true"></i>
+          Projects &amp; Impact
+        </div>
+        <h1 id="projects-title" class="page-title" style="margin-bottom:1rem;">
+          Work That <span class="gradient-text">Ships</span> &amp; Scales
+        </h1>
+        <p class="prose-measure" style="font-size:1.02rem; color:var(--text-secondary); margin-inline:auto;">
+          Selected delivery outcomes across back-office payments, platform modernisation and operational reliability.
+        </p>
+      </div>
+    </div>
+
+    <div class="section-band">
+      <div class="container-xl">
+        <!-- Featured Project -->
+        <div class="card-featured" style="margin-bottom:2.25rem;">
+          <span class="project-tag tag-indigo" style="margin-bottom:1rem;">Featured &middot; CEO Excellence Award, Jan 2024</span>
+          <div class="feat-grid">
+            <div>
+              <h2 class="section-heading" style="margin-bottom:0.75rem;">Zero-Downtime Database Consolidation</h2>
+              <p class="prose-measure" style="color:var(--text-secondary); line-height:1.75; margin-bottom:1.25rem; font-size:0.95rem;">
+                Directed the consolidation of 150+ SQL Server 2008 R2 and 50+ MS Access databases onto SQL Server 2022 with Always On Availability Groups for resilient disaster recovery and zero unscheduled downtime — re-engineering complex queries and SSIS ETL packages along the way.
+              </p>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <span class="skill-pill">SQL Server 2022</span>
+                <span class="skill-pill sky">Always On AG</span>
+                <span class="skill-pill green">SSIS ETL</span>
+                <span class="skill-pill amber">T-SQL Tuning</span>
+              </div>
+            </div>
+            <div style="background:#ffffff; border-radius:1.25rem; padding:1.5rem; border:1px solid var(--border-accent); text-align:center; box-shadow:var(--shadow-card);">
+              <div style="font-size:2.35rem; font-weight:800; letter-spacing:-0.03em; color:var(--indigo-dark);">200+</div>
+              <div style="font-size:0.8rem; color:var(--text-muted); font-weight:500;">Databases Migrated</div>
+              <div style="margin:1rem 0; height:1px; background:var(--border-hairline);"></div>
+              <div style="font-size:1.65rem; font-weight:800; color:var(--emerald);">40%</div>
+              <div style="font-size:0.8rem; color:var(--text-muted); font-weight:500;">Faster Batch Processing</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Category Filter -->
+        <div class="filter-bar" role="group" aria-label="Filter projects by category">
+          <button class="filter-btn" type="button" aria-pressed="true" onclick="filterProjects('all', this)">All Initiatives (6)</button>
+          <button class="filter-btn" type="button" aria-pressed="false" onclick="filterProjects('modernisation', this)">Modernisation &amp; AI</button>
+          <button class="filter-btn" type="button" aria-pressed="false" onclick="filterProjects('sre', this)">SRE &amp; DevSecOps</button>
+          <button class="filter-btn" type="button" aria-pressed="false" onclick="filterProjects('automation', this)">RPA &amp; Infrastructure</button>
+        </div>
+
+        <div class="g3" id="projects-grid">
+          <article class="card project-card" data-category="modernisation">
+            <div style="display:flex; justify-content:space-between; align-items:start; margin-bottom:1rem;">
+              <div class="expertise-icon expertise-icon-sm icon-indigo" style="margin-bottom:0;"><i data-lucide="layers" style="width:18px;height:18px;" aria-hidden="true"></i></div>
+              <span class="project-tag tag-indigo">Modernisation</span>
+            </div>
+            <h3 style="font-weight:700; font-size:1.02rem; margin-bottom:0.5rem;">Legacy Application Modernisation</h3>
+            <p style="font-size:0.85rem; color:var(--text-secondary); line-height:1.65; margin-bottom:1rem;">70+ VB6 desktop apps identified since Sep 2022: 50+ migrated to VB.NET, Power Apps and PEGA, and 20+ to AWS-hosted web apps. Two CEO Excellence Awards (Jan 2025, Sep 2026).</p>
+            <div style="display:flex; flex-wrap:wrap; gap:0.35rem;"><span class="chip">.NET 8</span><span class="chip">React</span><span class="chip">Next.js</span><span class="chip">Power Apps</span><span class="chip">PEGA</span></div>
+          </article>
+
+          <article class="card project-card" data-category="modernisation">
+            <div style="display:flex; justify-content:space-between; align-items:start; margin-bottom:1rem;">
+              <div class="expertise-icon expertise-icon-sm icon-pink" style="margin-bottom:0;"><i data-lucide="scan-text" style="width:18px;height:18px;" aria-hidden="true"></i></div>
+              <span class="project-tag tag-pink">AI / ML</span>
+            </div>
+            <h3 style="font-weight:700; font-size:1.02rem; margin-bottom:0.5rem;">ML OCR for Cheque Processing</h3>
+            <p style="font-size:0.85rem; color:var(--text-secondary); line-height:1.65; margin-bottom:1rem;">Deployed machine-learning OCR for automated bank cheque processing: 98% captured through OCR and 75% auto-processed end to end, routing exceptions to manual review.</p>
+            <div style="display:flex; flex-wrap:wrap; gap:0.35rem;"><span class="chip">OCR</span><span class="chip">Machine Learning</span><span class="chip">Payments</span></div>
+          </article>
+
+          <article class="card project-card" data-category="automation">
+            <div style="display:flex; justify-content:space-between; align-items:start; margin-bottom:1rem;">
+              <div class="expertise-icon expertise-icon-sm icon-amber" style="margin-bottom:0;"><i data-lucide="bot" style="width:18px;height:18px;" aria-hidden="true"></i></div>
+              <span class="project-tag tag-amber">Automation</span>
+            </div>
+            <h3 style="font-weight:700; font-size:1.02rem; margin-bottom:0.5rem;">Blue Prism RPA Platform</h3>
+            <p style="font-size:0.85rem; color:var(--text-secondary); line-height:1.65; margin-bottom:1rem;">Onboarded and managed 300+ bots for back-office payment operations at 99.9% availability, executing the production V5 to V6 upgrade without business disruption.</p>
+            <div style="display:flex; flex-wrap:wrap; gap:0.35rem;"><span class="chip">Blue Prism</span><span class="chip">V5 &rarr; V6</span><span class="chip">Agile</span></div>
+          </article>
+
+          <article class="card project-card" data-category="sre">
+            <div style="display:flex; justify-content:space-between; align-items:start; margin-bottom:1rem;">
+              <div class="expertise-icon expertise-icon-sm icon-green" style="margin-bottom:0;"><i data-lucide="activity" style="width:18px;height:18px;" aria-hidden="true"></i></div>
+              <span class="project-tag tag-green">SRE</span>
+            </div>
+            <h3 style="font-weight:700; font-size:1.02rem; margin-bottom:0.5rem;">SRE &amp; Observability Programme</h3>
+            <p style="font-size:0.85rem; color:var(--text-secondary); line-height:1.65; margin-bottom:1rem;">Full-stack Prometheus, Grafana and PagerDuty alerting with chaos events and DR drills. MTTR improved ~15% quarterly over four years; repeat incidents down ~50% per quarter.</p>
+            <div style="display:flex; flex-wrap:wrap; gap:0.35rem;"><span class="chip">Prometheus</span><span class="chip">Grafana</span><span class="chip">PagerDuty</span></div>
+          </article>
+
+          <article class="card project-card" data-category="automation">
+            <div style="display:flex; justify-content:space-between; align-items:start; margin-bottom:1rem;">
+              <div class="expertise-icon expertise-icon-sm icon-sky" style="margin-bottom:0;"><i data-lucide="server" style="width:18px;height:18px;" aria-hidden="true"></i></div>
+              <span class="project-tag tag-sky">Infrastructure</span>
+            </div>
+            <h3 style="font-weight:700; font-size:1.02rem; margin-bottom:0.5rem;">Windows Server &amp; NetApp Uplift</h3>
+            <p style="font-size:0.85rem; color:var(--text-secondary); line-height:1.65; margin-bottom:1rem;">Completed OS uplift for 20+ Windows Servers from 2008 to 2022, decommissioned end-of-life legacy hosts and migrated applications to the latest NetApp cloud.</p>
+            <div style="display:flex; flex-wrap:wrap; gap:0.35rem;"><span class="chip">Windows Server 2022</span><span class="chip">NetApp</span></div>
+          </article>
+
+          <article class="card project-card" data-category="sre">
+            <div style="display:flex; justify-content:space-between; align-items:start; margin-bottom:1rem;">
+              <div class="expertise-icon expertise-icon-sm icon-indigo" style="margin-bottom:0;"><i data-lucide="git-branch" style="width:18px;height:18px;" aria-hidden="true"></i></div>
+              <span class="project-tag tag-indigo">DevSecOps</span>
+            </div>
+            <h3 style="font-weight:700; font-size:1.02rem; margin-bottom:0.5rem;">CI/CD &amp; Quality Gates</h3>
+            <p style="font-size:0.85rem; color:var(--text-secondary); line-height:1.65; margin-bottom:1rem;">Automated deployment pipelines with GitHub Actions, Docker containers, SonarQube static analysis and Artifactory governance — cutting deployment cycle times by 35%.</p>
+            <div style="display:flex; flex-wrap:wrap; gap:0.35rem;"><span class="chip">GitHub Actions</span><span class="chip">Docker</span><span class="chip">SonarQube</span></div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ RECOGNITION ══ -->
+  <section id="page-recognition" class="page" aria-labelledby="recognition-title">
+    <div class="mesh-hero section-hero">
+      <div class="container-md text-center">
+        <div class="section-tag">
+          <i data-lucide="award" style="width:13px;height:13px;" aria-hidden="true"></i>
+          Recognition
+        </div>
+        <h1 id="recognition-title" class="page-title" style="margin-bottom:1rem;">
+          Recognised for <span class="gradient-text">Delivery</span>
+        </h1>
+        <p class="prose-measure" style="font-size:1.02rem; color:var(--text-secondary); margin-inline:auto;">
+          Awards, career milestones, certifications and academic foundation.
+        </p>
+      </div>
+    </div>
+
+    <div class="section-band">
+      <div class="container-md">
+        <div style="display:flex; flex-direction:column; gap:1rem; margin-bottom:3rem;">
+          <div class="article-card">
+            <div class="article-num" aria-hidden="true">01</div>
+            <div style="flex:1;">
+              <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:0.5rem; flex-wrap:wrap;">
+                <span class="project-tag tag-indigo">CEO Excellence Award</span>
+                <span style="font-size:0.8rem; color:var(--text-muted); font-weight:500;">Quarterly &middot; September 2026</span>
+              </div>
+              <h2 style="font-size:1.08rem; font-weight:700; margin-bottom:0.4rem; line-height:1.4;">20+ legacy desktop applications migrated to AWS-hosted web applications</h2>
+              <p style="font-size:0.86rem; color:var(--text-secondary); line-height:1.65;">Awarded for outstanding delivery outcome in the Payments Operations Transformation team.</p>
+            </div>
+          </div>
+
+          <div class="article-card">
+            <div class="article-num" aria-hidden="true">02</div>
+            <div style="flex:1;">
+              <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:0.5rem; flex-wrap:wrap;">
+                <span class="project-tag tag-indigo">CEO Excellence Award</span>
+                <span style="font-size:0.8rem; color:var(--text-muted); font-weight:500;">Quarterly &middot; January 2025</span>
+              </div>
+              <h2 style="font-size:1.08rem; font-weight:700; margin-bottom:0.4rem; line-height:1.4;">50+ legacy VB6 applications migrated to VB.NET, Power Apps and PEGA</h2>
+              <p style="font-size:0.86rem; color:var(--text-secondary); line-height:1.65;">Awarded for outstanding outcome in the Payments Operations Transformation team.</p>
+            </div>
+          </div>
+
+          <div class="article-card">
+            <div class="article-num" aria-hidden="true">03</div>
+            <div style="flex:1;">
+              <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:0.5rem; flex-wrap:wrap;">
+                <span class="project-tag tag-indigo">CEO Excellence Award</span>
+                <span style="font-size:0.8rem; color:var(--text-muted); font-weight:500;">Quarterly &middot; January 2024</span>
+              </div>
+              <h2 style="font-size:1.08rem; font-weight:700; margin-bottom:0.4rem; line-height:1.4;">On-time, zero-downtime migration of 150+ SQL Server &amp; 50+ MS Access databases</h2>
+              <p style="font-size:0.86rem; color:var(--text-secondary); line-height:1.65;">Migrated to MS SQL Server 2022 by the end of 2023 in the Payments Service Operations team.</p>
+            </div>
+          </div>
+
+          <div class="article-card">
+            <div class="article-num" aria-hidden="true">04</div>
+            <div style="flex:1;">
+              <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:0.5rem; flex-wrap:wrap;">
+                <span class="project-tag tag-green">Promotion</span>
+                <span style="font-size:0.8rem; color:var(--text-muted); font-weight:500;">2020</span>
+              </div>
+              <h2 style="font-size:1.08rem; font-weight:700; margin-bottom:0.4rem; line-height:1.4;">Promoted to Team Lead</h2>
+              <p style="font-size:0.86rem; color:var(--text-secondary); line-height:1.65;">Running business processes while serving as Tech SME across project engagements.</p>
+            </div>
+          </div>
+
+          <div class="article-card">
+            <div class="article-num" aria-hidden="true">05</div>
+            <div style="flex:1;">
+              <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:0.5rem; flex-wrap:wrap;">
+                <span class="project-tag tag-sky">Deputation</span>
+                <span style="font-size:0.8rem; color:var(--text-muted); font-weight:500;">2018</span>
+              </div>
+              <h2 style="font-size:1.08rem; font-weight:700; margin-bottom:0.4rem; line-height:1.4;">International deputation to Sydney</h2>
+              <p style="font-size:0.86rem; color:var(--text-secondary); line-height:1.65;">Selected for a multi-year onshore deputation in Sydney with promotion to IT Analyst.</p>
+            </div>
+          </div>
+
+          <div class="article-card">
+            <div class="article-num" aria-hidden="true">06</div>
+            <div style="flex:1;">
+              <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:0.5rem; flex-wrap:wrap;">
+                <span class="project-tag tag-pink">Client Recognition</span>
+                <span style="font-size:0.8rem; color:var(--text-muted); font-weight:500;">Multiple</span>
+              </div>
+              <h2 style="font-size:1.08rem; font-weight:700; margin-bottom:0.4rem; line-height:1.4;">"Commitment, Care and Courage" awards</h2>
+              <p style="font-size:0.86rem; color:var(--text-secondary); line-height:1.65;">Recognised by banking client leadership for critical payments service recovery.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="g2">
+          <div class="card">
+            <div class="expertise-icon expertise-icon-sm icon-sky"><i data-lucide="graduation-cap" style="width:18px;height:18px;" aria-hidden="true"></i></div>
+            <h3 style="font-weight:700; margin-bottom:0.45rem; font-size:1.02rem;">Education</h3>
+            <p style="font-size:0.92rem; font-weight:600; color:var(--text-primary);">Bachelor of Technology, Electrical &amp; Electronics Engineering (EEE)</p>
+            <p style="font-size:0.84rem; color:var(--text-secondary); line-height:1.65; margin-top:0.35rem;">Sree Vidyanikethan Engineering College, Tirupati (Affiliated to JNTU Anantapur, Andhra Pradesh) &middot; 2009 &ndash; 2013 &middot; 77%</p>
+          </div>
+
+          <div class="card">
+            <div class="expertise-icon expertise-icon-sm icon-amber"><i data-lucide="badge-check" style="width:18px;height:18px;" aria-hidden="true"></i></div>
+            <h3 style="font-weight:700; margin-bottom:0.6rem; font-size:1.02rem;">Certifications</h3>
+            <ul style="list-style:none; display:flex; flex-direction:column; gap:0.5rem; font-size:0.85rem; color:var(--text-secondary);">
+              <li><strong style="color:var(--text-primary);">ITIL-2011 Foundation</strong> (Service Management Operations)</li>
+              <li><strong style="color:var(--text-primary);">TCS Internal:</strong> Generative AI, AWS Cloud Computing, Agile Way of Working (AWOW), Lean Six Sigma, MasterCraft Advanced User &amp; Tester</li>
+              <li><span class="project-tag tag-amber">In progress</span> AWS Certified Solutions Architect &ndash; Associate</li>
+            </ul>
+          </div>
+        </div>
+
+        <div style="margin-top:2rem; text-align:center;">
+          <a href="Single_page.html" target="_blank" rel="noopener noreferrer" class="btn-outline">
+            <i data-lucide="file-text" style="width:16px;height:16px;" aria-hidden="true"></i>
+            Open Printable One-Page Resume
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ CONTACT ══ -->
+  <section id="page-contact" class="page" aria-labelledby="contact-title">
+    <div class="mesh-cta section-hero">
+      <div class="container-md text-center">
+        <div class="section-tag">
+          <i data-lucide="mail" style="width:13px;height:13px;" aria-hidden="true"></i>
+          Contact
+        </div>
+        <h1 id="contact-title" class="page-title" style="margin-bottom:1rem;">
+          Let's Build Something<br /><span class="gradient-text">Reliable</span>
+        </h1>
+        <p class="prose-measure" style="font-size:1.02rem; color:var(--text-secondary); margin-inline:auto;">
+          Technology leadership, DevOps &amp; SRE, application modernisation, database migration or technical enablement — I'd like to hear from you.
+        </p>
+      </div>
+    </div>
+
+    <div class="section-band" style="border-top: 1px solid var(--border-hairline);">
+      <div class="container-lg">
+        <div class="split-contact">
+          <div class="card">
+            <h2 class="section-heading" style="margin-bottom:0.4rem;">Send a message</h2>
+            <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:1.5rem;">Opens your email app with the message ready to send.</p>
+            <form id="contact-form" onsubmit="handleFormSubmit(event)" style="display:flex; flex-direction:column; gap:1rem;">
+              <div class="g2">
+                <div>
+                  <label for="cf-first" style="display:block; font-size:0.82rem; font-weight:600; color:var(--text-secondary); margin-bottom:0.4rem;">First Name</label>
+                  <input class="form-input" id="cf-first" type="text" autocomplete="given-name" placeholder="Arjun" />
+                </div>
+                <div>
+                  <label for="cf-last" style="display:block; font-size:0.82rem; font-weight:600; color:var(--text-secondary); margin-bottom:0.4rem;">Last Name</label>
+                  <input class="form-input" id="cf-last" type="text" autocomplete="family-name" placeholder="Sharma" />
+                </div>
+              </div>
+              <div>
+                <label for="cf-email" style="display:block; font-size:0.82rem; font-weight:600; color:var(--text-secondary); margin-bottom:0.4rem;">Email Address</label>
+                <input class="form-input" id="cf-email" type="email" autocomplete="email" placeholder="arjun@company.com" />
+              </div>
+              <div>
+                <label for="cf-topic" style="display:block; font-size:0.82rem; font-weight:600; color:var(--text-secondary); margin-bottom:0.4rem;">Topic</label>
+                <select class="form-input" id="cf-topic">
+                  <option>Technology Lead opportunity</option>
+                  <option>DevOps / SRE</option>
+                  <option>Application Modernisation</option>
+                  <option>Database Migration</option>
+                  <option>AI-Assisted Engineering &amp; Enablement</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div>
+                <label for="cf-msg" style="display:block; font-size:0.82rem; font-weight:600; color:var(--text-secondary); margin-bottom:0.4rem;">Message</label>
+                <textarea class="form-input" id="cf-msg" rows="5" placeholder="Tell me about your role, project or challenge..."></textarea>
+              </div>
+              <div style="display:flex; align-items:center; flex-wrap:wrap; gap:1rem; margin-top:0.25rem;">
+                <button class="btn-primary" type="submit">
+                  <i data-lucide="send" style="width:16px;height:16px;" aria-hidden="true"></i>
+                  Send Message
+                </button>
+                <span id="form-status" role="status" aria-live="polite" style="font-size:0.84rem; color:var(--indigo-dark); font-weight:500;"></span>
+              </div>
+            </form>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:1.25rem;">
+            <div class="card" style="border-color:rgba(4, 120, 87, 0.22); background:linear-gradient(135deg, #f0fdf4, #dcfce7);">
+              <div style="display:flex; align-items:center; gap:0.6rem; margin-bottom:0.45rem;">
+                <span style="width:10px;height:10px;border-radius:50%;background:#10b981;animation:pulse 2s infinite;" aria-hidden="true"></span>
+                <span style="font-weight:700; font-size:0.9rem; color:#065f46;">Available for Opportunities</span>
+              </div>
+              <p style="font-size:0.83rem; color:#065f46; line-height:1.6;">Open to Technology Lead, DevOps / SRE, platform modernisation roles and technical advisory.</p>
+            </div>
+
+            <div class="card">
+              <h2 style="font-weight:700; font-size:0.95rem; margin-bottom:1rem; color:var(--text-primary);">Direct Contact</h2>
+              <div style="display:flex; flex-direction:column; gap:1rem;">
+                <div style="display:flex; align-items:flex-start; gap:0.75rem;">
+                  <div class="expertise-icon expertise-icon-sm icon-indigo" style="margin-bottom:0;"><i data-lucide="mail" style="width:16px;height:16px;" aria-hidden="true"></i></div>
+                  <div>
+                    <div style="font-size:0.74rem; color:var(--text-muted); font-weight:500;">Email</div>
+                    <div style="font-size:0.88rem; font-weight:600;"><a class="link-plain" href="mailto:somanath959@gmail.com">somanath959@gmail.com</a></div>
+                    <div style="font-size:0.88rem; font-weight:600;"><a class="link-plain" href="mailto:somanath.pandava@gmail.com">somanath.pandava@gmail.com</a></div>
+                    <button type="button" class="copy-btn" onclick="copyEmail(this)">
+                      <i data-lucide="copy" style="width:12px;height:12px;" aria-hidden="true"></i>
+                      <span>Copy primary email</span>
+                    </button>
+                  </div>
+                </div>
+                <div style="display:flex; align-items:flex-start; gap:0.75rem;">
+                  <div class="expertise-icon expertise-icon-sm icon-sky" style="margin-bottom:0;"><i data-lucide="map-pin" style="width:16px;height:16px;" aria-hidden="true"></i></div>
+                  <div>
+                    <div style="font-size:0.74rem; color:var(--text-muted); font-weight:500;">Location</div>
+                    <div style="font-size:0.88rem; font-weight:600;">Bengaluru, India</div>
+                    <div style="font-size:0.8rem; color:var(--text-secondary);">4+ years onshore delivery in Sydney, Australia</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h2 style="font-weight:700; font-size:0.95rem; margin-bottom:1rem; color:var(--text-primary);">Connect Online</h2>
+              <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+                <a href="https://www.linkedin.com/in/somanath-pandava" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn profile" title="LinkedIn">
+                  <span class="social-mark" aria-hidden="true" style="color:#0a66c2;font-family:Arial,sans-serif;font-size:20px;font-weight:800;letter-spacing:-0.08em;line-height:1;">in</span>
+                </a>
+                <a href="https://teams.microsoft.com/l/chat/0/0" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Microsoft Teams" title="Microsoft Teams">
+                  <svg aria-hidden="true" viewBox="0 0 32 32" width="22" height="22" focusable="false">
+                    <circle cx="23.5" cy="8" r="4" fill="#8b8cc7"/>
+                    <path d="M20 14h7v10a3 3 0 0 1-3 3h-1V17h-3z" fill="#8b8cc7"/>
+                    <rect x="5" y="5" width="17" height="23" rx="3" fill="#6264a7"/>
+                    <path d="M8.5 11h10v2.8H15v10.7h-3V13.8H8.5z" fill="#fff"/>
+                  </svg>
+                </a>
+                <a href="https://teams.live.com/meet/9357556726406?p=H5US9TSoDPZmF40qx5" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Microsoft Teams meeting" title="Microsoft Teams meeting">
+                  <svg data-icon="teams-meeting" aria-hidden="true" viewBox="0 0 32 32" width="22" height="22" focusable="false">
+                    <rect x="3" y="7" width="20" height="18" rx="3" fill="#6264a7"/>
+                    <path d="M23 12l7-4v16l-7-4z" fill="#8b8cc7"/>
+                    <path d="M7 11h12v2.5h-4.75V22h-2.5v-8.5H7z" fill="#fff"/>
+                  </svg>
+                </a>
+                <a href="https://x.com/SomanathPandava" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="X profile" title="X (Twitter)">
+                  <svg data-icon="x" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" focusable="false">
+                    <path fill="currentColor" d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/>
+                  </svg>
+                </a>
+                <a href="Single_page.html" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Single-page resume" title="Single-page resume">
+                  <svg data-icon="github" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" focusable="false">
+                    <path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container-xl" style="text-align:center;">
+    <div style="font-weight:800; font-size:1.15rem; color:var(--text-primary); letter-spacing:-0.03em; margin-bottom:0.35rem;">
+      Somanath Pandava
+    </div>
+    <p style="font-size:0.86rem; color:var(--text-secondary); margin-bottom:1.5rem;">
+      Technology Lead &middot; DevOps, SRE &amp; Modernisation &middot; Bengaluru, India
+    </p>
+    <div style="display:flex; justify-content:center; gap:0.5rem 1rem; margin-bottom:1.75rem; flex-wrap:wrap;">
+      <button class="nav-link" type="button" onclick="showPage('home')">Home</button>
+      <button class="nav-link" type="button" onclick="showPage('about')">About</button>
+      <button class="nav-link" type="button" onclick="showPage('expertise')">Expertise</button>
+      <button class="nav-link" type="button" onclick="showPage('projects')">Projects</button>
+      <button class="nav-link" type="button" onclick="showPage('recognition')">Recognition</button>
+      <button class="nav-link" type="button" onclick="showPage('contact')">Contact</button>
+      <a class="nav-link" style="text-decoration:none; display:inline-flex; align-items:center;" href="Single_page.html" target="_blank" rel="noopener noreferrer">Resume PDF View</a>
+    </div>
+    <div style="border-top:1px solid var(--border-hairline); padding-top:1.35rem; font-size:0.8rem; color:var(--text-muted);">
+      &copy; 2026 Somanath Pandava &middot; HTML5 &middot; Tailwind CSS &middot; Lucide Icons
+    </div>
+  </div>
+</footer>
+
+<script>
+  const pages = ['home', 'about', 'expertise', 'projects', 'recognition', 'contact'];
+  const mobileNavToggle = document.getElementById('mobile-nav-toggle');
+  const mobileNavMenu = document.getElementById('mobile-nav-menu');
+  const mainNav = document.getElementById('main-nav');
+
+  function setMobileNavOpen(isOpen) {
+    mobileNavToggle.setAttribute('aria-expanded', String(isOpen));
+    mobileNavToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+    mobileNavMenu.classList.toggle('is-open', isOpen);
+    mobileNavMenu.hidden = !isOpen;
+  }
+
+  mobileNavToggle.addEventListener('click', () => {
+    setMobileNavOpen(mobileNavToggle.getAttribute('aria-expanded') !== 'true');
+  });
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && mobileNavToggle.getAttribute('aria-expanded') === 'true') {
+      setMobileNavOpen(false);
+      mobileNavToggle.focus();
+    }
+  });
+
+  document.addEventListener('click', event => {
+    if (!mainNav.contains(event.target)) {
+      setMobileNavOpen(false);
+    }
+  });
+
+  function showPage(name) {
+    const targetName = pages.includes(name) ? name : 'home';
+    pages.forEach(p => {
+      const el = document.getElementById('page-' + p);
+      if (el) {
+        const isTarget = p === targetName;
+        el.classList.toggle('active', isTarget);
+        el.classList.remove('page-entering');
+        if (isTarget) {
+          void el.offsetWidth;
+          el.classList.add('page-entering');
+        }
+      }
+      document.querySelectorAll('[data-page-nav="' + p + '"]').forEach(nav => {
+        nav.classList.toggle('active', p === targetName);
+        if (p === targetName) {
+          nav.setAttribute('aria-current', 'page');
+        } else {
+          nav.removeAttribute('aria-current');
+        }
+      });
+    });
+    setMobileNavOpen(false);
+    window.scrollTo({
+      top: 0,
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+    });
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
+  }
+
+  function filterProjects(category, activeBtn) {
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.setAttribute('aria-pressed', String(btn === activeBtn));
+    });
+    document.querySelectorAll('#projects-grid .project-card').forEach(card => {
+      const matches = category === 'all' || card.dataset.category === category;
+      card.hidden = !matches;
+    });
+  }
+
+  function handleFormSubmit(event) {
+    if (event && typeof event.preventDefault === 'function') {
+      event.preventDefault();
+    }
+    const v = id => (document.getElementById(id).value || '').trim();
+    const first = v('cf-first');
+    const last = v('cf-last');
+    const email = v('cf-email');
+    const msg = v('cf-msg');
+    const topic = document.getElementById('cf-topic').value;
+    const status = document.getElementById('form-status');
+
+    const name = [first, last].filter(Boolean).join(' ');
+    const body = (msg || 'Hello Somanath,') +
+      '\n\n— ' + (name || 'Sent from portfolio') +
+      (email ? ' (' + email + ')' : '');
+
+    if (status) {
+      status.textContent = 'Opening your email app...';
+    }
+    window.location.href =
+      'mailto:somanath959@gmail.com?subject=' +
+      encodeURIComponent('Portfolio enquiry: ' + topic) +
+      '&body=' +
+      encodeURIComponent(body);
+  }
+
+  function copyEmail(btn) {
+    const email = 'somanath959@gmail.com';
+    const label = btn.querySelector('span');
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      navigator.clipboard.writeText(email).then(() => {
+        if (label) label.textContent = 'Copied!';
+        setTimeout(() => {
+          if (label) label.textContent = 'Copy primary email';
+        }, 2000);
+      });
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
+  });
+</script>
+</body>
+</html>

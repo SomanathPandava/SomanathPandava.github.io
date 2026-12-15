@@ -168,7 +168,7 @@ jobs:
       - name: Check external links
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --verbose --no-progress --max-retries 2 --timeout 20 --exclude '(linkedin\.com|x\.com)' README.md index.html docs/ .github/workflows/README.md
+          args: --verbose --no-progress --max-retries 2 --timeout 20 --exclude '(linkedin\.com|x\.com)' README.md index.html index_cp.html index_ag.html index_cx.html docs/ .github/workflows/README.md
 
       - name: Set up Node.js for browser checks
         uses: actions/setup-node@v7
@@ -220,7 +220,7 @@ jobs:
             exit 1
           fi
 
-          npx --yes pa11y@10.0.0 --config tests/a11y/pa11y.json http://127.0.0.1:8000/
+          npx --yes pa11y@10.0.0 --config tests/a11y/pa11y.json http://127.0.0.1:8000/index_cp.html
 
       - name: Run Playwright end-to-end tests
         id: playwright
