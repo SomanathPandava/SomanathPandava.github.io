@@ -4,7 +4,7 @@ This document describes the current implementation and delivery process. The wor
 
 ## 1. Project overview
 
-This repository contains a public professional portfolio and resume for Somanath Pandava. The `index.html` landing page links to three portfolio versions: `index_cp.html`, `index_ag.html`, and `index_cx.html`. `Single_page.html` contains the separate one-page resume. All are published as static files by GitHub Pages.
+This repository contains the public professional portfolio and resume website for Somanath Pandava (`https://somanathpandava.github.io/`). `index.html` is the primary multi-view portfolio page; `index_cp.html` and `index_cx.html` are alternate portfolio layouts, and `Single_page.html` contains the separate one-page printable resume. All six public files (the four HTML pages plus `assets/favicon.svg` and `assets/og-image.svg`) are published as static files by GitHub Pages.
 
 The site is deliberately static. GitHub Pages serves the HTML and image assets directly; there is no application server or build-time framework.
 
@@ -16,7 +16,7 @@ The site is deliberately static. GitHub Pages serves the HTML and image assets d
 - A separate one-page resume at `Single_page.html`.
 - Vanilla JavaScript navigation between portfolio views and a contact form that opens the visitor's email client.
 - Search and social-preview metadata, favicon, and Open Graph image.
-- A resume-content mirror in the repository `README.md`.
+- Repository documentation in `README.md` and `docs/PROJECT_GUIDE.md`.
 - Automated structural, link, dependency, accessibility, and browser checks.
 - GitHub Actions promotion from `dev` to `main` and GitHub Pages deployment from `main`.
 
@@ -54,12 +54,11 @@ The deployed site itself has no server-side runtime dependency. Node.js and Play
 
 ```text
 .
-├── index.html                 # Links to the three portfolio versions
-├── index_cp.html              # Portfolio version
-├── index_ag.html              # Portfolio version
-├── index_cx.html              # Portfolio version
-├── Single_page.html           # Separate one-page resume linked from the portfolio
-├── README.md                  # Resume mirror and repository landing page
+├── index.html                 # Primary deployed multi-view portfolio entry point
+├── index_cp.html              # Alternate portfolio layout
+├── index_cx.html              # Alternate portfolio layout
+├── Single_page.html           # Separate one-page printable resume linked from the portfolio
+├── README.md                  # Repository overview, setup, and test guide
 ├── assets/
 │   ├── favicon.svg            # Browser/tab icon
 │   └── og-image.svg           # Social-sharing preview image
@@ -85,25 +84,25 @@ The deployed site itself has no server-side runtime dependency. Node.js and Play
 ### Request/render flow
 
 1. A visitor requests the GitHub Pages site.
-2. GitHub Pages serves `index.html`, which provides links to the three portfolio versions.
-3. Each portfolio version is a static HTML page; `index_cp.html` uses vanilla JavaScript to switch between its views. Contact forms build `mailto:` URLs; there is no server-side processing.
-4. `Single_page.html` remains available as a separate resume document.
-5. Search/social crawlers can read the description, canonical URL, Open Graph metadata, favicon, and preview image declared by the portfolio pages.
+2. GitHub Pages serves `index.html` and the SVG assets as static files.
+3. `index.html` uses vanilla JavaScript to switch between its six views (`home`, `about`, `expertise`, `projects`, `recognition`, `contact`) and filter project cards. Contact forms build `mailto:` URLs; there is no server-side processing.
+4. `Single_page.html` remains available as a separate printable resume document, while `index_cp.html` and `index_cx.html` remain published as alternate layouts.
+5. Search/social crawlers can read the `<title>` (`Som's Profile`), description, canonical URL, Open Graph metadata, favicon, and preview image declared by `index.html`.
 
 The replacement portfolio currently loads Google Fonts, Tailwind CSS from its CDN, and Lucide from an unpinned `@latest` URL. It also uses inline JavaScript handlers and has no CSP meta policy. Review and pin third-party resources and establish a compatible CSP before claiming the previous script restrictions are still in force. GitHub Pages cannot set custom response headers.
 
 ## 5. Site specifications
 
-- Keep `index.html` at the repository root with links to all three portfolio versions.
-- Keep `Single_page.html` at the repository root while the GitHub-marked link points to it.
-- Keep public static images in `assets/` and keep their references in each portfolio version accurate.
+- Keep `index.html` at the repository root as the primary portfolio entry point.
+- Keep `Single_page.html` at the repository root while the resume link points to it.
+- Keep public static images in `assets/` and keep their references in `index.html`, `index_cp.html`, `index_cx.html`, and `Single_page.html` accurate.
 - Keep navigation controls keyboard-operable and provide accessible names for icon-only links and buttons.
 - The main portfolio's view navigation requires JavaScript. Keep the resume page separately available at `Single_page.html`.
 - Keep semantic headings, landmarks, accessible names, and useful link text when changing markup.
 - Keep external page links on HTTPS. Do not add embedded frames, query-driven redirects, or unsafe HTML injection.
 - `index_cp.html` does not enforce a CSP. If adding one, account for the inline handlers and external resources deliberately; prefer self-hosted, pinned assets and add SRI where supported.
 - Keep browser tests in sync with navigation, responsive behavior, metadata, assets, and contact links.
-- `README.md` is a separate resume-content mirror. When changing substantive resume facts, review whether the same change should be reflected there.
+- Keep `README.md` and `docs/PROJECT_GUIDE.md` aligned with the repository layout, test suite, and deployment allowlist.
 
 ## 6. Security and privacy controls
 
@@ -181,10 +180,10 @@ The **Validate site integrity** job in `ci.yml` runs for pushes to `dev` or `mai
 | npm audit | Fails the job for dependency vulnerabilities at high severity or above. |
 | Pa11y | Audits the served page against WCAG 2.0 AA using the configuration in `tests/a11y/pa11y.json`. |
 | Playwright / Chromium | Checks portfolio navigation, mobile overflow, page metadata and preview assets, and accessible contact links including the published one-page resume. |
-| Gitleaks and GitHub secret scanning | Gitleaks scans full commit history in CI; GitHub secret scanning also scans supported secret patterns and push protection blocks recognized secrets before they are pushed. |
+| GitHub secret scanning | GitHub secret scanning checks supported secret patterns and push protection blocks recognized secrets before they are pushed. |
 | Dependabot | GitHub alerts on vulnerable dependencies and applies security updates; weekly version update PRs are configured for npm and GitHub Actions. |
 | CodeQL | Analyzes GitHub Actions and JavaScript/TypeScript on pushes and pull requests to `dev`/`main`, plus a weekly scheduled scan. |
-| Deployment allowlist | The deployment workflow assembles and verifies the intended seven-file public artifact: `index.html`, all three portfolio versions, `Single_page.html`, `assets/favicon.svg`, and `assets/og-image.svg`. |
+| Deployment allowlist | The deployment workflow assembles and verifies the intended six-file public artifact: `index.html`, `index_cp.html`, `index_cx.html`, `Single_page.html`, `assets/favicon.svg`, and `assets/og-image.svg`. |
 
 Playwright uses the pinned `@playwright/test` version in `package.json`, one Chromium project, a retry in CI, traces retained on failures, and a report uploaded when the E2E step fails.
 
@@ -223,8 +222,8 @@ This workflow depends on GitHub Actions being permitted to create pull requests 
 ### Deployment (`deploy.yml`)
 
 1. Runs when a commit reaches `main`; it can also be started manually with `workflow_dispatch`.
-2. Creates `_site/` containing `index.html`, all three portfolio versions, `Single_page.html`, and the two SVGs in `assets/`.
-3. Verifies that the artifact contains exactly seven files, uploads that directory to GitHub Pages, and deploys it.
+2. Creates `_site/` containing `index.html`, `index_cp.html`, `index_cx.html`, `Single_page.html`, and the two SVGs in `assets/`.
+3. Verifies that the artifact contains exactly six files, uploads that directory to GitHub Pages, and deploys it.
 
 For manual deployment, select the validated `main` branch. Repository documentation, test files, workflow files, and npm files are not included in the published Pages artifact.
 
@@ -233,7 +232,7 @@ For manual deployment, select the validated `main` branch. Repository documentat
 Before a change is considered ready:
 
 - [ ] Confirm the change fits the static-site scope or document and review any intentional architecture change.
-- [ ] Keep the three portfolio versions, the `index.html` links, `README.md`, and documentation consistent where applicable.
+- [ ] Keep `index.html`, alternate portfolio variants, `Single_page.html`, `README.md`, and documentation consistent where applicable.
 - [ ] Update affected Playwright/accessibility checks and update the Pages allowlist for new public assets.
 - [ ] Keep external-link checks and browser tests aligned with the current resources, interactions, and contact links.
 - [ ] Run `npm ci`, `npm run test:e2e`, and `npm audit --audit-level=high` when relevant.

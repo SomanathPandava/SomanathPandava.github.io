@@ -1,17 +1,7 @@
 const { test, expect } = require("@playwright/test");
 
-test("root page links to all portfolio versions", async ({ page }) => {
-  await page.goto("/");
-
-  const links = page.locator("main a");
-  await expect(links).toHaveCount(3);
-  await expect(links.nth(0)).toHaveAttribute("href", "index_cp.html");
-  await expect(links.nth(1)).toHaveAttribute("href", "index_ag.html");
-  await expect(links.nth(2)).toHaveAttribute("href", "index_cx.html");
-});
-
 test("top navigation switches between portfolio views", async ({ page }) => {
-  await page.goto("/index_cp.html");
+  await page.goto("/");
 
   await expect(page.locator("#page-home")).toBeVisible();
   for (const section of ["about", "expertise", "projects", "recognition", "contact"]) {
@@ -26,7 +16,7 @@ test("top navigation switches between portfolio views", async ({ page }) => {
 
 test("mobile navigation is accessible and closes after a selection", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/index_cp.html");
+  await page.goto("/");
 
   const toggle = page.locator("#mobile-nav-toggle");
   const menu = page.locator("#mobile-nav-menu");
@@ -38,7 +28,7 @@ test("mobile navigation is accessible and closes after a selection", async ({ pa
 
   await menu.locator('[data-page-nav="about"]').click();
   await expect(page.locator("#page-about")).toBeVisible();
-  await expect(page.locator(".skip-link")).toHaveAttribute("href", "#page-about");
+  await expect(page.locator(".skip-link")).toHaveAttribute("href", "#main-content");
   await expect(menu.locator('[data-page-nav="about"]')).toHaveAttribute("aria-current", "page");
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
   await expect(menu).toBeHidden();
@@ -50,7 +40,7 @@ test("mobile navigation is accessible and closes after a selection", async ({ pa
 });
 
 test("all views fit narrow, mobile, tablet and desktop viewports without clipping", async ({ page }) => {
-  await page.goto("/index_cp.html");
+  await page.goto("/");
 
   const sections = ["home", "about", "expertise", "projects", "recognition", "contact"];
   for (const width of [280, 300, 320, 390, 540, 640, 768, 769, 900, 901, 1024, 1150, 1280, 1440]) {
@@ -73,7 +63,7 @@ test("all views fit narrow, mobile, tablet and desktop viewports without clippin
         viewport,
         content,
         offenders,
-        frame: document.querySelector("#page-home .max-w-6xl").getBoundingClientRect(),
+        frame: document.querySelector("#page-home .container-xl").getBoundingClientRect(),
         stats: document.querySelector(".stats-row")?.getBoundingClientRect(),
         cards: [...document.querySelectorAll(".stat-card")].map((card) => card.getBoundingClientRect())
       };
@@ -95,32 +85,47 @@ test("all views fit narrow, mobile, tablet and desktop viewports without clippin
 
 test("reduced-motion preference is respected", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/index_cp.html");
+  await page.goto("/");
 
   await expect(page.locator("html")).toHaveCSS("scroll-behavior", "auto");
-  await expect(page.locator("#page-home")).toHaveCSS("animation-duration", "1e-05s");
+  await expect(page.locator(".float-anim")).toHaveCSS("animation-duration", "1e-05s");
 });
 
 test("portfolio remains light when the system prefers dark mode", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "dark" });
-  await page.goto("/index_cp.html");
+  await page.goto("/");
 
   await expect(page.locator("body")).toHaveCSS("background-color", "rgb(255, 255, 255)");
   await expect(page.locator("meta[name='theme-color']")).toHaveAttribute("content", "#ffffff");
 });
 
 test("homepage presents resume-backed documentation and productivity expertise", async ({ page }) => {
-  await page.goto("/index_cp.html");
+  await page.goto("/");
 
-  await expect(page.getByRole("heading", { name: "Technical Writing & Team Productivity" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Technical Writing & Enablement" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "AI-Assisted Productivity" })).toBeVisible();
   await expect(page.locator("#page-home")).toContainText("Operational runbooks");
-  await expect(page.locator("#page-home")).toContainText("35% faster deployment cycles");
+  await expect(page.locator("#page-home")).toContainText("knowledge-sharing");
+});
+
+test("project category filters narrow visible initiatives", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("#nav-projects").click();
+
+  await expect(page.locator("#projects-grid .project-card:not([hidden])")).toHaveCount(6);
+  await page.getByRole("button", { name: "Modernisation & AI" }).click();
+  await expect(page.locator("#projects-grid .project-card:not([hidden])")).toHaveCount(2);
+  await page.getByRole("button", { name: "All Initiatives (6)" }).click();
+  await expect(page.locator("#projects-grid .project-card:not([hidden])")).toHaveCount(6);
 });
 
 test("page metadata and public preview assets resolve", async ({ page }) => {
-  await page.goto("/index_cp.html");
+  await page.goto("/");
 
-  await expect(page).toHaveTitle(/Somanath Pandava.*Technology Lead/);
+  await expect(page).toHaveTitle("Som's Profile");
+  const ogTitle = await page.locator('meta[property="og:title"]').getAttribute("content");
+  expect(ogTitle).toContain("Som's Profile");
+
   const faviconHref = await page.locator('link[rel="icon"]').getAttribute("href");
   const faviconResponse = await page.request.get(new URL(faviconHref, page.url()).toString());
   expect(faviconResponse.ok()).toBe(true);
@@ -130,10 +135,15 @@ test("page metadata and public preview assets resolve", async ({ page }) => {
   expect(ogImagePath).toBe("/assets/og-image.svg");
   const ogResponse = await page.request.get(new URL(ogImagePath, page.url()).toString());
   expect(ogResponse.ok()).toBe(true);
+
+  for (const variant of ["index_cp.html", "index_cx.html", "Single_page.html"]) {
+    const response = await page.request.get(new URL(variant, page.url()).toString());
+    expect(response.ok(), `${variant} should resolve`).toBe(true);
+  }
 });
 
 test("contact links have accessible icons and correct destinations", async ({ page }) => {
-  await page.goto("/index_cp.html");
+  await page.goto("/");
   await page.evaluate(() => showPage("contact"));
 
   const links = [
